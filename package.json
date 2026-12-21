@@ -3,11 +3,13 @@
   "version": "1.0.0",
   "description": "Mr Ibrahim's Maths World: kids maths platform with teacher uploads (Vercel + Neon + Vercel Blob, PWA)",
   "scripts": {
-    "build": "esbuild src/upload.js --bundle --minify --format=iife --target=es2019 --outfile=public/upload.js"
+    "build": "esbuild src/upload.js --bundle --minify --format=iife --target=es2019 --outfile=public/upload.js && esbuild src/live.js --bundle --minify --format=iife --target=es2020 --outfile=public/live.js"
   },
   "dependencies": {
+    "@neon/realtime": "^0.3.0",
     "@neondatabase/serverless": "^1.2.2",
-    "@vercel/blob": "^3.0.0"
+    "@vercel/blob": "^3.0.0",
+    "web-push": "^4.0.0"
   },
   "devDependencies": {
     "esbuild": "^0.28.2"

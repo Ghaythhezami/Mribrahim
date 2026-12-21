@@ -6,6 +6,13 @@ A kids' maths platform for grades 4, 5, 6 and 8 that installs as an app (PWA).
 - Grade 8 · Semester 1 · Revisions includes the revision sheet PDF and the interactive revision game (115 questions, mini lessons, hints).
 - The **Teacher** button opens a panel (code `2026` by default) to add typed notes, photos and PDFs to any grade, semester and section.
 
+## Lessons with mini activities
+
+- When the teacher saves a lesson with **Generate mini activities** ticked, the browser reads the PDF text (pdf.js), reads photos and scanned pages with OCR (Tesseract, English + Arabic), and `public/gen.js` builds activities from it with plain code: worked equations, blanks to solve, fractions, definitions (matching and fill-the-gap) and practice for each maths topic it detects.
+- Each lesson page shows notes, photos, documents, **generated documents** (key points, printable worksheet with answer key) and a **student join link** with a QR code (`/#join-<id>`).
+- Students join with their name and class, play the activities, and every answer is saved. The teacher sees each student's time, score and answers under **Students**, and can send practice built from that student's mistakes.
+- Teacher notifications: Web Push (VAPID) when a student joins or finishes, and a live feed over Neon Realtime (WebSocket) when `NEON_REALTIME_URL` and `NEON_REALTIME_SECRET` are set; otherwise the feed refreshes every 15 seconds.
+
 ## Stack
 
 | Part | Service |

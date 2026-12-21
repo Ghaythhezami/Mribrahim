@@ -1,0 +1,341 @@
+/* Mr Ibrahim's Maths World — activity generator.
+ * Pure code, no AI: reads the text found in a lesson (title, notes, PDF text, photo OCR),
+ * detects maths topics, worked equations and definitions, and builds mini activities.
+ * window.MathGen = { analyse, generate, practiceFrom, keyPoints, TOPICS }
+ */
+(function () {
+  'use strict';
+  const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const pick = (a) => a[Math.floor(Math.random() * a.length)];
+  const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const uid = () => 'a' + Math.random().toString(36).slice(2, 9);
+  const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));
+  const lcm = (a, b) => Math.abs(a * b) / gcd(a, b);
+  const round = (x, d = 2) => Math.round(x * 10 ** d) / 10 ** d;
+  const fmt = (x) => (Number.isInteger(x) ? String(x) : String(round(x, 3)));
+  const isPrime = (n) => { if (n < 2) return false; for (let i = 2; i * i <= n; i++) if (n % i === 0) return false; return true; };
+
+  /* ---------- numeric multiple choice helpers ---------- */
+  function numOptions(ans, extra = []) {
+    const set = new Set([fmt(ans)]);
+    for (const e of extra) if (Number.isFinite(e) && set.size < 4) set.add(fmt(e));
+    const step = Math.max(1, Math.round(Math.abs(ans) * 0.1)) * (Number.isInteger(ans) ? 1 : 0.1);
+    let k = 1;
+    while (set.size < 4 && k < 40) { const c = round(ans + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * step, 3); if (c !== ans) set.add(fmt(c)); k++; }
+    const opts = shuffle([...set]);
+    return { options: opts, answer: opts.indexOf(fmt(ans)) };
+  }
+  const L = (lang, en, ar) => (lang === 'ar' ? ar : en);
+
+  /* ---------- topics: keywords, a rule for the key-points sheet, and a generator ---------- */
+  // lvl: 1 = grade 4, 2 = grade 5, 3 = grade 6, 4 = grade 8
+  const TOPICS = {
+    addition: {
+      en: 'Addition', ar: 'الجمع',
+      kw: [/\badd(ition|ing|s)?\b/i, /\bsum\b/i, /\bplus\b/i, /\btotal\b/i, /جمع|المجموع/],
+      rule: ['Line up the place values, add from the ones, and carry when a column reaches 10.', 'رتّب الأعداد حسب المنازل، واجمع من الآحاد، واحمل عندما يصل العمود إلى 10.'],
+      gen(lvl, lang) {
+        const m = [99, 999, 9999, 99999][lvl - 1]; const a = R(10, m), b = R(10, m), ans = a + b;
+        return { kind: 'input', q: `${a} + ${b} = ?`, answer: ans, hint: L(lang, 'Add the ones first, then the tens, and carry if needed.', 'اجمع الآحاد أولاً ثم العشرات، واحمل عند الحاجة.'), explain: `${a} + ${b} = ${ans}`, seed: { op: '+', a, b } };
+      },
+    },
+    subtraction: {
+      en: 'Subtraction', ar: 'الطرح',
+      kw: [/\bsubtract(ion|ing)?\b/i, /\bminus\b/i, /\bdifference\b/i, /\btake away\b/i, /طرح|الفرق/],
+      rule: ['Subtract from the ones; borrow from the next column when the top digit is smaller.', 'اطرح من الآحاد، واستلف من المنزلة التالية عندما يكون الرقم العلوي أصغر.'],
+      gen(lvl, lang) {
+        const m = [99, 999, 9999, 99999][lvl - 1]; let a = R(20, m), b = R(10, m); if (b > a) [a, b] = [b, a]; const ans = a - b;
+        const o = numOptions(ans, [b - a, a + b]);
+        return { kind: 'mcq', q: `${a} − ${b} = ?`, ...o, hint: L(lang, 'Borrow when the top digit is smaller.', 'استلف عندما يكون الرقم العلوي أصغر.'), explain: `${a} − ${b} = ${ans}`, seed: { op: '-', a, b } };
+      },
+    },
+    multiplication: {
+      en: 'Multiplication', ar: 'الضرب',
+      kw: [/\bmultipl(y|ication|ied)\b/i, /\btimes\b/i, /\bproduct\b/i, /\d\s*[×x*]\s*\d/, /ضرب|جداء/],
+      rule: ['Multiplication is repeated addition: 4 × 3 = 3 + 3 + 3 + 3.', 'الضرب جمع متكرر: 4 × 3 = 3 + 3 + 3 + 3.'],
+      gen(lvl, lang) {
+        const [a, b] = lvl === 1 ? [R(2, 10), R(2, 10)] : lvl === 2 ? [R(11, 99), R(2, 9)] : [R(11, 99), R(11, 30)]; const ans = a * b;
+        if (Math.random() < 0.5) return { kind: 'input', q: `${a} × ${b} = ?`, answer: ans, hint: L(lang, 'Split one number into tens and ones, multiply each part, then add.', 'جزّئ العدد إلى عشرات وآحاد ثم اضرب كل جزء واجمع.'), explain: `${a} × ${b} = ${ans}`, seed: { op: '*', a, b } };
+        const o = numOptions(ans, [a + b, ans + a, ans - b]);
+        return { kind: 'mcq', q: `${a} × ${b} = ?`, ...o, hint: L(lang, 'Multiply the tens and the ones separately, then add.', 'اضرب العشرات والآحاد كلاً على حدة ثم اجمع.'), explain: `${a} × ${b} = ${ans}`, seed: { op: '*', a, b } };
+      },
+    },
+    division: {
+      en: 'Division', ar: 'القسمة',
+      kw: [/\bdivi(de|sion|ded)\b/i, /\bquotient\b/i, /\bremainder\b/i, /÷/, /قسمة|خارج القسمة|باقي/],
+      rule: ['Division shares equally; check it with multiplication: 24 ÷ 6 = 4 because 6 × 4 = 24.', 'القسمة توزيع متساوٍ؛ تحقّق منها بالضرب: 24 ÷ 6 = 4 لأن 6 × 4 = 24.'],
+      gen(lvl, lang) {
+        const b = R(2, lvl === 1 ? 10 : 12), ans = R(2, [10, 25, 60, 120][lvl - 1]), a = b * ans; const o = numOptions(ans, [ans * 2, a - b]);
+        return { kind: 'mcq', q: `${a} ÷ ${b} = ?`, ...o, hint: L(lang, `Which number times ${b} gives ${a}?`, `ما العدد الذي إذا ضُرب في ${b} أعطى ${a}؟`), explain: `${b} × ${ans} = ${a}, so ${a} ÷ ${b} = ${ans}`, seed: { op: '/', a, b } };
+      },
+    },
+    fractions: {
+      en: 'Fractions', ar: 'الكسور',
+      kw: [/\bfraction/i, /\bnumerator\b/i, /\bdenominator\b/i, /\b\d{1,2}\s*\/\s*\d{1,2}\b/, /كسر|كسور|البسط|المقام/],
+      rule: ['Simplify by dividing the numerator and denominator by the same number. Add like fractions by adding numerators.', 'بسّط الكسر بقسمة البسط والمقام على العدد نفسه. لجمع كسرين لهما المقام نفسه اجمع البسطين.'],
+      gen(lvl, lang) {
+        const t = R(0, 3);
+        if (t === 0) { const d = R(3, 12), a = R(1, d - 1), b = R(1, d - a); const n = a + b, g = gcd(n, d);
+          return { kind: 'mcq', q: `${a}/${d} + ${b}/${d} = ?`, ...txtOptions(`${n / g}/${d / g}`, [`${n}/${d + d}`, `${a + b}/${d * 2}`, `${n + 1}/${d}`]), hint: L(lang, 'Same denominator: add the numerators only.', 'المقام نفسه: اجمع البسطين فقط.'), explain: `${a}/${d} + ${b}/${d} = ${n}/${d}${g > 1 ? ` = ${n / g}/${d / g}` : ''}` }; }
+        if (t === 1) { const k = R(2, 6), n = R(1, 5), d = R(n + 1, 9), g = gcd(n, d), N = (n / g) * k, D = (d / g) * k;
+          return { kind: 'mcq', q: L(lang, `Simplify ${N}/${D}`, `بسّط الكسر ${N}/${D}`), ...txtOptions(`${n / g}/${d / g}`, [`${N / k}/${D}`, `${n / g + 1}/${d / g}`, `${N}/${D / k}`]), hint: L(lang, `Divide the top and bottom by ${k}.`, `اقسم البسط والمقام على ${k}.`), explain: `${N} ÷ ${k} = ${N / k}, ${D} ÷ ${k} = ${D / k}` }; }
+        if (t === 2) { const d = pick([2, 3, 4, 5, 10]), n = R(1, d - 1), m = d * R(2, 12), ans = (m / d) * n;
+          return { kind: 'input', q: L(lang, `${n}/${d} of ${m} = ?`, `${n}/${d} من ${m} = ؟`), answer: ans, hint: L(lang, `Divide ${m} by ${d}, then multiply by ${n}.`, `اقسم ${m} على ${d} ثم اضرب في ${n}.`), explain: `${m} ÷ ${d} = ${m / d}, × ${n} = ${ans}` }; }
+        const d1 = R(2, 9), d2 = R(2, 9), n1 = R(1, d1 - 1 || 1), n2 = R(1, d2 - 1 || 1); if (n1 / d1 === n2 / d2) return this.gen(lvl, lang);
+        const big = n1 / d1 > n2 / d2;
+        return { kind: 'tf', q: L(lang, `${n1}/${d1} is bigger than ${n2}/${d2}`, `${n1}/${d1} أكبر من ${n2}/${d2}`), answer: big, hint: L(lang, 'Change both to decimals, or use a common denominator.', 'حوّل الكسرين إلى عشريين أو وحّد المقامين.'), explain: `${n1}/${d1} ≈ ${round(n1 / d1)}, ${n2}/${d2} ≈ ${round(n2 / d2)}` };
+      },
+    },
+    decimals: {
+      en: 'Decimals', ar: 'الأعداد العشرية',
+      kw: [/\bdecimal/i, /\btenths?\b/i, /\bhundredths?\b/i, /\b\d+\.\d+\b/, /عشري|أعشار|أجزاء من مئة/],
+      rule: ['Line up the decimal points before adding or subtracting.', 'رتّب الفواصل العشرية تحت بعضها قبل الجمع أو الطرح.'],
+      gen(lvl, lang) {
+        if (Math.random() < 0.5) { const a = round(R(10, 999) / 10, 1), b = round(R(10, 999) / 100, 2), ans = round(a + b, 2);
+          return { kind: 'input', q: `${a} + ${b} = ?`, answer: ans, hint: L(lang, 'Line up the decimal points.', 'رتّب الفواصل العشرية.'), explain: `${a} + ${b} = ${ans}` }; }
+        const x = round(R(100, 9999) / 100, 2), ans = Math.round(x);
+        return { kind: 'mcq', q: L(lang, `Round ${x} to the nearest whole number`, `قرّب ${x} إلى أقرب عدد صحيح`), ...numOptions(ans, [Math.floor(x) === ans ? ans + 1 : ans - 1]), hint: L(lang, 'Look at the tenths digit: 5 or more rounds up.', 'انظر إلى رقم الأعشار: 5 فأكثر نقرّب للأعلى.'), explain: `${x} → ${ans}` };
+      },
+    },
+    percent: {
+      en: 'Percentages', ar: 'النسبة المئوية',
+      kw: [/\bper\s?cent/i, /%/, /نسبة مئوية|بالمئة|بالمائة/],
+      rule: ['Percent means "out of 100": 25% of 80 = 25 ÷ 100 × 80 = 20.', 'النسبة المئوية تعني "من 100": 25% من 80 = 25 ÷ 100 × 80 = 20.'],
+      gen(lvl, lang) {
+        const p = pick([10, 20, 25, 50, 75, 5, 15, 30]), n = pick([20, 40, 60, 80, 100, 120, 200, 240, 400]), ans = (p * n) / 100;
+        if (Math.random() < 0.6) return { kind: 'mcq', q: L(lang, `${p}% of ${n} = ?`, `${p}% من ${n} = ؟`), ...numOptions(ans, [p + n / 10, n - ans, ans * 10]), hint: L(lang, `Find 1% (${n} ÷ 100), then multiply by ${p}.`, `أوجد 1% (${n} ÷ 100) ثم اضرب في ${p}.`), explain: `${p} ÷ 100 × ${n} = ${fmt(ans)}` };
+        const d = pick([2, 4, 5, 10, 20, 25]), k = R(1, d - 1), a = (k / d) * 100;
+        return { kind: 'input', q: L(lang, `Write ${k}/${d} as a percentage (just the number)`, `اكتب ${k}/${d} كنسبة مئوية (العدد فقط)`), answer: a, hint: L(lang, 'Make the denominator 100.', 'اجعل المقام 100.'), explain: `${k}/${d} = ${fmt(a)}/100 = ${fmt(a)}%` };
+      },
+    },
+    placevalue: {
+      en: 'Place value & rounding', ar: 'القيمة المنزلية والتقريب',
+      kw: [/\bplace value\b/i, /\bdigits?\b/i, /\bround(ing)?\b/i, /\bnearest\b/i, /\bthousands?\b/i, /منزلة|القيمة المنزلية|تقريب|آلاف|مئات/],
+      rule: ['Each place is worth 10 times the place to its right. To round, look at the next digit: 5 or more rounds up.', 'كل منزلة تساوي 10 أضعاف المنزلة التي على يمينها. للتقريب انظر إلى الرقم التالي: 5 فأكثر نقرّب للأعلى.'],
+      gen(lvl, lang) {
+        const n = R(1000, [9999, 99999, 999999, 999999][lvl - 1]);
+        if (Math.random() < 0.5) { const p = pick([10, 100, 1000]), ans = Math.round(n / p) * p;
+          return { kind: 'mcq', q: L(lang, `Round ${n} to the nearest ${p}`, `قرّب ${n} إلى أقرب ${p}`), ...numOptions(ans, [Math.floor(n / p) * p === ans ? ans + p : ans - p, n - (n % 10)]), hint: L(lang, 'Look at the digit to the right of the place you round to.', 'انظر إلى الرقم الذي على يمين المنزلة المطلوبة.'), explain: `${n} → ${ans}` }; }
+        const s = String(n), i = R(0, s.length - 2), dig = +s[i]; if (!dig) return this.gen(lvl, lang); const val = dig * 10 ** (s.length - 1 - i);
+        return { kind: 'mcq', q: L(lang, `What is the value of the digit ${dig} in ${n}?`, `ما قيمة الرقم ${dig} في العدد ${n}؟`), ...numOptions(val, [dig, val * 10, val / 10]), hint: L(lang, 'Count the places from the right: ones, tens, hundreds…', 'عدّ المنازل من اليمين: آحاد، عشرات، مئات…'), explain: `${dig} × ${10 ** (s.length - 1 - i)} = ${val}` };
+      },
+    },
+    geometry: {
+      en: 'Area & perimeter', ar: 'المساحة والمحيط',
+      kw: [/\barea\b/i, /\bperimeter\b/i, /\brectangle\b/i, /\bsquare units?\b/i, /\btriangle\b/i, /مساحة|محيط|مستطيل|مربع|مثلث/],
+      rule: ['Rectangle: area = length × width, perimeter = 2 × (length + width). Triangle area = ½ × base × height.', 'المستطيل: المساحة = الطول × العرض، والمحيط = 2 × (الطول + العرض). مساحة المثلث = ½ × القاعدة × الارتفاع.'],
+      gen(lvl, lang) {
+        const l = R(3, 12 + lvl * 3), w = R(2, l);
+        const t = lvl >= 3 ? R(0, 2) : R(0, 1);
+        if (t === 0) return { kind: 'mcq', q: L(lang, `A rectangle is ${l} cm long and ${w} cm wide. What is its area (cm²)?`, `مستطيل طوله ${l} سم وعرضه ${w} سم. ما مساحته (سم²)؟`), ...numOptions(l * w, [2 * (l + w), l + w]), hint: L(lang, 'Area = length × width.', 'المساحة = الطول × العرض.'), explain: `${l} × ${w} = ${l * w} cm²` };
+        if (t === 1) return { kind: 'input', q: L(lang, `A rectangle is ${l} cm by ${w} cm. What is its perimeter (cm)?`, `مستطيل أبعاده ${l} سم و${w} سم. ما محيطه (سم)؟`), answer: 2 * (l + w), hint: L(lang, 'Add all four sides: 2 × (length + width).', 'اجمع الأضلاع الأربعة: 2 × (الطول + العرض).'), explain: `2 × (${l} + ${w}) = ${2 * (l + w)} cm` };
+        const b = R(2, 10) * 2, h = R(3, 15);
+        return { kind: 'mcq', q: L(lang, `Triangle: base ${b} cm, height ${h} cm. Area (cm²)?`, `مثلث قاعدته ${b} سم وارتفاعه ${h} سم. مساحته (سم²)؟`), ...numOptions((b * h) / 2, [b * h, b + h]), hint: L(lang, 'Area = ½ × base × height.', 'المساحة = ½ × القاعدة × الارتفاع.'), explain: `½ × ${b} × ${h} = ${(b * h) / 2} cm²` };
+      },
+    },
+    angles: {
+      en: 'Angles', ar: 'الزوايا',
+      kw: [/\bangles?\b/i, /\bdegrees?\b/i, /°/, /\bright angle\b/i, /\bacute\b|\bobtuse\b/i, /زاوية|زوايا|درجة|قائمة|حادة|منفرجة/],
+      rule: ['Angles on a straight line add to 180°, in a triangle to 180°, around a point to 360°.', 'مجموع الزوايا على مستقيم 180°، وفي المثلث 180°، وحول نقطة 360°.'],
+      gen(lvl, lang) {
+        const t = R(0, 2);
+        if (t === 0) { const a = R(20, 80), b = R(20, 160 - a - 10), ans = 180 - a - b;
+          return { kind: 'input', q: L(lang, `Two angles of a triangle are ${a}° and ${b}°. Find the third angle (°).`, `زاويتان في مثلث قياسهما ${a}° و${b}°. أوجد الزاوية الثالثة (°).`), answer: ans, hint: L(lang, 'Angles in a triangle add up to 180°.', 'مجموع زوايا المثلث 180°.'), explain: `180 − ${a} − ${b} = ${ans}°` }; }
+        if (t === 1) { const a = R(15, 165);
+          return { kind: 'mcq', q: L(lang, `Angles on a straight line: one is ${a}°. The other is?`, `زاويتان على مستقيم، إحداهما ${a}°. ما الأخرى؟`), ...numOptions(180 - a, [360 - a, 90 - a > 0 ? 90 - a : a + 10]), hint: L(lang, 'They add up to 180°.', 'مجموعهما 180°.'), explain: `180 − ${a} = ${180 - a}°` }; }
+        const a = R(5, 175); const type = a < 90 ? 'acute' : a === 90 ? 'right' : 'obtuse';
+        const names = { acute: L(lang, 'Acute', 'حادة'), right: L(lang, 'Right', 'قائمة'), obtuse: L(lang, 'Obtuse', 'منفرجة') };
+        const opts = shuffle(Object.values(names));
+        return { kind: 'mcq', q: L(lang, `An angle of ${a}° is…`, `زاوية قياسها ${a}° هي…`), options: opts, answer: opts.indexOf(names[type]), hint: L(lang, 'Acute < 90°, right = 90°, obtuse between 90° and 180°.', 'الحادة أقل من 90°، والقائمة 90°، والمنفرجة بين 90° و180°.'), explain: `${a}° → ${names[type]}` };
+      },
+    },
+    factors: {
+      en: 'Factors, multiples & primes', ar: 'العوامل والمضاعفات والأعداد الأولية',
+      kw: [/\bfactors?\b/i, /\bmultiples?\b/i, /\bprime\b/i, /\bLCM\b|\bHCF\b|\bGCF\b|\bGCD\b/i, /عامل|عوامل|مضاعف|أولي|القاسم المشترك|المضاعف المشترك/],
+      rule: ['A prime has exactly two factors: 1 and itself. LCM = smallest common multiple; GCF = greatest common factor.', 'العدد الأولي له عاملان فقط: 1 ونفسه. المضاعف المشترك الأصغر وأكبر عامل مشترك.'],
+      gen(lvl, lang) {
+        const t = R(0, 2);
+        if (t === 0) { const n = R(2, 60);
+          return { kind: 'tf', q: L(lang, `${n} is a prime number`, `${n} عدد أولي`), answer: isPrime(n), hint: L(lang, 'Try dividing by 2, 3, 5 and 7.', 'جرّب القسمة على 2 و3 و5 و7.'), explain: isPrime(n) ? L(lang, `${n} has only the factors 1 and ${n}.`, `للعدد ${n} عاملان فقط: 1 و${n}.`) : L(lang, `${n} can be divided by ${[2, 3, 5, 7].find((p) => n % p === 0 && n !== p) || 1}.`, `${n} يقبل القسمة على ${[2, 3, 5, 7].find((p) => n % p === 0 && n !== p) || 1}.`) }; }
+        const a = R(2, 12) * R(1, 3), b = R(2, 12) * R(1, 3);
+        if (t === 1) return { kind: 'input', q: L(lang, `Greatest common factor of ${a} and ${b}?`, `أكبر عامل مشترك للعددين ${a} و${b}؟`), answer: gcd(a, b), hint: L(lang, 'List the factors of both numbers and find the biggest one they share.', 'اكتب عوامل العددين وابحث عن أكبر عامل مشترك.'), explain: `GCF(${a}, ${b}) = ${gcd(a, b)}` };
+        return { kind: 'mcq', q: L(lang, `Least common multiple of ${a} and ${b}?`, `المضاعف المشترك الأصغر للعددين ${a} و${b}؟`), ...numOptions(lcm(a, b), [a * b, gcd(a, b)]), hint: L(lang, 'Count up in multiples of the bigger number until the smaller one divides it.', 'عدّ بمضاعفات العدد الأكبر حتى يقبل القسمة على الأصغر.'), explain: `LCM(${a}, ${b}) = ${lcm(a, b)}` };
+      },
+    },
+    integers: {
+      en: 'Negative numbers', ar: 'الأعداد السالبة',
+      kw: [/\bnegative\b/i, /\bintegers?\b/i, /\bnumber line\b/i, /سالب|صحيحة|خط الأعداد/],
+      rule: ['Adding a negative is like subtracting. Two negatives multiplied give a positive.', 'جمع عدد سالب يشبه الطرح. حاصل ضرب عددين سالبين موجب.'],
+      gen(lvl, lang) {
+        const a = R(-15, 15), b = R(-15, 15); if (Math.random() < 0.5) { const ans = a + b;
+          return { kind: 'mcq', q: `(${a}) + (${b}) = ?`, ...numOptions(ans, [a - b, -ans]), hint: L(lang, 'Use a number line: move right for positive, left for negative.', 'استخدم خط الأعداد: يميناً للموجب ويساراً للسالب.'), explain: `(${a}) + (${b}) = ${ans}` }; }
+        return { kind: 'tf', q: `${a} > ${b}`, answer: a > b, hint: L(lang, 'Numbers further right on the number line are bigger.', 'العدد الأبعد إلى اليمين على خط الأعداد هو الأكبر.'), explain: `${a} ${a > b ? '>' : a < b ? '<' : '='} ${b}` };
+      },
+    },
+    equations: {
+      en: 'Equations', ar: 'المعادلات',
+      kw: [/\bequations?\b/i, /\bsolve\b/i, /\bunknown\b/i, /\b[xyn]\s*[+\-=]/i, /\d\s*[xyn]\b/, /معادلة|حل|مجهول|المتغير/],
+      rule: ['Do the same thing to both sides: undo + or − first, then × or ÷.', 'نفّذ العملية نفسها على الطرفين: تخلّص من الجمع أو الطرح أولاً ثم من الضرب أو القسمة.'],
+      gen(lvl, lang) {
+        const x = R(-5, 12), a = lvl >= 3 ? R(2, 9) : 1, b = R(1, 20), c = a * x + b;
+        const q = `${a === 1 ? '' : a}x + ${b} = ${c}`;
+        if (Math.random() < 0.5) return { kind: 'input', q: L(lang, `Solve: ${q}. x = ?`, `حُلّ: ${q}. x = ؟`), answer: x, hint: L(lang, `Subtract ${b} from both sides${a > 1 ? `, then divide by ${a}` : ''}.`, `اطرح ${b} من الطرفين${a > 1 ? ` ثم اقسم على ${a}` : ''}.`), explain: `${a === 1 ? '' : a}x = ${c - b}${a > 1 ? ` → x = ${x}` : ''}` };
+        return { kind: 'mcq', q: L(lang, `Solve: ${q}`, `حُلّ: ${q}`), ...txtOptions(`x = ${x}`, [`x = ${x + 1}`, `x = ${c + b}`, `x = ${-x || x + 2}`]), hint: L(lang, `Subtract ${b} from both sides first.`, `اطرح ${b} من الطرفين أولاً.`), explain: `${a === 1 ? '' : a}x = ${c - b} → x = ${x}` };
+      },
+    },
+    sequences: {
+      en: 'Sequences', ar: 'المتتاليات',
+      kw: [/\bsequences?\b/i, /\bpattern\b/i, /\bnext term\b/i, /\bcommon (difference|ratio)\b/i, /متتالية|نمط|الحد التالي|أساس/],
+      rule: ['Arithmetic: add the same difference each time. Geometric: multiply by the same ratio.', 'الحسابية: نضيف الفرق نفسه كل مرة. الهندسية: نضرب في النسبة نفسها.'],
+      gen(lvl, lang) {
+        if (lvl >= 3 && Math.random() < 0.4) { const a = R(1, 5), r = R(2, 3), s = [a, a * r, a * r * r, a * r ** 3];
+          return { kind: 'mcq', q: L(lang, `Next term: ${s.join(', ')}, …`, `الحد التالي: ${s.join('، ')}، …`), ...numOptions(a * r ** 4, [s[3] + (s[3] - s[2]), s[3] * 2]), hint: L(lang, `Each term is multiplied by ${r}.`, `كل حد مضروب في ${r}.`), explain: `${s[3]} × ${r} = ${a * r ** 4}` }; }
+        const a = R(1, 30), d = R(2, 12) * (Math.random() < 0.2 ? -1 : 1), s = [a, a + d, a + 2 * d, a + 3 * d];
+        return { kind: 'input', q: L(lang, `Next term: ${s.join(', ')}, …`, `الحد التالي: ${s.join('، ')}، …`), answer: a + 4 * d, hint: L(lang, 'Find the difference between two neighbouring terms.', 'أوجد الفرق بين حدّين متتاليين.'), explain: L(lang, `The difference is ${d}: ${s[3]} + ${d} = ${a + 4 * d}`, `الفرق ${d}: ${s[3]} + ${d} = ${a + 4 * d}`) };
+      },
+    },
+    exponents: {
+      en: 'Powers & roots', ar: 'القوى والجذور',
+      kw: [/\bpowers?\b/i, /\bexponents?\b/i, /\bsquared?\b/i, /\bcubed?\b/i, /\bsquare root\b/i, /√|²|³|\^/, /أس|قوة|جذر|مربع|مكعب/],
+      rule: ['aⁿ means a multiplied by itself n times. √a is the number that squared gives a. aᵐ × aⁿ = aᵐ⁺ⁿ.', 'aⁿ تعني ضرب a في نفسه n مرة. √a هو العدد الذي مربعه a. aᵐ × aⁿ = aᵐ⁺ⁿ.'],
+      gen(lvl, lang) {
+        const t = R(0, 2);
+        if (t === 0) { const a = R(2, 15);
+          return { kind: 'mcq', q: `${a}² = ?`, ...numOptions(a * a, [a * 2, a * a + a]), hint: L(lang, `${a}² = ${a} × ${a}`, `${a}² = ${a} × ${a}`), explain: `${a} × ${a} = ${a * a}` }; }
+        if (t === 1) { const a = R(2, 15);
+          return { kind: 'input', q: `√${a * a} = ?`, answer: a, hint: L(lang, `Which number times itself is ${a * a}?`, `ما العدد الذي إذا ضُرب في نفسه أعطى ${a * a}؟`), explain: `${a} × ${a} = ${a * a}` }; }
+        const m = R(2, 6), n = R(2, 6);
+        return { kind: 'mcq', q: `x${sup(m)} × x${sup(n)} = ?`, ...txtOptions(`x${sup(m + n)}`, [`x${sup(m * n)}`, `2x${sup(m + n)}`, `x${sup(Math.abs(m - n) || 1)}`]), hint: L(lang, 'Same base: add the powers.', 'الأساس نفسه: اجمع الأسس.'), explain: `x${sup(m)} × x${sup(n)} = x${sup(m + n)}` };
+      },
+    },
+    ratio: {
+      en: 'Ratio', ar: 'النسبة والتناسب',
+      kw: [/\bratios?\b/i, /\bproportion/i, /\b\d+\s*:\s*\d+\b/, /نسبة|تناسب/],
+      rule: ['Simplify a ratio like a fraction. To share in a ratio, add the parts, find one part, then multiply.', 'بسّط النسبة كما تبسّط الكسر. للتقسيم بنسبة: اجمع الأجزاء ثم أوجد قيمة الجزء الواحد ثم اضرب.'],
+      gen(lvl, lang) {
+        if (Math.random() < 0.5) { const k = R(2, 8), a = R(1, 7), b = R(1, 7), g = gcd(a, b);
+          return { kind: 'mcq', q: L(lang, `Simplify the ratio ${a * k} : ${b * k}`, `بسّط النسبة ${a * k} : ${b * k}`), ...txtOptions(`${a / g} : ${b / g}`, [`${b / g} : ${a / g}`, `${a * k / 2} : ${b * k}`, `${a + 1} : ${b}`]), hint: L(lang, 'Divide both parts by their greatest common factor.', 'اقسم الجزأين على أكبر عامل مشترك.'), explain: `÷ ${g * k}: ${a / g} : ${b / g}` }; }
+        const a = R(1, 5), b = R(1, 5), unit = R(2, 12), total = (a + b) * unit;
+        return { kind: 'input', q: L(lang, `Share ${total} in the ratio ${a} : ${b}. How much is the first share?`, `قسّم ${total} بنسبة ${a} : ${b}. كم الجزء الأول؟`), answer: a * unit, hint: L(lang, `There are ${a + b} parts; one part is ${total} ÷ ${a + b}.`, `عدد الأجزاء ${a + b}؛ الجزء الواحد ${total} ÷ ${a + b}.`), explain: `${total} ÷ ${a + b} = ${unit}, × ${a} = ${a * unit}` };
+      },
+    },
+  };
+  function sup(n) { return String(n).split('').map((d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+d] ?? d).join(''); }
+  function txtOptions(ans, wrong) {
+    const set = new Set([ans]); for (const w of wrong) if (set.size < 4) set.add(w);
+    const o = shuffle([...set]); return { options: o, answer: o.indexOf(ans) };
+  }
+  const DEFAULTS = { 4: ['addition', 'multiplication', 'placevalue', 'fractions'], 5: ['fractions', 'decimals', 'multiplication', 'geometry'], 6: ['percent', 'ratio', 'factors', 'integers'], 8: ['equations', 'sequences', 'exponents', 'integers'] };
+  const levelOf = (g) => ({ 4: 1, 5: 2, 6: 3, 8: 4 }[g] || 3);
+
+  /* ---------- text analysis ---------- */
+  const VOCAB_EN = ['numerator', 'denominator', 'fraction', 'decimal', 'percent', 'ratio', 'factor', 'multiple', 'prime', 'product', 'sum', 'difference', 'quotient', 'remainder', 'area', 'perimeter', 'angle', 'triangle', 'rectangle', 'square', 'equation', 'variable', 'sequence', 'term', 'exponent', 'power', 'integer', 'digit', 'place value', 'average', 'mean', 'median', 'radius', 'diameter', 'parallel', 'perpendicular', 'vertex', 'symmetry'];
+  const VOCAB_AR = ['البسط', 'المقام', 'الكسر', 'العشري', 'النسبة', 'العامل', 'المضاعف', 'الأولي', 'المجموع', 'الفرق', 'المساحة', 'المحيط', 'الزاوية', 'المثلث', 'المستطيل', 'المربع', 'المعادلة', 'المتغير', 'المتتالية', 'الحد', 'الأس', 'القوة', 'الجذر', 'المنزلة', 'المتوسط', 'الوسيط', 'نصف القطر', 'القطر', 'التماثل'];
+
+  function normalise(text) {
+    return String(text || '')
+      .replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+      .replace(/[۰-۹]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+      .replace(/[−–—]/g, '-').replace(/×/g, '*').replace(/٫/g, '.').replace(/[ \t]+/g, ' ');
+  }
+  const OPS = { '+': (a, b) => a + b, '-': (a, b) => a - b, '*': (a, b) => a * b, '/': (a, b) => (b ? a / b : NaN) };
+  const STOP = /^(examples?|exercises?|notes?|questions?|answers?|solutions?|lesson|unit|page|homework|activity|task|remember|key words?|مثال|أمثلة|تمرين|تمارين|ملاحظة|سؤال|الحل|الدرس|الوحدة|واجب|نشاط|تذكر)$/i;
+  const SHOW = { '+': '+', '-': '−', '*': '×', '/': '÷' };
+
+  function analyse(rawText, opts = {}) {
+    const text = normalise(rawText);
+    const arabic = (text.match(/[\u0600-\u06FF]/g) || []).length;
+    const latin = (text.match(/[A-Za-z]/g) || []).length;
+    const lang = opts.lang || (arabic > latin ? 'ar' : 'en');
+    const topics = {};
+    for (const [k, t] of Object.entries(TOPICS)) { let s = 0; for (const re of t.kw) { const g = new RegExp(re.source, re.flags.includes('g') ? re.flags : re.flags + 'g'); s += (text.match(g) || []).length; } if (s) topics[k] = s; }
+    const facts = [], blanks = [], seen = new Set();
+    const eq = /(-?\d+(?:\.\d+)?)\s*([+\-*/x÷])\s*(-?\d+(?:\.\d+)?)\s*=\s*(-?\d+(?:\.\d+)?|\?|_+|…|\.{3})?/gi;
+    let m;
+    while ((m = eq.exec(text))) {
+      const a = +m[1], op = m[2].toLowerCase() === 'x' ? '*' : m[2] === '÷' ? '/' : m[2], b = +m[3], res = OPS[op](a, b);
+      if (!Number.isFinite(res) || Math.abs(a) > 1e6 || Math.abs(b) > 1e6) continue;
+      const key = a + op + b; if (seen.has(key)) continue; seen.add(key);
+      if (m[4] && /^-?\d/.test(m[4])) { if (Math.abs(+m[4] - res) < 1e-9) facts.push({ a, op, b, res }); }
+      else blanks.push({ a, op, b, res });
+    }
+    const fractions = [...text.matchAll(/(?<![\d.])(\d{1,2})\/(\d{1,2})(?![\d.])/g)].map((x) => [+x[1], +x[2]]).filter(([n, d]) => d > 1 && n > 0 && n < 100).slice(0, 6);
+    const defs = [];
+    for (const line of text.split(/\n|(?<=[.!؟?])\s+/)) {
+      const l = line.trim(); if (l.length < 10 || l.length > 200) continue;
+      const d = l.match(/^([A-Za-z][A-Za-z \-]{1,38}?)\s*(?:\bis\b|\bare\b|\bmeans\b|:|-)\s+(.{6,160})$/i) || l.match(/^([\u0600-\u06FF][\u0600-\u06FF ]{1,38}?)\s*(?:هو|هي|يعني|تعني|:|-)\s+(.{6,160})$/);
+      if (d && !/\d/.test(d[1]) && !STOP.test(d[1].trim()) && (d[2].match(/\d/g) || []).length < d[2].length * 0.25 && d[1].split(' ').length <= 4) defs.push({ term: d[1].trim().replace(/^(the|a|an)\s+/i, ''), def: d[2].trim().replace(/[.。]+$/, '') });
+    }
+    const vocab = lang === 'ar' ? VOCAB_AR : VOCAB_EN;
+    const sentences = text.split(/(?<=[.!?؟])\s+|\n/).map((s) => s.trim()).filter((s) => s.length > 25 && s.length < 180);
+    const cloze = [];
+    for (const s of sentences) { const w = vocab.find((v) => new RegExp(lang === 'ar' ? v : `\\b${v}s?\\b`, 'i').test(s)); if (w) cloze.push({ s, w }); if (cloze.length >= 6) break; }
+    return { lang, topics, facts: facts.slice(0, 12), blanks: blanks.slice(0, 12), fractions, defs: dedupe(defs, (d) => d.term.toLowerCase()).slice(0, 8), cloze, chars: text.length };
+  }
+  const dedupe = (a, k) => { const s = new Set(); return a.filter((x) => (s.has(k(x)) ? false : s.add(k(x)))); };
+
+  /* ---------- activity builders from the lesson text ---------- */
+  function fromEquation(f, lang, kind) {
+    const q = `${fmt(f.a)} ${SHOW[f.op]} ${fmt(f.b)} = ?`;
+    const near = f.op === '*' ? [f.a + f.b, f.res + f.a] : f.op === '+' ? [f.a - f.b, f.res + 10] : f.op === '-' ? [f.a + f.b, f.b - f.a] : [f.a * f.b, f.res + 1];
+    const base = { topic: { '+': 'addition', '-': 'subtraction', '*': 'multiplication', '/': 'division' }[f.op], src: 'text', seed: { op: f.op, a: f.a, b: f.b }, explain: `${fmt(f.a)} ${SHOW[f.op]} ${fmt(f.b)} = ${fmt(f.res)}`, hint: L(lang, 'This one is from your lesson. Work it out step by step.', 'هذا السؤال من درسك. حلّه خطوة بخطوة.') };
+    if (kind === 'tf') { const wrong = Math.random() < 0.5; const shown = wrong ? round(f.res + pick([-2, -1, 1, 2, 10]), 3) : f.res;
+      return { ...base, kind: 'tf', q: `${fmt(f.a)} ${SHOW[f.op]} ${fmt(f.b)} = ${fmt(shown)}`, answer: !wrong }; }
+    if (kind === 'mcq') return { ...base, kind: 'mcq', q, ...numOptions(f.res, near) };
+    return { ...base, kind: 'input', q, answer: f.res };
+  }
+  function similarEquation(seed) {
+    const j = (n) => Math.max(1, Math.round(n + R(-Math.max(2, n * 0.2), Math.max(2, n * 0.2))));
+    let a = j(seed.a), b = j(seed.b);
+    if (seed.op === '-' && b > a) [a, b] = [b, a];
+    if (seed.op === '/') { b = Math.max(2, b); a = b * Math.max(2, Math.round(seed.a / Math.max(1, seed.b)) + R(-2, 2)); }
+    return { a, op: seed.op, b, res: OPS[seed.op](a, b) };
+  }
+
+  /* ---------- generate a full activity set ---------- */
+  function finalize(a, lang) { return { id: uid(), lang, pts: 10, ...a }; }
+  function generate(an, opts = {}) {
+    const lang = opts.lang || an.lang || 'en', lvl = levelOf(opts.grade), want = opts.count || 10, out = [];
+    const kinds = ['mcq', 'input', 'tf'];
+    an.facts.slice(0, 4).forEach((f, i) => out.push(finalize(fromEquation(f, lang, kinds[i % 3]), lang)));
+    an.blanks.slice(0, 3).forEach((f) => out.push(finalize(fromEquation(f, lang, 'input'), lang)));
+    an.fractions.slice(0, 2).forEach(([n, d]) => { const g = gcd(n, d); if (g > 1) out.push(finalize({ kind: 'mcq', topic: 'fractions', src: 'text', q: L(lang, `Simplify ${n}/${d}`, `بسّط الكسر ${n}/${d}`), ...txtOptions(`${n / g}/${d / g}`, [`${n}/${d / g}`, `${n / g + 1}/${d / g}`, `${n - 1}/${d}`]), hint: L(lang, `Divide both by ${g}.`, `اقسم البسط والمقام على ${g}.`), explain: `${n}/${d} = ${n / g}/${d / g}` }, lang)); });
+    if (an.defs.length >= 3) { const ds = an.defs.slice(0, 5); out.push(finalize({ kind: 'match', topic: 'vocabulary', src: 'text', q: L(lang, 'Match each word with its meaning', 'صِل كل كلمة بمعناها'), pairs: ds.map((d) => [d.term, d.def.length > 70 ? d.def.slice(0, 68) + '…' : d.def]), hint: L(lang, 'Start with the words you are sure about.', 'ابدأ بالكلمات التي تعرفها جيداً.'), explain: ds.map((d) => `${d.term}: ${d.def}`).join(' · ') }, lang)); }
+    else an.defs.slice(0, 2).forEach((d) => { const others = an.defs.filter((x) => x !== d).map((x) => x.term); const vocab = lang === 'ar' ? VOCAB_AR : VOCAB_EN;
+      out.push(finalize({ kind: 'mcq', topic: 'vocabulary', src: 'text', q: L(lang, `Which word means: “${d.def}”?`, `أي كلمة تعني: «${d.def}»؟`), ...txtOptions(d.term, shuffle([...others, ...vocab.filter((v) => v.toLowerCase() !== d.term.toLowerCase())]).slice(0, 3)), hint: L(lang, 'Re-read the definitions in your lesson.', 'أعد قراءة التعريفات في درسك.'), explain: `${d.term}: ${d.def}` }, lang)); });
+    an.cloze.slice(0, 2).forEach(({ s, w }) => { const vocab = lang === 'ar' ? VOCAB_AR : VOCAB_EN; const re = new RegExp(lang === 'ar' ? w : `\\b${w}(s?)\\b`, 'i');
+      out.push(finalize({ kind: 'mcq', topic: 'vocabulary', src: 'text', q: s.replace(re, '_____'), ...txtOptions(w, shuffle(vocab.filter((v) => v !== w)).slice(0, 3)), hint: L(lang, 'Which maths word fits the sentence?', 'أي مصطلح رياضي يناسب الجملة؟'), explain: s }, lang)); });
+    // fill up with generated practice for the detected topics (most mentioned first)
+    let topics = Object.entries(an.topics).sort((a, b) => b[1] - a[1]).map((x) => x[0]);
+    if (!topics.length) topics = DEFAULTS[opts.grade] || DEFAULTS[6];
+    let i = 0, guard = 0;
+    while (out.length < want && guard++ < 60) { const k = topics[i++ % topics.length]; const g = TOPICS[k].gen(lvl, lang); out.push(finalize({ ...g, topic: k, src: 'topic' }, lang)); }
+    return shuffleKeepVariety(out.slice(0, Math.max(want, out.length > want + 4 ? want + 4 : out.length)));
+  }
+  function shuffleKeepVariety(a) { const s = shuffle(a); for (let i = 1; i < s.length; i++) if (s[i].kind === s[i - 1].kind) { const j = s.findIndex((x, k) => k > i && x.kind !== s[i - 1].kind); if (j > 0) [s[i], s[j]] = [s[j], s[i]]; } return s; }
+
+  /* ---------- practice built from a student's mistakes ---------- */
+  function practiceFrom(wrong, opts = {}) {
+    const lang = opts.lang || 'en', lvl = levelOf(opts.grade), out = [];
+    for (const w of wrong) {
+      if (w.seed && OPS[w.seed.op]) { for (let k = 0; k < 2; k++) out.push(finalize({ ...fromEquation(similarEquation(w.seed), lang, k ? 'mcq' : 'input'), src: 'practice', hint: L(lang, 'Like the one you missed: go slowly and check your answer.', 'مثل السؤال الذي أخطأت فيه: تمهّل وتحقّق من إجابتك.') }, lang)); continue; }
+      if (w.topic && TOPICS[w.topic]) { for (let k = 0; k < 2; k++) out.push(finalize({ ...TOPICS[w.topic].gen(lvl, lang), topic: w.topic, src: 'practice' }, lang)); continue; }
+      if (w.kind === 'match' && w.pairs) { out.push(finalize({ ...w, id: undefined, pairs: shuffle(w.pairs), src: 'practice' }, lang)); continue; }
+      if (w.kind === 'mcq' && w.options) { const o = shuffle(w.options); out.push(finalize({ ...w, id: undefined, options: o, answer: o.indexOf(w.options[w.answer]), src: 'practice' }, lang)); }
+    }
+    return out.slice(0, opts.max || 10);
+  }
+
+  /* ---------- key points sheet ---------- */
+  function keyPoints(an, lang) {
+    lang = lang || an.lang;
+    const topics = Object.entries(an.topics).sort((a, b) => b[1] - a[1]).map((x) => x[0]).slice(0, 5);
+    return {
+      topics: topics.map((k) => ({ name: TOPICS[k][lang === 'ar' ? 'ar' : 'en'], rule: TOPICS[k].rule[lang === 'ar' ? 1 : 0] })),
+      definitions: an.defs,
+      examples: an.facts.slice(0, 8).map((f) => `${fmt(f.a)} ${SHOW[f.op]} ${fmt(f.b)} = ${fmt(f.res)}`),
+    };
+  }
+
+  window.MathGen = { analyse, generate, practiceFrom, keyPoints, TOPICS, normalise };
+})();

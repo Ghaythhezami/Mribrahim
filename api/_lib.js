@@ -1,3 +1,4 @@
+import * as webpush from 'web-push';
 import { neon } from '@neondatabase/serverless';
 import { timingSafeEqual } from 'node:crypto';
 
@@ -40,6 +41,41 @@ export function ensure() {
       created_at BIGINT NOT NULL
     )`;
     await sql`CREATE INDEX IF NOT EXISTS items_place ON items (grade, sem, cat)`;
+    await sql`ALTER TABLE items ADD COLUMN IF NOT EXISTS activities JSONB NOT NULL DEFAULT '[]'::jsonb`;
+    await sql`ALTER TABLE items ADD COLUMN IF NOT EXISTS source_text TEXT NOT NULL DEFAULT ''`;
+    await sql`ALTER TABLE items ADD COLUMN IF NOT EXISTS lang TEXT NOT NULL DEFAULT 'en'`;
+    await sql`ALTER TABLE items ADD COLUMN IF NOT EXISTS docs JSONB NOT NULL DEFAULT '{}'::jsonb`;
+    await sql`CREATE TABLE IF NOT EXISTS sessions (
+      id TEXT PRIMARY KEY,
+      item_id TEXT NOT NULL,
+      name TEXT NOT NULL,
+      cls TEXT NOT NULL DEFAULT '',
+      device TEXT NOT NULL,
+      started_at BIGINT NOT NULL,
+      last_seen BIGINT NOT NULL,
+      seconds INT NOT NULL DEFAULT 0,
+      score INT NOT NULL DEFAULT 0,
+      answers JSONB NOT NULL DEFAULT '[]'::jsonb,
+      finished_at BIGINT,
+      practice JSONB NOT NULL DEFAULT '[]'::jsonb,
+      practice_at BIGINT
+    )`;
+    await sql`CREATE INDEX IF NOT EXISTS sessions_item ON sessions (item_id)`;
+    await sql`CREATE UNIQUE INDEX IF NOT EXISTS sessions_student ON sessions (item_id, device, lower(name))`;
+    await sql`CREATE TABLE IF NOT EXISTS events (
+      id BIGSERIAL PRIMARY KEY,
+      kind TEXT NOT NULL,
+      item_id TEXT NOT NULL,
+      title TEXT NOT NULL DEFAULT '',
+      student TEXT NOT NULL DEFAULT '',
+      detail TEXT NOT NULL DEFAULT '',
+      at BIGINT NOT NULL
+    )`;
+    await sql`CREATE TABLE IF NOT EXISTS push_subs (
+      endpoint TEXT PRIMARY KEY,
+      sub JSONB NOT NULL,
+      created_at BIGINT NOT NULL
+    )`;
     const files = JSON.stringify([
       { url: '/files/Grade8-Final-Revision-S1.pdf', name: 'Grade 8 Final Revision S1.pdf', type: 'application/pdf' },
     ]);
@@ -77,3 +113,35 @@ export function cleanFiles(files) {
   }
   return out;
 }
+
+// Records an event (shown live in the teacher panel) and sends a push notification to the teacher's devices.
+const VAPID = { pub: process.env.VAPID_PUBLIC_KEY, priv: process.env.VAPID_PRIVATE_KEY, subject: process.env.VAPID_SUBJECT || 'mailto:teacher@example.com' };
+if (VAPID.pub && VAPID.priv) webpush.setVapidDetails(VAPID.subject, VAPID.pub, VAPID.priv);
+export const vapidPublicKey = () => VAPID.pub || '';
+
+export async function sendPush(payload) {
+  if (!VAPID.pub || !VAPID.priv) return 0;
+  const subs = await sql`SELECT endpoint, sub FROM push_subs`;
+  let sent = 0;
+  await Promise.all(
+    subs.map(async (r) => {
+      try {
+        await webpush.sendNotification(r.sub, JSON.stringify(payload), { TTL: 3600 });
+        sent++;
+      } catch (e) {
+        if (e && (e.statusCode === 404 || e.statusCode === 410)) await sql`DELETE FROM push_subs WHERE endpoint = ${r.endpoint}`;
+      }
+    })
+  );
+  return sent;
+}
+
+export async function notify(kind, item, student, detail) {
+  const title = item?.title || '';
+  await sql`INSERT INTO events (kind, item_id, title, student, detail, at) VALUES (${kind}, ${item?.id || ''}, ${title}, ${student}, ${detail}, ${Date.now()})`;
+  await sql`DELETE FROM events WHERE id < (SELECT COALESCE(MAX(id), 0) - 500 FROM events)`;
+  const head = kind === 'join' ? `${student} joined` : kind === 'finish' ? `${student} finished` : student;
+  await sendPush({ title: `${head} · ${title}`, body: detail, tag: `${kind}-${item?.id}-${student}`, url: `/#students-${item?.id || ''}` }).catch(() => 0);
+}
+
+export const str = (v, n) => String(v ?? '').slice(0, n);

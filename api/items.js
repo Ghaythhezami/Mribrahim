@@ -9,14 +9,18 @@ const shape = (r) => ({
   title: r.title,
   notes: r.notes,
   files: r.files || [],
+  activities: r.activities || [],
+  lang: r.lang || 'en',
+  docs: r.docs ? { keypoints: r.docs.keypoints || null } : {},
   at: Number(r.created_at),
 });
 
-export async function GET() {
+export async function GET(req) {
   try {
     await ensure();
     const rows = await sql`SELECT * FROM items ORDER BY created_at DESC`;
-    return json({ items: rows.map(shape) });
+    const teacher = req && isTeacher(req);
+    return json({ items: rows.map((r) => (teacher ? { ...shape(r), source_text: r.source_text, docs: r.docs || {} } : shape(r))) });
   } catch (e) {
     return json({ error: e.message }, 500);
   }
@@ -32,7 +36,13 @@ function readItem(b) {
   if (!title) return { error: 'Please add a title' };
   if (!files) return { error: 'One of the files is not allowed' };
   if (!notes.trim() && !files.length) return { error: 'Add notes or at least one file' };
-  return { grade, sem, cat, title, notes, files };
+  const activities = Array.isArray(b.activities) ? b.activities.slice(0, 60) : [];
+  if (JSON.stringify(activities).length > 300000) return { error: 'Too many activities' };
+  const source_text = String(b.source_text || '').slice(0, 100000);
+  const lang = b.lang === 'ar' ? 'ar' : 'en';
+  const docs = b.docs && typeof b.docs === 'object' ? b.docs : {};
+  if (JSON.stringify(docs).length > 400000) return { error: 'Lesson text is too long' };
+  return { grade, sem, cat, title, notes, files, activities, source_text, lang, docs };
 }
 
 async function body(req) {
@@ -52,8 +62,9 @@ export async function POST(req) {
   try {
     await ensure();
     const id = 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-    const rows = await sql`INSERT INTO items (id, grade, sem, cat, title, notes, files, created_at)
-      VALUES (${id}, ${v.grade}, ${v.sem}, ${v.cat}, ${v.title}, ${v.notes}, ${JSON.stringify(v.files)}::jsonb, ${Date.now()})
+    const rows = await sql`INSERT INTO items (id, grade, sem, cat, title, notes, files, activities, source_text, lang, docs, created_at)
+      VALUES (${id}, ${v.grade}, ${v.sem}, ${v.cat}, ${v.title}, ${v.notes}, ${JSON.stringify(v.files)}::jsonb,
+        ${JSON.stringify(v.activities)}::jsonb, ${v.source_text}, ${v.lang}, ${JSON.stringify(v.docs)}::jsonb, ${Date.now()})
       RETURNING *`;
     return json({ item: shape(rows[0]) }, 201);
   } catch (e) {
@@ -75,7 +86,8 @@ export async function PUT(req) {
     const old = await sql`SELECT files FROM items WHERE id = ${id}`;
     if (!old.length) return json({ error: 'Not found' }, 404);
     const rows = await sql`UPDATE items SET grade = ${v.grade}, sem = ${v.sem}, cat = ${v.cat}, title = ${v.title},
-      notes = ${v.notes}, files = ${JSON.stringify(v.files)}::jsonb WHERE id = ${id} RETURNING *`;
+      notes = ${v.notes}, files = ${JSON.stringify(v.files)}::jsonb, activities = ${JSON.stringify(v.activities)}::jsonb,
+      source_text = ${v.source_text}, lang = ${v.lang}, docs = ${JSON.stringify(v.docs)}::jsonb WHERE id = ${id} RETURNING *`;
     const keep = new Set(v.files.map((f) => f.url));
     const gone = (old[0].files || []).map((f) => f.url).filter((u) => /^https:\/\//.test(u) && !keep.has(u));
     if (gone.length) await del(gone).catch(() => {});
@@ -92,6 +104,7 @@ export async function DELETE(req) {
   try {
     await ensure();
     const rows = await sql`DELETE FROM items WHERE id = ${id} RETURNING files`;
+    await sql`DELETE FROM sessions WHERE item_id = ${id}`;
     if (!rows.length) return json({ error: 'Not found' }, 404);
     const urls = (rows[0].files || []).map((f) => f.url).filter((u) => /^https:\/\//.test(u));
     if (urls.length) await del(urls).catch(() => {});
