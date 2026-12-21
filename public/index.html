@@ -332,6 +332,7 @@ html[lang=ar] .who b{font-family:"Baloo Bhaijaan 2"}
 .qf .st{position:absolute;top:4px;inset-inline-start:4px;font-size:11px;font-weight:800;background:#000a;color:#fff;border-radius:99px;padding:2px 8px}
 .saverow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .saverow .go{flex:1;min-width:200px}
+.ebar{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;background:var(--hint);border-inline-start:6px solid var(--sun);border-radius:14px;padding:8px 12px;margin-bottom:12px}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:97;background:var(--ink);color:var(--bg);font-weight:800;border-radius:16px;padding:12px 18px;max-width:calc(100% - 32px);animation:pop .35s both}
 /* lightbox */
 .lbx .nav2{display:flex;gap:8px;justify-content:center;margin-top:10px}
@@ -368,7 +369,7 @@ en:{langBtn:'عربي',appName:'Mr Ibrahim Ali',role:'Maths teacher',platform:"M
  needTitle:'Please add a title.',needContent:'Add notes or at least one file.',onlyTypes:'Only photos and PDF files can be added.',tooBig:'{f} is larger than 50 MB.',wait:'Wait for the photos to finish compressing.',
  uploadingN:'Uploading {a} of {b} files…',saving:'Saving…',saved:'Saved to {g} · {s} · {c}.',someFailed:'Some files failed to upload. Press Save to try them again.',saveErr:'Could not save: {e}',codeExpired:'the teacher code is no longer valid. Press Lock and enter it again.',uploaderMissing:'The uploader did not load. Refresh the page and try again.',
  savedBytes:'{n} files · {a} after compression (saved {b})',filesCount:'{n} files ready',
- uploadedMaterial:'Uploaded material',view:'View',del:'Delete',delQ:'Delete this item?',delNote:'Students will no longer see it. This cannot be undone.',keep:'Keep it',delErr:'Could not delete. Check your internet or enter the teacher code again.',nothingUp:'Nothing uploaded yet. Add your first item!',notesTag:'notes',
+ uploadedMaterial:'Uploaded material',view:'View',del:'Delete',delQ:'Delete this item?',delNote:'Students will no longer see it. This cannot be undone.',keep:'Keep it',delErr:'Could not delete. Check your internet or enter the teacher code again.',nothingUp:'Nothing uploaded yet. Add your first item!',notesTag:'notes',edit:'Edit',editing:'Editing',cancelEdit:'Cancel editing',saveChanges:'Save changes',updated:'Changes saved to {g} · {s} · {c}.',existing:'Already uploaded',
  iosTitle:'Install on iPhone or iPad',ios1:'Tap the Share button in Safari.',ios2:'Choose <b>Add to Home Screen</b>.',ios3:'Tap <b>Add</b>. The app appears on your home screen.',gotIt:'Got it',
  revPlat:'Revision platform',g8s1:'Grade 8 · Semester 1',w1:'Welcome',w2:'Grade 8',w3:"to Mr Ibrahim's",w4:'Maths Revision Platform',w5:'Learn · Play · Revise',
  whoPlaying:'Who is playing?',g8rev:'Grade 8 revision',hello:'Hello, mathematician!',yourName:'Your name',namePh:'Type your full name',yourClass:'Your class',start:"Let's start!",needName:'Please write your name first.',needClass:'Please choose 8A or 8B.',
@@ -395,7 +396,7 @@ ar:{langBtn:'English',appName:'الأستاذ إبراهيم علي',role:'أس�
  needTitle:'يرجى إضافة عنوان.',needContent:'أضف ملاحظات أو ملفاً واحداً على الأقل.',onlyTypes:'يمكن إضافة الصور وملفات PDF فقط.',tooBig:'{f} أكبر من 50 ميغابايت.',wait:'انتظر حتى ينتهي ضغط الصور.',
  uploadingN:'جارٍ رفع {a} من {b} ملفات…',saving:'جارٍ الحفظ…',saved:'تم الحفظ في {g} · {s} · {c}.',someFailed:'فشل رفع بعض الملفات. اضغط حفظ لإعادة المحاولة.',saveErr:'تعذّر الحفظ: {e}',codeExpired:'رمز المعلم لم يعد صالحاً. اضغط قفل ثم أدخله مجدداً.',uploaderMissing:'لم يُحمَّل أداة الرفع. حدّث الصفحة وحاول مجدداً.',
  savedBytes:'{n} ملفات · {a} بعد الضغط (وُفّر {b})',filesCount:'{n} ملفات جاهزة',
- uploadedMaterial:'المواد المرفوعة',view:'عرض',del:'حذف',delQ:'حذف هذا العنصر؟',delNote:'لن يراه الطلاب بعد الآن. لا يمكن التراجع عن ذلك.',keep:'إبقاء',delErr:'تعذّر الحذف. تحقّق من الإنترنت أو أدخل رمز المعلم مجدداً.',nothingUp:'لم يُرفع شيء بعد. أضف أول عنصر!',notesTag:'ملاحظات',
+ uploadedMaterial:'المواد المرفوعة',view:'عرض',del:'حذف',delQ:'حذف هذا العنصر؟',delNote:'لن يراه الطلاب بعد الآن. لا يمكن التراجع عن ذلك.',keep:'إبقاء',delErr:'تعذّر الحذف. تحقّق من الإنترنت أو أدخل رمز المعلم مجدداً.',nothingUp:'لم يُرفع شيء بعد. أضف أول عنصر!',notesTag:'ملاحظات',edit:'تعديل',editing:'جارٍ التعديل',cancelEdit:'إلغاء التعديل',saveChanges:'حفظ التعديلات',updated:'تم حفظ التعديلات في {g} · {s} · {c}.',existing:'مرفوع سابقاً',
  iosTitle:'التثبيت على iPhone أو iPad',ios1:'اضغط زر المشاركة في Safari.',ios2:'اختر <b>إضافة إلى الشاشة الرئيسية</b>.',ios3:'اضغط <b>إضافة</b>، وسيظهر التطبيق على شاشتك.',gotIt:'حسناً',
  revPlat:'منصة المراجعة',g8s1:'الصف 8 · الفصل 1',w1:'أهلاً بكم',w2:'الصف الثامن',w3:'في منصة الأستاذ إبراهيم',w4:'لمراجعة الرياضيات',w5:'تعلّم · العب · راجع',
  whoPlaying:'من يلعب؟',g8rev:'مراجعة الصف 8',hello:'مرحباً يا بطل الرياضيات!',yourName:'اسمك',namePh:'اكتب اسمك الكامل',yourClass:'شعبتك',start:'لنبدأ!',needName:'يرجى كتابة اسمك أولاً.',needClass:'يرجى اختيار 8A أو 8B.',
@@ -495,7 +496,7 @@ function item(id){const i=items.find(x=>x.id===id);
  if(!i){app.innerHTML=`<section class="scr" style="background:var(--sky)">${bar('…','','')}<div class="panel gut">${loadNote()||`<p class="note">${t('removed')}</p>`}</div></section>`;wire();return}
  const C=catOf(i.cat)||CATS[1],imgs=i.files.filter(isImg),docs=i.files.filter(f=>!isImg(f));
  app.innerHTML=`<section class="scr" style="background:var(${C.c})">${bar('<span id="ttl1" dir="auto"></span>',`grade-${i.grade}-s${i.sem}-${i.cat}`,`${t('grade',{n:i.grade})} · ${t('semester',{n:i.sem})} · ${t(C.k)}`)}<div class="panel gut scroll"><div class="doc">
- ${i.at?`<div class="meta">${t('added',{d:fmtDate(i.at)})}</div>`:''}
+ ${i.at?`<div class="meta">${t('added',{d:fmtDate(i.at)})}</div>`:''}${teacherOK?`<button class="pill p-sun" id="ie" style="margin-bottom:14px">${t('edit')}</button> `:''}
  ${hasGame(i.grade,i.sem,i.cat)&&/revision/i.test(i.title||'')?`<button class="pill p-main" id="pg" style="margin-bottom:14px">${t('practise')}</button>`:''}
  ${docs.map((f,k)=>`<a class="pdf" href="${esc(furl(f))}" target="_blank" rel="noopener"><span class="ic">PDF</span><span class="pn" data-k="${k}" dir="auto"></span><span class="pill p-main" style="min-height:40px">${t('open')}</span></a>`).join('')}
  ${i.notes?`<p class="notes" dir="auto"></p>`:''}
@@ -504,7 +505,7 @@ function item(id){const i=items.find(x=>x.id===id);
  $('#ttl1').textContent=i.title||'—';
  app.querySelectorAll('.pn').forEach(e=>e.textContent=docs[+e.dataset.k].name||'Document');
  const n=app.querySelector('.notes');if(n)n.textContent=i.notes;
- wire();const pg=$('#pg');if(pg)pg.onclick=()=>go('revision-game');
+ wire();const pg=$('#pg');if(pg)pg.onclick=()=>go('revision-game');const ie=$('#ie');if(ie)ie.onclick=()=>startEdit(i);
  app.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>lightbox(imgs,+b.dataset.z))}
 function lightbox(imgs,k){const m=modal(`<img id="lbi" src="" alt=""><div class="nav2"><button class="pill p-soft" id="lp">${t('prevP')}</button><span class="cnt3" id="lc"></span><button class="pill p-soft" id="ln">${t('nextP')}</button><button class="pill p-main" data-x>${t('close')}</button></div>`,'box lbx');
  const show=()=>{$('#lbi').src=furl(imgs[k]);$('#lc').textContent=`${k+1} / ${imgs.length}`;$('#lp').disabled=k===0;$('#ln').disabled=k===imgs.length-1};show();
@@ -525,12 +526,15 @@ function otp(){const m=modal(`<h2>${t('tpanel')}</h2><p style="margin:0">${t('en
   if(ok){tcode=code;try{sessionStorage.setItem('miw-tc',code)}catch(e){}teacherOK=true;closeModal();go('teacher')}else{const b=$('#ob');b.classList.remove('no');void b.offsetWidth;b.classList.add('no');$('#om').textContent=t('wrong');ins.forEach(x=>x.value='');ins[0].focus()}};
  $('#of').addEventListener('submit',e=>{e.preventDefault();check()})}
 
-let tf={grade:8,sem:1,cat:'revisions',title:'',notes:''},queue=[],tView='form',busy=false,qid=0;
+let tf={grade:8,sem:1,cat:'revisions',title:'',notes:''},queue=[],tView='form',busy=false,qid=0,editId=null;
+const freeThumb=q=>{if(q.thumb&&q.thumb.startsWith('blob:'))URL.revokeObjectURL(q.thumb)};
+function resetForm(){queue.forEach(freeThumb);queue=[];tf.title='';tf.notes='';editId=null}
+function startEdit(i){queue.forEach(freeThumb);editId=i.id;tf={grade:i.grade,sem:i.sem,cat:i.cat,title:i.title||'',notes:i.notes||''};queue=i.files.map(f=>({id:++qid,existing:true,orig:{name:f.name||'File',size:0},file:{name:f.name||'File',type:f.type,size:0},st:'done',p:100,url:f.url,thumb:isImg(f)?furl(f):null}));tView='form';go('teacher');teacher();const m=$('#tfm');if(m)m.scrollTop=0}
 const chipRow=(key,vals)=>`<div class="chips" data-k="${key}">${vals.map(v=>`<button type="button" data-v="${v[0]}" aria-pressed="${tf[key]===v[0]}">${v[1]}</button>`).join('')}</div>`;
 function teacher(){
  app.innerHTML=`<section class="scr tch">${bar(t('tpanel'),'',t('appName'),`<button class="chip" id="lo" style="min-height:40px">${t('lock')}</button>`)}
  <div class="tw gut"><div class="tabs"><button id="t1" aria-pressed="${tView==='form'}">${t('addNew')}</button><button id="t2" aria-pressed="${tView==='list'}">${t('uploadedTab')} (<span id="uc">${items.length}</span>)</button></div>
- <form id="tfm" class="scroll" data-pane="form" ${tView!=='form'?'hidden-m':''}>
+ <form id="tfm" class="scroll" data-pane="form" ${tView!=='form'?'hidden-m':''}>${editId?`<div class="ebar"><span><b>${t('editing')}</b> <span id="eti" dir="auto"></span></span><button type="button" class="pill p-soft" id="ce" style="min-height:40px">${t('cancelEdit')}</button></div>`:''}
   <div class="fset"><span>${t('gradeL')}</span>${chipRow('grade',[4,5,6,8].map(g=>[g,t('grade',{n:g})]))}</div>
   <div class="fset"><span>${t('semL')}</span>${chipRow('sem',[1,2].map(s=>[s,t('semester',{n:s})]))}</div>
   <div class="fset"><span>${t('sectionL')}</span>${chipRow('cat',CATS.map(c=>[c.k,t(c.k)]))}</div>
@@ -539,7 +543,7 @@ function teacher(){
   <div class="fset"><span>${t('filesL')}</span><div class="drop" id="dz"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M12 16V4M7 9l5-5 5 5" stroke="var(--sky)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 16v4h16v-4" stroke="var(--sky)" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>${t('drop')}<small class="note" style="display:block">${t('dropSub')}</small>
    <div class="upbtns"><label class="pill p-main"><input type="file" id="fi" accept="image/*,application/pdf" multiple>${t('choose')}</label><label class="pill p-sun"><input type="file" id="fc" accept="image/*" capture="environment">${t('camera')}</label></div></div>
    <p class="note" id="qs" style="margin:8px 0 0"></p><div class="qgrid" id="qg"></div></div>
-  <div class="saverow"><button class="go" id="sv" style="background:var(--mint);box-shadow:0 5px 0 #0a8f6c">${t('save')}</button></div><p class="msg" id="tm"></p>
+  <div class="saverow"><button class="go" id="sv" style="background:var(--mint);box-shadow:0 5px 0 #0a8f6c">${editId?t('saveChanges'):t('save')}</button></div><p class="msg" id="tm"></p>
  </form>
  <div class="scroll" data-pane="list" ${tView!=='list'?'hidden-m':''}><h2 style="font-size:22px;margin-bottom:10px">${t('uploadedMaterial')}</h2><div class="ul" id="ul"></div></div></div></section>`;
  wire();$('#lo').onclick=()=>{teacherOK=false;tcode='';try{sessionStorage.removeItem('miw-tc')}catch(e){}go('')};
@@ -554,6 +558,7 @@ function teacher(){
  dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('on');addFiles(e.dataTransfer.files)});
  $('#tfm').addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])];if(f.length){e.preventDefault();addFiles(f)}});
  $('#tfm').addEventListener('submit',e=>{e.preventDefault();saveItem()});
+ const ce=$('#ce');if(ce){$('#eti').textContent=tf.title;ce.onclick=()=>{resetForm();teacher()}}
  drawQueue();tRefreshList()}
 
 /* --- photo compression: longest side 1600 px, WebP (or JPEG) at 80 % --- */
@@ -575,10 +580,10 @@ function addFiles(fl){for(const f of fl){
   if(img)compress(f).then(out=>{q.file=out;if(q.st==='compressing')q.st='ready';drawQueue()})}
  drawQueue()}
 function drawQueue(){const g=$('#qg');if(!g)return;
- g.innerHTML=queue.map(q=>`<div class="qf ${q.st==='done'?'ok':q.st==='failed'?'bad':''}" data-q="${q.id}"><div class="th">${q.thumb?`<img src="${q.thumb}" alt="">`:'<span class="pdfi">PDF</span>'}</div><div class="nm"></div><div class="sz">${q.file&&q.file!==q.orig?`${kb(q.orig.size)} → ${kb(q.file.size)}`:kb(q.orig.size)}</div><div class="pb"><i style="width:${q.st==='done'?100:q.st==='uploading'?q.p:0}%"></i></div><span class="st">${t(q.st==='uploading'?'uploading':q.st==='done'?'doneUp':q.st,{p:q.p})}</span>${busy?'':`<button type="button" class="x" data-rm="${q.id}" aria-label="Remove">×</button>`}</div>`).join('');
+ g.innerHTML=queue.map(q=>`<div class="qf ${q.st==='done'?'ok':q.st==='failed'?'bad':''}" data-q="${q.id}"><div class="th">${q.thumb?`<img src="${q.thumb}" alt="">`:'<span class="pdfi">PDF</span>'}</div><div class="nm"></div><div class="sz">${q.existing?t('existing'):q.file&&q.file!==q.orig?`${kb(q.orig.size)} → ${kb(q.file.size)}`:kb(q.orig.size)}</div><div class="pb"><i style="width:${q.st==='done'?100:q.st==='uploading'?q.p:0}%"></i></div><span class="st">${t(q.st==='uploading'?'uploading':q.st==='done'?'doneUp':q.st,{p:q.p})}</span>${busy?'':`<button type="button" class="x" data-rm="${q.id}" aria-label="Remove">×</button>`}</div>`).join('');
  g.querySelectorAll('.qf').forEach(e=>{const q=queue.find(x=>x.id===+e.dataset.q);e.querySelector('.nm').textContent=(q.file||q.orig).name});
- g.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const i=queue.findIndex(x=>x.id===+b.dataset.rm);if(i<0)return;const q=queue.splice(i,1)[0];if(q.thumb)URL.revokeObjectURL(q.thumb);drawQueue()});
- const qs=$('#qs');if(qs){if(!queue.length)qs.textContent='';else{const a=queue.reduce((s,q)=>s+q.orig.size,0),b=queue.reduce((s,q)=>s+(q.file||q.orig).size,0);qs.textContent=a-b>1024?t('savedBytes',{n:queue.length,a:kb(b),b:kb(a-b)}):t('filesCount',{n:queue.length})}}}
+ g.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const i=queue.findIndex(x=>x.id===+b.dataset.rm);if(i<0)return;const q=queue.splice(i,1)[0];freeThumb(q);drawQueue()});
+ const qs=$('#qs');if(qs){if(!queue.length)qs.textContent='';else{const nw=queue.filter(q=>!q.existing),a=nw.reduce((s,q)=>s+q.orig.size,0),b=nw.reduce((s,q)=>s+(q.file||q.orig).size,0);qs.textContent=a-b>1024?t('savedBytes',{n:nw.length,a:kb(b),b:kb(a-b)}):t('filesCount',{n:queue.length})}}}
 function setQ(q,st,p){q.st=st;if(p!=null)q.p=p;const e=document.querySelector(`[data-q="${q.id}"]`);if(!e)return drawQueue();e.className='qf '+(st==='done'?'ok':st==='failed'?'bad':'');e.querySelector('.pb i').style.width=(st==='done'?100:st==='uploading'?q.p:0)+'%';e.querySelector('.st').textContent=t(st==='uploading'?'uploading':st==='done'?'doneUp':st,{p:q.p})}
 function msg(s,c){const m=$('#tm');if(m){m.textContent=s;m.className='msg '+(c||'')}}
 async function saveItem(){if(busy)return;const title=tf.title.trim();
@@ -596,17 +601,18 @@ async function saveItem(){if(busy)return;const title=tf.title.trim();
  if(queue.some(q=>q.st!=='done')){busy=false;$('#sv').disabled=false;drawQueue();return msg(t('someFailed'),'no')}
  try{msg(t('saving'));
   const files=queue.map(q=>({url:q.url,name:q.file.name,type:q.file.type}));
-  const r=await fetch('/api/items',{method:'POST',headers:{'content-type':'application/json','x-teacher-code':tcode},body:JSON.stringify({grade:tf.grade,sem:tf.sem,cat:tf.cat,title,notes:tf.notes.trim(),files})});
+  const r=await fetch(editId?'/api/items?id='+encodeURIComponent(editId):'/api/items',{method:editId?'PUT':'POST',headers:{'content-type':'application/json','x-teacher-code':tcode},body:JSON.stringify({grade:tf.grade,sem:tf.sem,cat:tf.cat,title,notes:tf.notes.trim(),files})});
   if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(r.status===401?t('codeExpired'):(j.error||'server error'))}
-  queue.forEach(q=>q.thumb&&URL.revokeObjectURL(q.thumb));queue=[];tf.title='';tf.notes='';$('#ttl').value='';$('#nts').value='';
-  const where=t('saved',{g:t('grade',{n:tf.grade}),s:t('semester',{n:tf.sem}),c:t(tf.cat)});msg(where,'ok');toast(where);boom($('#sv'),0);loadItems()}
+  const wasEdit=!!editId;resetForm();$('#ttl').value='';$('#nts').value='';
+  const where=t(wasEdit?'updated':'saved',{g:t('grade',{n:tf.grade}),s:t('semester',{n:tf.sem}),c:t(tf.cat)});msg(where,'ok');toast(where);boom($('#sv'),0);if(wasEdit){teacher();msg(where,'ok')}loadItems()}
  catch(e){msg(t('saveErr',{e:(e&&e.message)||t('offline')}),'no')}
  busy=false;const sv=$('#sv');if(sv)sv.disabled=false;drawQueue()}
 function tRefreshList(){const u=$('#ul');if(!u)return;const uc=$('#uc');if(uc)uc.textContent=items.length;
  const all=[...items].sort((a,b)=>(b.at||0)-(a.at||0));
- u.innerHTML=all.length?all.map(i=>`<div class="ui"><div><b dir="auto"></b><small>${t('grade',{n:i.grade})} · ${t('semester',{n:i.sem})} · ${t(i.cat)} · ${count(i.files.length,'oneFile','nFiles')}${i.notes?' · '+t('notesTag'):''}</small></div><button class="pill p-soft" data-o="${esc(i.id)}" style="min-height:40px;padding:0 12px">${t('view')}</button><button class="del" data-d="${esc(i.id)}">${t('del')}</button></div>`).join(''):`<p class="note">${loadNote()||t('nothingUp')}</p>`;
+ u.innerHTML=all.length?all.map(i=>`<div class="ui"><div><b dir="auto"></b><small>${t('grade',{n:i.grade})} · ${t('semester',{n:i.sem})} · ${t(i.cat)} · ${count(i.files.length,'oneFile','nFiles')}${i.notes?' · '+t('notesTag'):''}</small></div><button class="pill p-soft" data-o="${esc(i.id)}" style="min-height:40px;padding:0 12px">${t('view')}</button><button class="pill p-sun" data-e="${esc(i.id)}" style="min-height:40px;padding:0 12px;box-shadow:none">${t('edit')}</button><button class="del" data-d="${esc(i.id)}">${t('del')}</button></div>`).join(''):`<p class="note">${loadNote()||t('nothingUp')}</p>`;
  u.querySelectorAll('.ui b').forEach((b,k)=>b.textContent=all[k].title||'—');
  u.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>go('item-'+b.dataset.o));
+ u.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{const i=items.find(x=>x.id===b.dataset.e);if(i)startEdit(i)});
  u.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const i=items.find(x=>x.id===b.dataset.d);if(!i)return;
   const m=modal(`<h2>${t('delQ')}</h2><p dir="auto"></p><p class="note">${t('delNote')}</p><div class="row"><button class="pill p-soft" data-x>${t('keep')}</button><button class="pill p-red" id="dy" style="flex:1">${t('del')}</button></div>`);
   m.querySelector('p').textContent=i.title;
