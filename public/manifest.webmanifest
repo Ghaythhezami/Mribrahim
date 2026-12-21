@@ -1,7 +1,7 @@
 {
-  "name": "Mr Ibrahim's Maths World",
-  "short_name": "Maths World",
-  "description": "Maths lessons, revisions, exams and an interactive revision game for grades 4, 5, 6 and 8.",
+  "name": "Mr Ibrahim Ali",
+  "short_name": "Mr Ibrahim Ali",
+  "description": "Maths lessons, revisions, exams and an interactive revision game with Mr Ibrahim Ali, in English and Arabic.",
   "id": "/",
   "start_url": "/",
   "scope": "/",
@@ -9,6 +9,8 @@
   "orientation": "portrait",
   "background_color": "#2fa8ff",
   "theme_color": "#2fa8ff",
+  "lang": "en",
+  "dir": "auto",
   "categories": ["education", "kids"],
   "icons": [
     { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },

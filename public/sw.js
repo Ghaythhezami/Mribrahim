@@ -1,6 +1,6 @@
 // Mr Ibrahim's Maths World service worker: works offline with the last material seen.
-const VERSION = 'miw-v1';
-const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/upload.js', '/icons/icon-192.png', '/icons/icon-512.png', '/files/Grade8-Final-Revision-S1.pdf'];
+const VERSION = 'miw-v2';
+const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/upload.js', '/icons/icon-192.png', '/icons/icon-512.png', '/img/ibrahim.jpg', '/files/Grade8-Final-Revision-S1.pdf'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

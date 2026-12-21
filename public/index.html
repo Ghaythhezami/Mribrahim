@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Mr Ibrahim's Maths World</title>
-<meta name="description" content="Mr Ibrahim's Maths World: colourful maths lessons, revisions, exams and an interactive revision game for grades 4, 5, 6 and 8.">
+<title>Mr Ibrahim Ali · Maths</title>
+<meta name="description" content="Mr Ibrahim Ali, maths teacher: lessons, revisions, exams and an interactive revision game for grades 4, 5, 6 and 8, in English and Arabic.">
 <meta name="theme-color" content="#2fa8ff">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icons/icon-192.png" type="image/png">
@@ -12,9 +12,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Maths World">
+<meta name="apple-mobile-web-app-title" content="Mr Ibrahim Ali">
+<link rel="preload" as="image" href="/img/ibrahim.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Baloo+Bhaijaan+2:wght@600;800&family=Nunito:wght@400;700;800&family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#11152f);--ink:light-dark(#1d1f3b,#f1f3ff);--mut:light-dark(#5b6085,#aab0d8);--card:light-dark(#ffffff,#1c2147);--soft:light-dark(#eff3ff,#262c5a);--line:light-dark(#e1e6f5,#353d74);--grid:light-dark(#e3e8f4,#2f376a);--axis:light-dark(#2a2f55,#c9cdf0);--hint:light-dark(#fff4d6,#3b3420);--okbg:light-dark(#dcf8ef,#13392f);--nobg:light-dark(#ffe5e9,#41202a);--coral:#ff5d73;--sky:#2fa8ff;--sun:#ffb31f;--mint:#13bf93;--teal:#0fa3a0;--plum:#7a5cff;--good:#13bf93;--bad:#ff5d73;--board:#1f7a5c}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -269,13 +270,79 @@ textarea.tx{min-height:110px;resize:vertical}
 .rrow{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;margin:8px 0;font-weight:700}
 .rrow .b3{height:12px;border-radius:99px;background:var(--line);overflow:hidden}.rrow .b3 i{display:block;height:100%}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}.cv{stroke-dashoffset:0}.w,.w5{opacity:1;transform:none}}
+
+/* ===== v2 additions ===== */
+:root{--paper:light-dark(#eef2fb,#20264f)}
+html[lang=ar] body{font-family:Tajawal,"Baloo Bhaijaan 2",system-ui,sans-serif}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3,html[lang=ar] .disp,html[lang=ar] .gt b,html[lang=ar] .go,html[lang=ar] .big h2,html[lang=ar] .it b{font-family:"Baloo Bhaijaan 2",Tajawal,system-ui,sans-serif}
+[dir=rtl] .back svg{transform:scaleX(-1)}
+.ltr{direction:ltr}
+.graph{direction:ltr}
+/* graph-paper panels */
+.grades,.panel,.gstage,.tw{background-image:linear-gradient(var(--paper) 1px,transparent 1px),linear-gradient(90deg,var(--paper) 1px,transparent 1px);background-size:26px 26px;background-position:-1px -1px}
+/* top tools */
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.lang{display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:46px;border-radius:14px;background:#ffffff33;color:#fff;font-weight:800;padding:0 12px}
+.bar .lang{height:42px;min-height:42px}
+.home .hero{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}
+.brand{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.brand .t{font-family:"Baloo 2";font-weight:800;font-size:clamp(17px,4.4vw,24px);line-height:1.1}
+html[lang=ar] .brand .t{font-family:"Baloo Bhaijaan 2"}
+.stage{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 0 14px}
+.por{position:relative;width:clamp(118px,21vh,210px);aspect-ratio:1;flex:none}
+.por img{position:absolute;inset:9%;width:82%;height:82%;object-fit:cover;border-radius:50%;border:5px solid #fff;box-shadow:0 10px 0 #0d5db8;animation:pop .7s cubic-bezier(.2,1.6,.4,1) both}
+.por .ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 26s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.por .ring text{font-family:"Baloo 2";font-weight:800;fill:#fff}
+.deco2{position:absolute;inset:0;pointer-events:none}
+.deco2 span{position:absolute;font-family:"Baloo 2";font-weight:800;color:#ffffff55;animation:float 6s ease-in-out infinite}
+.who{text-align:center;margin-top:10px;color:#fff}
+.who b{display:block;font-family:"Baloo 2";font-size:clamp(24px,5.6vw,36px);line-height:1}
+html[lang=ar] .who b{font-family:"Baloo Bhaijaan 2"}
+.who span{display:inline-block;margin-top:6px;background:#ffe066;color:#3a2600;border-radius:99px;padding:2px 14px;font-weight:800}
+.home{background:var(--sky)}
+.home .grades{padding-top:16px}
+@media(min-width:820px) and (min-aspect-ratio:4/3){.home .hero{flex:0 0 44%;padding-bottom:24px}.por{width:clamp(180px,32vh,280px)}}
+/* app welcome */
+.splash{position:fixed;inset:0;z-index:99;background:radial-gradient(circle at 50% 40%,#5cc0ff,#1677e0 70%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;overflow:hidden}
+.splash .por{width:clamp(170px,30vh,260px);animation:pop .9s .2s cubic-bezier(.2,1.6,.4,1) both}
+.splash .por img{animation:none}
+.splash .l{display:block;opacity:0;animation:wpop .7s cubic-bezier(.2,1.6,.4,1) forwards}
+.splash .l1{font-size:clamp(20px,5vw,30px);animation-delay:1.6s;margin-top:18px}
+.splash .l2{font-size:clamp(34px,9vw,64px);font-weight:800;color:#ffe066;animation-delay:2.5s;text-shadow:0 5px 0 #0d5db8;line-height:1.05}
+.splash .l3{font-size:clamp(18px,4.6vw,26px);animation-delay:3.8s;margin-top:8px}
+.splash .l4{font-family:Nunito,Tajawal,sans-serif;font-weight:800;animation-delay:5s;margin-top:10px;background:#ffffff26;border-radius:99px;padding:4px 16px}
+.splash .timer{animation:grow 7s linear forwards}
+.splash.out{animation:out .5s forwards}@keyframes out{to{opacity:0;transform:scale(1.06)}}
+/* teacher uploads */
+.upbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.upbtns label{cursor:pointer}
+.upbtns input{position:absolute;width:1px;height:1px;opacity:0}
+.drop{position:relative}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin-top:12px}
+.qf{position:relative;border-radius:14px;overflow:hidden;background:var(--card);border:2px solid var(--line);display:flex;flex-direction:column;animation:pop .35s both}
+.qf .th{aspect-ratio:4/3;background:var(--soft);display:grid;place-items:center;overflow:hidden}
+.qf .th img{width:100%;height:100%;object-fit:cover}
+.qf .th .pdfi{font-family:"Baloo 2";font-weight:800;color:#fff;background:var(--coral);border-radius:10px;padding:6px 10px}
+.qf .nm{font-size:12px;font-weight:800;padding:4px 8px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr;text-align:start}
+.qf .sz{font-size:11px;color:var(--mut);font-weight:700;padding:0 8px 6px}
+.qf .pb{height:6px;background:var(--line)}.qf .pb i{display:block;height:100%;width:0;background:var(--sky);transition:width .2s}
+.qf.ok .pb i{background:var(--good)}.qf.bad{border-color:var(--bad)}.qf.bad .pb i{background:var(--bad)}
+.qf .x{position:absolute;top:4px;inset-inline-end:4px;min-height:28px;width:28px;border-radius:50%;background:#000a;color:#fff;font-weight:800;line-height:1}
+.qf .st{position:absolute;top:4px;inset-inline-start:4px;font-size:11px;font-weight:800;background:#000a;color:#fff;border-radius:99px;padding:2px 8px}
+.saverow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.saverow .go{flex:1;min-width:200px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:97;background:var(--ink);color:var(--bg);font-weight:800;border-radius:16px;padding:12px 18px;max-width:calc(100% - 32px);animation:pop .35s both}
+/* lightbox */
+.lbx .nav2{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.lbx .cnt3{align-self:center;font-weight:800;color:var(--mut)}
+.notes,.it b,.doc .ttl{unicode-bidi:plaintext}
 </style>
 <script src="/upload.js" defer></script>
 </head>
 <body>
 <div id="app"></div>
 <div id="fx" aria-hidden="true"></div>
-
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -283,14 +350,82 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const app=$('#app');
 const BACK='<svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const bulb='<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-4 12.7V18h8v-3.3A7 7 0 0 0 12 2z" fill="#fff" stroke="#3a2600" stroke-width="1.6"/><path d="M9 21h6" stroke="#3a2600" stroke-width="2" stroke-linecap="round"/></svg>';
+const PHOTO='/img/ibrahim.jpg';
 
-/* ================= content data (teacher uploads) ================= */
+/* ================= language ================= */
+const I18N={
+en:{langBtn:'عربي',appName:'Mr Ibrahim Ali',role:'Maths teacher',platform:"Mr Ibrahim's Maths World",welcomeTo:'Welcome to',platformName:"Mr Ibrahim's platform",tagline:'Learn it, practise it, love it!',skip:'Skip',
+ chooseGrade:'Choose your grade',grade:'Grade {n}',semester:'Semester {n}',semSub:'Exams, revisions and lessons',
+ exams:'Exams',revisions:'Revisions',lessons:'Lessons',examsSub:'Tests and past papers',revisionsSub:'Revision sheets and practice',lessonsSub:'Notes, examples and explanations',
+ nRes:'{n} resources',oneRes:'1 resource',soon:'Coming soon',nothing:'Nothing yet',nItems:'{n} items',oneItem:'1 item',
+ teacher:'Teacher',install:'Install app',gameTitle:'Interactive revision platform',gameSub:'115 questions · mini lessons, hints and games',play:'Play',
+ empty:'Mr Ibrahim is preparing this section.<br>Check back soon!',loading:'Loading the latest material…',netErr:'Could not reach the server. Check your internet and try again.',
+ kPDF:'PDF',kPhoto:'Photos',kNotes:'Notes',nFiles:'{n} files',oneFile:'1 file',added:'Added {d}',open:'Open',practise:'Practise this sheet online',removed:'This item was removed.',noContent:'No content in this item yet.',close:'Close',prevP:'Previous',nextP:'Next',photoN:'Photo {a} of {b}',
+ tpanel:'Teacher panel',enterCode:'Enter the 4-digit code.',cancel:'Cancel',enter:'Enter',wrong:'Wrong code. Try again.',offline:'No internet connection. Try again online.',
+ lock:'Lock',addNew:'Add new',uploadedTab:'Uploaded',gradeL:'Grade',semL:'Semester',sectionL:'Section',titleL:'Title',titlePh:'e.g. Unit 3 quiz, Fractions lesson',notesL:'Typed notes or exam questions',notesPh:'Type the lesson notes, instructions or exam questions here',
+ filesL:'Photos and PDFs',drop:'Drop photos or PDFs here',dropSub:'Add as many as you like · photos are compressed automatically',choose:'Choose files',camera:'Take photo',save:'Save and publish',
+ compressing:'Compressing…',ready:'Ready',uploading:'{p}%',doneUp:'Uploaded',failed:'Failed',
+ needTitle:'Please add a title.',needContent:'Add notes or at least one file.',onlyTypes:'Only photos and PDF files can be added.',tooBig:'{f} is larger than 50 MB.',wait:'Wait for the photos to finish compressing.',
+ uploadingN:'Uploading {a} of {b} files…',saving:'Saving…',saved:'Saved to {g} · {s} · {c}.',someFailed:'Some files failed to upload. Press Save to try them again.',saveErr:'Could not save: {e}',codeExpired:'the teacher code is no longer valid. Press Lock and enter it again.',uploaderMissing:'The uploader did not load. Refresh the page and try again.',
+ savedBytes:'{n} files · {a} after compression (saved {b})',filesCount:'{n} files ready',
+ uploadedMaterial:'Uploaded material',view:'View',del:'Delete',delQ:'Delete this item?',delNote:'Students will no longer see it. This cannot be undone.',keep:'Keep it',delErr:'Could not delete. Check your internet or enter the teacher code again.',nothingUp:'Nothing uploaded yet. Add your first item!',notesTag:'notes',
+ iosTitle:'Install on iPhone or iPad',ios1:'Tap the Share button in Safari.',ios2:'Choose <b>Add to Home Screen</b>.',ios3:'Tap <b>Add</b>. The app appears on your home screen.',gotIt:'Got it',
+ revPlat:'Revision platform',g8s1:'Grade 8 · Semester 1',w1:'Welcome',w2:'Grade 8',w3:"to Mr Ibrahim's",w4:'Maths Revision Platform',w5:'Learn · Play · Revise',
+ whoPlaying:'Who is playing?',g8rev:'Grade 8 revision',hello:'Hello, mathematician!',yourName:'Your name',namePh:'Type your full name',yourClass:'Your class',start:"Let's start!",needName:'Please write your name first.',needClass:'Please choose 8A or 8B.',
+ hi:'Hi {n}!',classL:'Grade 8 · Class <bdi>{c}</bdi>',pts:'{n} pts',ptsOf:'points out of {m}',m0:'Pick an activity to begin.',m3:'Outstanding! You are exam ready.',m2:'Great progress. Keep going!',m1:'Nice start. Keep practising!',enNote:'',
+ report:'My report card',change:'Change player',total:'Total',reset:'Reset my progress',startAgain:'Start again?',clears:'This clears all your points on this device.',keepThem:'Keep them',yesReset:'Yes, reset',
+ mcq:'Multiple choice',match:'Matching',tf:'True or false',short:'Short answer',
+ hint:'Hint',next:'Next →',prevA:'←',finish:'Finish',jump:'Jump to a question',set:'Set {n}',lesson:'Lesson',learnFirst:'Learn first · mini lesson',gotPractise:'Got it, let me practise!',backQ:'Back to the question',workedEx:'Worked example',
+ howTo:'How to play',howMatch:'Tap an item on the left, then tap its partner on the right. Correct pairs light up. Stuck? Press Hint and the partner wiggles.',howTf:'Read each statement and tap True or False. Every answer comes with an explanation.',howShort:'Work it out on paper, fill in each box and press Check. Then open the worked solution to compare.',pointsRule:'Points: 10 on the first try, 7 with a hint, fewer for extra tries.',letsPlay:"Let's play!",
+ correctP:'Correct · +{p}',reviewOne:'Review this one',tryAgain:'Not quite. Try once more!',hintP:'Hint: ',answerIs:'The answer is {x}',setTap:'Set {n} of 4 · tap a pair',pickLeft:'Pick from the left column first',notPair:'Not a pair. Try another!',setDone:'Set complete! ',
+ tfQ:'True or false?',T:'True',F:'False',oops:'Oops, it is {x}',check:'Check',draw:'Draw the lines',drawn:'Lines drawn',seeSol:'See worked solution',solTitle:'Q{n} worked solution',solved:'Solved · +{p}',solShown:'Solution shown',compare:'Compare with your working:',needLook:'Some boxes need another look',greenRed:'Green is right, red needs fixing.',showSol:'Show solution',study:'Study each step, then try the next one!',
+ complete:'Activity complete!',niceWork:'Nice work!',youScored:'{n}, you scored',outOf:'out of {m} · {d} of {n} answered',reviewAgain:'Review again',backAct:'Back to activities',
+ praise:['Brilliant!','Super!','Excellent!','Spot on!','Great thinking!','You got it!'],wellDone:'Well done, {n}!'},
+ar:{langBtn:'English',appName:'الأستاذ إبراهيم علي',role:'أستاذ الرياضيات',platform:'عالم الرياضيات مع الأستاذ إبراهيم',welcomeTo:'أهلاً بكم في',platformName:'منصة الأستاذ إبراهيم',tagline:'تعلّم، تدرّب، واستمتع بالرياضيات!',skip:'تخطي',
+ chooseGrade:'اختر صفك',grade:'الصف {n}',semester:'الفصل الدراسي {n}',semSub:'اختبارات ومراجعات ودروس',
+ exams:'الاختبارات',revisions:'المراجعات',lessons:'الدروس',examsSub:'اختبارات ونماذج سابقة',revisionsSub:'أوراق مراجعة وتمارين',lessonsSub:'ملاحظات وأمثلة وشروح',
+ nRes:'{n} موارد',oneRes:'مورد واحد',soon:'قريباً',nothing:'لا يوجد بعد',nItems:'{n} عناصر',oneItem:'عنصر واحد',
+ teacher:'المعلم',install:'ثبّت التطبيق',gameTitle:'منصة المراجعة التفاعلية',gameSub:'115 سؤالاً · دروس قصيرة وتلميحات وألعاب',play:'العب',
+ empty:'الأستاذ إبراهيم يُحضّر هذا القسم.<br>عُد قريباً!',loading:'جارٍ تحميل أحدث المواد…',netErr:'تعذّر الاتصال بالخادم. تحقّق من الإنترنت وحاول مجدداً.',
+ kPDF:'PDF',kPhoto:'صور',kNotes:'ملاحظات',nFiles:'{n} ملفات',oneFile:'ملف واحد',added:'أُضيف في {d}',open:'فتح',practise:'تدرّب على هذه الورقة تفاعلياً',removed:'تمت إزالة هذا العنصر.',noContent:'لا يوجد محتوى بعد.',close:'إغلاق',prevP:'السابق',nextP:'التالي',photoN:'صورة {a} من {b}',
+ tpanel:'لوحة المعلم',enterCode:'أدخل الرمز المكوّن من 4 أرقام.',cancel:'إلغاء',enter:'دخول',wrong:'رمز خاطئ. حاول مرة أخرى.',offline:'لا يوجد اتصال بالإنترنت. حاول مجدداً.',
+ lock:'قفل',addNew:'إضافة جديد',uploadedTab:'المرفوعات',gradeL:'الصف',semL:'الفصل',sectionL:'القسم',titleL:'العنوان',titlePh:'مثال: اختبار الوحدة 3، درس الكسور',notesL:'ملاحظات أو أسئلة اختبار مكتوبة',notesPh:'اكتب ملاحظات الدرس أو التعليمات أو أسئلة الاختبار هنا',
+ filesL:'الصور وملفات PDF',drop:'اسحب الصور أو ملفات PDF إلى هنا',dropSub:'أضف ما تشاء من الملفات · تُضغط الصور تلقائياً',choose:'اختر ملفات',camera:'التقط صورة',save:'حفظ ونشر',
+ compressing:'جارٍ الضغط…',ready:'جاهز',uploading:'{p}%',doneUp:'تم الرفع',failed:'فشل',
+ needTitle:'يرجى إضافة عنوان.',needContent:'أضف ملاحظات أو ملفاً واحداً على الأقل.',onlyTypes:'يمكن إضافة الصور وملفات PDF فقط.',tooBig:'{f} أكبر من 50 ميغابايت.',wait:'انتظر حتى ينتهي ضغط الصور.',
+ uploadingN:'جارٍ رفع {a} من {b} ملفات…',saving:'جارٍ الحفظ…',saved:'تم الحفظ في {g} · {s} · {c}.',someFailed:'فشل رفع بعض الملفات. اضغط حفظ لإعادة المحاولة.',saveErr:'تعذّر الحفظ: {e}',codeExpired:'رمز المعلم لم يعد صالحاً. اضغط قفل ثم أدخله مجدداً.',uploaderMissing:'لم يُحمَّل أداة الرفع. حدّث الصفحة وحاول مجدداً.',
+ savedBytes:'{n} ملفات · {a} بعد الضغط (وُفّر {b})',filesCount:'{n} ملفات جاهزة',
+ uploadedMaterial:'المواد المرفوعة',view:'عرض',del:'حذف',delQ:'حذف هذا العنصر؟',delNote:'لن يراه الطلاب بعد الآن. لا يمكن التراجع عن ذلك.',keep:'إبقاء',delErr:'تعذّر الحذف. تحقّق من الإنترنت أو أدخل رمز المعلم مجدداً.',nothingUp:'لم يُرفع شيء بعد. أضف أول عنصر!',notesTag:'ملاحظات',
+ iosTitle:'التثبيت على iPhone أو iPad',ios1:'اضغط زر المشاركة في Safari.',ios2:'اختر <b>إضافة إلى الشاشة الرئيسية</b>.',ios3:'اضغط <b>إضافة</b>، وسيظهر التطبيق على شاشتك.',gotIt:'حسناً',
+ revPlat:'منصة المراجعة',g8s1:'الصف 8 · الفصل 1',w1:'أهلاً بكم',w2:'الصف الثامن',w3:'في منصة الأستاذ إبراهيم',w4:'لمراجعة الرياضيات',w5:'تعلّم · العب · راجع',
+ whoPlaying:'من يلعب؟',g8rev:'مراجعة الصف 8',hello:'مرحباً يا بطل الرياضيات!',yourName:'اسمك',namePh:'اكتب اسمك الكامل',yourClass:'شعبتك',start:'لنبدأ!',needName:'يرجى كتابة اسمك أولاً.',needClass:'يرجى اختيار 8A أو 8B.',
+ hi:'مرحباً {n}!',classL:'الصف 8 · شعبة <bdi>{c}</bdi>',pts:'{n} نقطة',ptsOf:'نقطة من {m}',m0:'اختر نشاطاً لتبدأ.',m3:'ممتاز! أنت جاهز للاختبار.',m2:'تقدّم رائع. واصل!',m1:'بداية جميلة. واصل التدرّب!',enNote:'الأسئلة باللغة الإنجليزية كما في الاختبار.',
+ report:'بطاقة نتائجي',change:'تغيير اللاعب',total:'المجموع',reset:'إعادة ضبط تقدّمي',startAgain:'البدء من جديد؟',clears:'سيمسح هذا جميع نقاطك على هذا الجهاز.',keepThem:'إبقاؤها',yesReset:'نعم، أعد الضبط',
+ mcq:'اختيار من متعدد',match:'المطابقة',tf:'صح أم خطأ',short:'إجابة قصيرة',
+ hint:'تلميح',next:'التالي ←',prevA:'→',finish:'إنهاء',jump:'انتقل إلى سؤال',set:'مجموعة {n}',lesson:'الدرس',learnFirst:'تعلّم أولاً · درس قصير',gotPractise:'فهمت، لنتدرّب!',backQ:'العودة إلى السؤال',workedEx:'مثال محلول',
+ howTo:'طريقة اللعب',howMatch:'اضغط عنصراً من العمود الأيسر ثم شريكه من العمود الأيمن. تضيء الأزواج الصحيحة. إذا احترت، اضغط تلميح فيهتزّ الشريك.',howTf:'اقرأ كل عبارة واضغط صح أو خطأ. كل إجابة يرافقها شرح.',howShort:'حُلّ على الورق، واملأ كل خانة ثم اضغط تحقّق. بعدها افتح الحل لتقارنه.',pointsRule:'النقاط: 10 للمحاولة الأولى، و7 مع التلميح، وأقل للمحاولات الإضافية.',letsPlay:'لنلعب!',
+ correctP:'صحيح · +{p}',reviewOne:'راجع هذا السؤال',tryAgain:'ليس تماماً. حاول مرة أخرى!',hintP:'تلميح: ',answerIs:'الإجابة هي {x}',setTap:'المجموعة {n} من 4 · اختر زوجاً',pickLeft:'اختر من العمود الأيسر أولاً',notPair:'ليسا زوجاً. جرّب غيرهما!',setDone:'اكتملت المجموعة! ',
+ tfQ:'صح أم خطأ؟',T:'صح',F:'خطأ',oops:'للأسف، الإجابة: {x}',check:'تحقّق',draw:'ارسم المستقيمين',drawn:'تم الرسم',seeSol:'شاهد الحل',solTitle:'حل السؤال {n}',solved:'تم الحل · +{p}',solShown:'تم عرض الحل',compare:'قارن مع حلك:',needLook:'بعض الخانات تحتاج مراجعة',greenRed:'الأخضر صحيح، والأحمر يحتاج تصحيحاً.',showSol:'اعرض الحل',study:'ادرس كل خطوة ثم انتقل إلى السؤال التالي!',
+ complete:'اكتمل النشاط!',niceWork:'عمل رائع!',youScored:'{n}، لقد حصلت على',outOf:'من {m} · أجبت عن {d} من {n}',reviewAgain:'راجع مرة أخرى',backAct:'العودة إلى الأنشطة',
+ praise:['أحسنت!','رائع!','ممتاز!','إجابة صحيحة!','تفكير رائع!','عمل مذهل!'],wellDone:'أحسنت يا {n}!'}
+};
+let lang='en';try{lang=localStorage.getItem('miw-lang')||((navigator.language||'').startsWith('ar')?'ar':'en')}catch(e){}
+const t=(k,v)=>{let s=(I18N[lang]&&I18N[lang][k]);if(s==null)s=I18N.en[k]??k;if(v&&typeof s==='string')s=s.replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);return s};
+const count=(n,one,many)=>n===1?t(one):t(many,{n});
+function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.title=lang==='ar'?'الأستاذ إبراهيم علي · رياضيات':"Mr Ibrahim Ali · Maths"}
+function toggleLang(){lang=lang==='ar'?'en':'ar';try{localStorage.setItem('miw-lang',lang)}catch(e){}applyLang();route()}
+applyLang();
+const langBtn=()=>`<button class="lang" data-lang aria-label="Change language">${t('langBtn')}</button>`;
+const fmtDate=ms=>new Date(ms).toLocaleDateString(lang==='ar'?'ar-u-nu-latn':'en-GB',{day:'numeric',month:'long',year:'numeric'});
+const kb=n=>n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+
+/* ================= content data ================= */
 let items=[],dbs='loading';let tcode='';try{tcode=sessionStorage.getItem('miw-tc')||''}catch(e){}
-const GRADES=[{g:4,c:'--coral',sh:'#d43c53',d:'<circle cx="35" cy="35" r="35" fill="#fff"/>'},{g:5,c:'--sun',sh:'#e08b00',d:'<polygon points="35,0 70,70 0,70" fill="#fff"/>'},{g:6,c:'--mint',sh:'#0a8f6c',d:'<rect width="70" height="70" rx="10" fill="#fff"/>'},{g:8,c:'--plum',sh:'#5a3fe0',d:'<polygon points="35,0 44,26 70,26 49,42 57,70 35,53 13,70 21,42 0,26 26,26" fill="#fff"/>'}];
+const GRADES=[{g:4,c:'--coral',sh:'#d43c53',d:'<circle cx="35" cy="35" r="35" fill="#fff"/>',s:'½'},{g:5,c:'--sun',sh:'#e08b00',d:'<polygon points="35,0 70,70 0,70" fill="#fff"/>',s:'×'},{g:6,c:'--mint',sh:'#0a8f6c',d:'<rect width="70" height="70" rx="10" fill="#fff"/>',s:'%'},{g:8,c:'--plum',sh:'#5a3fe0',d:'<polygon points="35,0 44,26 70,26 49,42 57,70 35,53 13,70 21,42 0,26 26,26" fill="#fff"/>',s:'x²'}];
 const CATS=[
- {k:'exams',n:'Exams',p:'Tests and past papers',c:'--coral',sh:'#d43c53',ic:'<svg viewBox="0 0 100 100"><rect x="18" y="8" width="58" height="80" rx="8" fill="#fff"/><path d="M30 30h34M30 44h34M30 58h20" stroke="#ffc1cb" stroke-width="6" stroke-linecap="round"/><text x="62" y="84" font-family="Baloo 2" font-weight="800" font-size="30" fill="#ff5d73">A+</text><g transform="rotate(35 80 40)"><rect x="74" y="10" width="12" height="54" rx="3" fill="#ffb31f"/><polygon points="74,64 86,64 80,76" fill="#ffd9a8"/></g></svg>'},
- {k:'revisions',n:'Revisions',p:'Revision sheets and practice',c:'--sky',sh:'#1677e0',ic:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#fff"/><circle cx="50" cy="50" r="27" fill="#bfe3ff"/><circle cx="50" cy="50" r="14" fill="#fff"/><circle cx="50" cy="50" r="6" fill="#ff5d73"/><path d="M50 50 84 16" stroke="#1d1f3b" stroke-width="5" stroke-linecap="round"/><path d="M80 10l10 10-8 2z" fill="#ffb31f"/></svg>'},
- {k:'lessons',n:'Lessons',p:'Notes, examples and explanations',c:'--mint',sh:'#0a8f6c',ic:'<svg viewBox="0 0 100 100"><path d="M8 34c14-6 28-6 42 4v52c-14-10-28-10-42-4z" fill="#fff"/><path d="M92 34c-14-6-28-6-42 4v52c14-10 28-10 42-4z" fill="#d9fff3"/><circle cx="50" cy="18" r="12" fill="#ffe066"/><path d="M46 30h8" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M18 50h22M18 62h22M60 50h22M60 62h16" stroke="#13bf93" stroke-width="4" stroke-linecap="round"/></svg>'}];
+ {k:'exams',c:'--coral',sh:'#d43c53',ic:'<svg viewBox="0 0 100 100"><rect x="18" y="8" width="58" height="80" rx="8" fill="#fff"/><path d="M30 30h34M30 44h34M30 58h20" stroke="#ffc1cb" stroke-width="6" stroke-linecap="round"/><text x="62" y="84" font-family="Baloo 2" font-weight="800" font-size="30" fill="#ff5d73">A+</text><g transform="rotate(35 80 40)"><rect x="74" y="10" width="12" height="54" rx="3" fill="#ffb31f"/><polygon points="74,64 86,64 80,76" fill="#ffd9a8"/></g></svg>'},
+ {k:'revisions',c:'--sky',sh:'#1677e0',ic:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#fff"/><circle cx="50" cy="50" r="27" fill="#bfe3ff"/><circle cx="50" cy="50" r="14" fill="#fff"/><circle cx="50" cy="50" r="6" fill="#ff5d73"/><path d="M50 50 84 16" stroke="#1d1f3b" stroke-width="5" stroke-linecap="round"/><path d="M80 10l10 10-8 2z" fill="#ffb31f"/></svg>'},
+ {k:'lessons',c:'--mint',sh:'#0a8f6c',ic:'<svg viewBox="0 0 100 100"><path d="M8 34c14-6 28-6 42 4v52c-14-10-28-10-42-4z" fill="#fff"/><path d="M92 34c-14-6-28-6-42 4v52c14-10 28-10 42-4z" fill="#d9fff3"/><circle cx="50" cy="18" r="12" fill="#ffe066"/><path d="M46 30h8" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M18 50h22M18 62h22M60 50h22M60 62h16" stroke="#13bf93" stroke-width="4" stroke-linecap="round"/></svg>'}];
 const catOf=k=>CATS.find(c=>c.k===k);
 const gradeOf=g=>GRADES.find(x=>x.g===g);
 const itemsFor=(g,s,c)=>items.filter(i=>i.grade===g&&(s==null||i.sem===s)&&(c==null||i.cat===c)).sort((a,b)=>(b.at||0)-(a.at||0));
@@ -309,137 +444,173 @@ window.addEventListener('hashchange',route);
 function refresh(){const h=location.hash.slice(1);if(h==='revision-game')return;if(h==='teacher')return tRefreshList();route()}
 function route(){const h=location.hash.slice(1);let m;
  if(h==='revision-game')return gameOpen();
- if(h==='teacher')return teacherOK?teacher():(go(''));
+ if(h==='teacher')return teacherOK?teacher():go('');
  if(m=h.match(/^grade-(\d)-s(\d)-(exams|revisions|lessons)$/))return list(+m[1],+m[2],m[3]);
  if(m=h.match(/^grade-(\d)-s(\d)$/))return sems(+m[1],+m[2]);
  if(m=h.match(/^grade-(\d)$/))return grade(+m[1]);
  if(m=h.match(/^item-([A-Za-z0-9-]+)$/))return item(m[1]);
  home()}
-const bar=(title,back,crumb,extra='')=>`<div class="bar gut"><button class="back" data-back="${back}" aria-label="Back">${BACK}</button><div style="flex:1;min-width:0">${crumb?`<span class="crumb">${crumb}</span>`:''}<h1>${title}</h1></div>${extra}</div>`;
-function wireBack(){app.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>go(b.dataset.back))}
-const loadNote=()=>dbs==='loading'?'<p class="note">Loading the latest material…</p>':dbs==='err'?'<p class="note">Could not reach the server. Check your internet and try again.</p>':'';
+const bar=(title,back,crumb,extra='')=>`<div class="bar gut"><button class="back" data-back="${back}" aria-label="Back">${BACK}</button><div style="flex:1;min-width:0">${crumb?`<span class="crumb">${crumb}</span>`:''}<h1>${title}</h1></div>${extra}${langBtn()}</div>`;
+function wire(){app.querySelectorAll('[data-back]').forEach(b=>{if(!b.onclick)b.onclick=()=>go(b.dataset.back)});app.querySelectorAll('[data-lang]').forEach(b=>b.onclick=toggleLang)}
+const loadNote=()=>dbs==='loading'?`<p class="note">${t('loading')}</p>`:dbs==='err'?`<p class="note">${t('netErr')}</p>`:'';
+
+/* ================= welcome splash (7 s) ================= */
+const RING=(r=46)=>{const sy=['+','−','×','÷','π','√','%','=','∑','x²','½','∞'];return `<svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="${r}" fill="none" stroke="#ffffff66" stroke-width="1" stroke-dasharray="2 3"/>${sy.map((s,i)=>{const a=i/sy.length*Math.PI*2;return `<text x="${(50+r*Math.cos(a)).toFixed(1)}" y="${(53+r*Math.sin(a)).toFixed(1)}" font-size="7.5" text-anchor="middle">${s}</text>`}).join('')}</svg>`};
+function splash(){const w=document.createElement('div');w.className='splash';w.setAttribute('role','dialog');w.setAttribute('aria-label',t('welcomeTo')+' '+t('platformName'));
+ w.innerHTML=`<button class="skip">${t('skip')}</button><div class="deco2" aria-hidden="true">${['π','√','x²','÷','∑','%','½','∞','×','='].map((s,i)=>`<span style="left:${(6+i*37)%90}%;top:${(8+i*53)%84}%;font-size:${24+(i*7)%34}px;animation-delay:${-i*.6}s">${s}</span>`).join('')}</div>
+ <div class="por">${RING()}<img src="${PHOTO}" alt=""></div><span class="l l1 disp">${t('welcomeTo')}</span><span class="l l2 disp">${t('platformName')}</span><span class="l l3 disp">${t('appName')} · ${t('role')}</span><span class="l l4">${t('tagline')}</span><div class="timer"></div>`;
+ document.body.appendChild(w);
+ const end=()=>{clearTimeout(tm);if(!w.isConnected)return;w.classList.add('out');setTimeout(()=>w.remove(),500)};
+ const tm=setTimeout(end,7000);w.querySelector('.skip').onclick=end}
 
 /* ================= home ================= */
-const ART=`<svg class="art" viewBox="0 0 360 230" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-<ellipse cx="180" cy="214" rx="150" ry="12" fill="#0d5db8" opacity=".35"/>
-<path d="M120 200 150 60M240 200 210 60M180 200V60" stroke="#c98a4b" stroke-width="8" stroke-linecap="round"/>
-<rect x="96" y="40" width="168" height="112" rx="10" fill="#c98a4b"/><rect x="104" y="48" width="152" height="96" rx="6" fill="#1f7a5c"/>
-<text x="180" y="86" font-family="Baloo 2" font-size="26" font-weight="800" fill="#fff" text-anchor="middle">3 × 4 = 12</text>
-<text x="180" y="124" font-family="Baloo 2" font-size="22" font-weight="800" fill="#ffe066" text-anchor="middle">½ + ½ = 1</text>
-<rect x="196" y="140" width="22" height="6" rx="2" fill="#fff"/>
-<g class="fl"><circle cx="58" cy="170" r="28" fill="#ff5d73"/><path d="M40 152a28 28 0 0 1 38-2 32 32 0 0 0-36 18z" fill="#fff" opacity=".45"/></g>
-<g class="fl2"><polygon points="300,124 274,150 300,176 326,150" fill="#ffb31f" transform="rotate(0)"/><polygon points="300,124 326,150 300,150" fill="#ffe066"/></g>
-<g class="fl3"><polygon points="62,40 40,96 84,96" fill="#13bf93"/><polygon points="62,40 84,96 70,96" fill="#0a8f6c"/></g>
-<g class="fl2"><text x="300" y="60" font-family="Baloo 2" font-size="40" font-weight="800" fill="#ffe066">π</text></g>
-<g class="fl"><text x="18" y="132" font-family="Baloo 2" font-size="28" font-weight="800" fill="#fff">+</text><text x="330" y="208" font-family="Baloo 2" font-size="28" font-weight="800" fill="#fff">÷</text></g>
-<g transform="translate(236 196) rotate(-10)"><rect width="96" height="12" rx="3" fill="#7a5cff"/><polygon points="96,0 114,6 96,12" fill="#ffd9a8"/><polygon points="109,4 114,6 109,8" fill="#1d1f3b"/></g>
-</svg>`;
 function home(){
- app.innerHTML=`<section class="scr home"><div class="hero gut"><div class="top"><h1>Mr Ibrahim's Maths World<small>Learn it, practise it, love it!</small></h1><div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end"><button class="tbtn" id="ib" hidden style="background:#ffe066;color:#3a2600">Install app</button><button class="tbtn" id="tb"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" fill="#1f7a5c"/><path d="M6 21l3-4M18 21l-3-4" stroke="#1f7a5c" stroke-width="2" stroke-linecap="round"/><path d="M6 8h7M6 12h4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>Teacher</button></div></div>${ART}</div>
- <div class="grades gut"><h2>Choose your grade</h2><div class="gg">${GRADES.map((g,i)=>{const n=countFor(g.g);return `<button class="gt" data-g="${g.g}" style="background:var(${g.c});--sh:${g.sh};animation-delay:${.1+i*.08}s"><svg class="deco" viewBox="0 0 70 70">${g.d}</svg><span class="num">${g.g}</span><b>Grade ${g.g}</b><span>${n?n+(n===1?' resource':' resources'):'Coming soon'}</span></button>`}).join('')}</div></div></section>`;
- app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>go('grade-'+b.dataset.g));
+ app.innerHTML=`<section class="scr home"><div class="hero gut" style="padding-top:calc(10px + env(safe-area-inset-top,0px))"><div class="brand"><span class="t">${t('platform')}</span><div class="tools"><button class="tbtn" id="ib" hidden style="background:#ffe066;color:#3a2600">${t('install')}</button>${langBtn()}<button class="tbtn" id="tb"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" fill="#1f7a5c"/><path d="M6 21l3-4M18 21l-3-4" stroke="#1f7a5c" stroke-width="2" stroke-linecap="round"/><path d="M6 8h7M6 12h4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>${t('teacher')}</button></div></div>
+ <div class="stage"><div class="deco2" aria-hidden="true">${['+','÷','π','√','×','%'].map((s,i)=>`<span style="left:${[4,86,10,80,22,66][i]}%;top:${[8,12,66,62,30,80][i]}%;font-size:${[30,34,28,26,22,24][i]}px;animation-delay:${-i}s">${s}</span>`).join('')}</div>
+ <div class="por">${RING()}<img src="${PHOTO}" alt="${esc(t('appName'))}"></div><div class="who"><b>${t('appName')}</b><span>${t('role')}</span></div></div></div>
+ <div class="grades gut"><h2>${t('chooseGrade')}</h2><div class="gg">${GRADES.map((g,i)=>{const n=countFor(g.g);return `<button class="gt" data-g="${g.g}" style="background:var(${g.c});--sh:${g.sh};animation-delay:${.1+i*.08}s"><svg class="deco" viewBox="0 0 70 70">${g.d}</svg><span class="num">${g.g}</span><b>${t('grade',{n:g.g})}</b><span>${n?count(n,'oneRes','nRes'):t('soon')}</span></button>`}).join('')}</div></div></section>`;
+ wire();app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>go('grade-'+b.dataset.g));
  $('#tb').onclick=otp;installBtn()}
 
 function grade(g){const G0=gradeOf(g);if(!G0)return go('');
- app.innerHTML=`<section class="scr" style="background:var(${G0.c})">${bar('Grade '+g,'','Mr Ibrahim\'s Maths World')}<div class="sem gut">${[1,2].map((s,i)=>{const n=countFor(g,s);return `<button class="big" data-s="${s}" style="background:${s===1?'var(--sky)':'var(--coral)'};--sh:${s===1?'#1677e0':'#d43c53'};animation-delay:${i*.1}s"><svg viewBox="0 0 100 100">${s===1?'<circle cx="50" cy="50" r="26" fill="#ffe066"/><g stroke="#ffe066" stroke-width="7" stroke-linecap="round"><path d="M50 8v10M50 82v10M8 50h10M82 50h10M20 20l7 7M73 73l7 7M80 20l-7 7M27 73l-7 7"/></g><text x="50" y="62" text-anchor="middle" font-family="Baloo 2" font-size="34" font-weight="800" fill="#e08b00">1</text>':'<path d="M50 6C20 30 14 62 50 94 86 62 80 30 50 6z" fill="#fff"/><path d="M50 20v70" stroke="#ffc1cb" stroke-width="5"/><text x="50" y="66" text-anchor="middle" font-family="Baloo 2" font-size="34" font-weight="800" fill="#ff5d73">2</text>'}</svg><div><h2>Semester ${s}</h2><p>Exams, revisions and lessons</p><span class="cnt">${n?n+(n===1?' resource':' resources'):'Nothing yet'}</span></div></button>`}).join('')}</div></section>`;
- wireBack();app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>go(`grade-${g}-s${b.dataset.s}`))}
+ app.innerHTML=`<section class="scr" style="background:var(${G0.c})">${bar(t('grade',{n:g}),'',t('platform'))}<div class="sem gut">${[1,2].map((s,i)=>{const n=countFor(g,s);return `<button class="big" data-s="${s}" style="background:${s===1?'var(--sky)':'var(--coral)'};--sh:${s===1?'#1677e0':'#d43c53'};animation-delay:${i*.1}s"><svg viewBox="0 0 100 100">${s===1?'<circle cx="50" cy="50" r="26" fill="#ffe066"/><g stroke="#ffe066" stroke-width="7" stroke-linecap="round"><path d="M50 8v10M50 82v10M8 50h10M82 50h10M20 20l7 7M73 73l7 7M80 20l-7 7M27 73l-7 7"/></g><text x="50" y="62" text-anchor="middle" font-family="Baloo 2" font-size="34" font-weight="800" fill="#e08b00">1</text>':'<path d="M50 6C20 30 14 62 50 94 86 62 80 30 50 6z" fill="#fff"/><path d="M50 20v70" stroke="#ffc1cb" stroke-width="5"/><text x="50" y="66" text-anchor="middle" font-family="Baloo 2" font-size="34" font-weight="800" fill="#ff5d73">2</text>'}</svg><div><h2>${t('semester',{n:s})}</h2><p>${t('semSub')}</p><span class="cnt">${n?count(n,'oneRes','nRes'):t('nothing')}</span></div></button>`}).join('')}</div></section>`;
+ wire();app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>go(`grade-${g}-s${b.dataset.s}`))}
 
-function sems(g,s){const G0=gradeOf(g);if(!G0)return go('');
- app.innerHTML=`<section class="scr" style="background:var(${s===1?'--sky':'--coral'})">${bar('Semester '+s,'grade-'+g,'Grade '+g)}<div class="cat gut">${CATS.map((c,i)=>{const n=countFor(g,s,c.k);return `<button class="big" data-c="${c.k}" style="background:var(${c.c});--sh:${c.sh};animation-delay:${i*.08}s;box-shadow:0 6px 0 var(--sh),0 0 0 3px #ffffff55">${c.ic}<div><h2>${c.n}</h2><p>${c.p}</p><span class="cnt">${n?n+(n===1?' item':' items'):'Nothing yet'}</span></div></button>`}).join('')}</div></section>`;
- wireBack();app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>go(`grade-${g}-s${s}-${b.dataset.c}`))}
+function sems(g,s){if(!gradeOf(g))return go('');
+ app.innerHTML=`<section class="scr" style="background:var(${s===1?'--sky':'--coral'})">${bar(t('semester',{n:s}),'grade-'+g,t('grade',{n:g}))}<div class="cat gut">${CATS.map((c,i)=>{const n=countFor(g,s,c.k);return `<button class="big" data-c="${c.k}" style="background:var(${c.c});--sh:${c.sh};animation-delay:${i*.08}s;box-shadow:0 6px 0 var(--sh),0 0 0 3px #ffffff55">${c.ic}<div><h2>${t(c.k)}</h2><p>${t(c.k+'Sub')}</p><span class="cnt">${n?count(n,'oneItem','nItems'):t('nothing')}</span></div></button>`}).join('')}</div></section>`;
+ wire();app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>go(`grade-${g}-s${s}-${b.dataset.c}`))}
 
-const KIND=i=>{const f=i.files||[];if(f.some(x=>!isImg(x)))return ['PDF','--coral'];if(f.length)return ['Photo','--sun'];return ['Notes','--mint']};
-const KI={PDF:'<svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z" fill="#fff"/><path d="M15 2v5h5" fill="#ffc1cb"/><text x="13" y="18" font-size="6.5" font-weight="800" text-anchor="middle" fill="#ff5d73" font-family="Nunito">PDF</text></svg>',Photo:'<svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="15" rx="3" fill="#fff"/><circle cx="12" cy="12.5" r="4" fill="#ffb31f"/><rect x="7" y="3" width="6" height="3" rx="1" fill="#fff"/></svg>',Notes:'<svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3" fill="#fff"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#13bf93" stroke-width="2" stroke-linecap="round"/></svg>'};
+const KIND=i=>{const f=i.files||[];if(f.some(x=>!isImg(x)))return ['kPDF','--coral'];if(f.length)return ['kPhoto','--sun'];return ['kNotes','--mint']};
+const KI={kPDF:'<svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z" fill="#fff"/><path d="M15 2v5h5" fill="#ffc1cb"/><text x="13" y="18" font-size="6.5" font-weight="800" text-anchor="middle" fill="#ff5d73" font-family="Nunito">PDF</text></svg>',kPhoto:'<svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="15" rx="3" fill="#fff"/><circle cx="12" cy="12.5" r="4" fill="#ffb31f"/><rect x="7" y="3" width="6" height="3" rx="1" fill="#fff"/></svg>',kNotes:'<svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3" fill="#fff"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#13bf93" stroke-width="2" stroke-linecap="round"/></svg>'};
 function list(g,s,c){const C=catOf(c);if(!gradeOf(g)||!C)return go('');const its=itemsFor(g,s,c),gm=hasGame(g,s,c);
- app.innerHTML=`<section class="scr" style="background:var(${C.c})">${bar(C.n,`grade-${g}-s${s}`,`Grade ${g} · Semester ${s}`)}<div class="panel gut scroll"><div class="list">
- ${gm?`<button class="it feat" id="game"><span class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="6" fill="#fff"/><path d="M7 10v5M4.5 12.5h5" stroke="#7a5cff" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="11" r="1.6" fill="#ff5d73"/><circle cx="18.5" cy="14" r="1.6" fill="#13bf93"/></svg></span><span style="flex:1"><b>Interactive revision platform</b><small>115 questions · mini lessons, hints and games</small></span><span class="chip" style="background:#ffffff33">Play</span></button>`:''}
- ${its.map((i,k)=>{const [kn,kc]=KIND(i);return `<button class="it" data-i="${esc(i.id)}" style="animation-delay:${k*.05}s"><span class="ic" style="background:var(${kc})">${KI[kn]}</span><span style="flex:1"><b>${esc(i.title||'Untitled')}</b><small>${kn}${i.files.length?' · '+i.files.length+(i.files.length===1?' file':' files'):''}${i.at?' · '+new Date(i.at).toLocaleDateString():''}</small></span></button>`}).join('')}
- ${!its.length&&!gm?`<div class="empty"><svg viewBox="0 0 200 130"><ellipse cx="100" cy="118" rx="80" ry="8" fill="var(--soft)"/><rect x="50" y="20" width="100" height="90" rx="12" fill="var(--soft)"/><circle cx="82" cy="60" r="6" fill="var(--mut)"/><circle cx="118" cy="60" r="6" fill="var(--mut)"/><path d="M84 86q16-12 32 0" stroke="var(--mut)" stroke-width="5" fill="none" stroke-linecap="round"/><text x="160" y="30" font-family="Baloo 2" font-size="30" font-weight="800" fill="var(--sun)">?</text></svg>Mr Ibrahim is preparing this section.<br>Check back soon!</div>`:''}
+ app.innerHTML=`<section class="scr" style="background:var(${C.c})">${bar(t(c),`grade-${g}-s${s}`,`${t('grade',{n:g})} · ${t('semester',{n:s})}`)}<div class="panel gut scroll"><div class="list">
+ ${gm?`<button class="it feat" id="game"><span class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="6" fill="#fff"/><path d="M7 10v5M4.5 12.5h5" stroke="#7a5cff" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="11" r="1.6" fill="#ff5d73"/><circle cx="18.5" cy="14" r="1.6" fill="#13bf93"/></svg></span><span style="flex:1"><b>${t('gameTitle')}</b><small>${t('gameSub')}</small></span><span class="chip">${t('play')}</span></button>`:''}
+ ${its.map((i,k)=>{const [kn,kc]=KIND(i);return `<button class="it" data-i="${esc(i.id)}" style="animation-delay:${k*.05}s"><span class="ic" style="background:var(${kc})">${KI[kn]}</span><span style="flex:1;min-width:0"><b dir="auto">${esc(i.title||'—')}</b><small>${t(kn)}${i.files.length?' · '+count(i.files.length,'oneFile','nFiles'):''}${i.at?' · '+fmtDate(i.at):''}</small></span></button>`}).join('')}
+ ${!its.length&&!gm?`<div class="empty"><svg viewBox="0 0 200 130"><ellipse cx="100" cy="118" rx="80" ry="8" fill="var(--soft)"/><rect x="50" y="20" width="100" height="90" rx="12" fill="var(--soft)"/><circle cx="82" cy="60" r="6" fill="var(--mut)"/><circle cx="118" cy="60" r="6" fill="var(--mut)"/><path d="M84 86q16-12 32 0" stroke="var(--mut)" stroke-width="5" fill="none" stroke-linecap="round"/><text x="160" y="30" font-family="Baloo 2" font-size="30" font-weight="800" fill="var(--sun)">?</text></svg>${t('empty')}</div>`:''}
  ${loadNote()}</div></div></section>`;
- wireBack();const gb=$('#game');if(gb)gb.onclick=()=>go('revision-game');
+ wire();const gb=$('#game');if(gb)gb.onclick=()=>go('revision-game');
  app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>go('item-'+b.dataset.i))}
 
 function item(id){const i=items.find(x=>x.id===id);
- if(!i){app.innerHTML=`<section class="scr" style="background:var(--sky)">${bar('Loading…','','')}<div class="panel gut">${loadNote()||'<p class="note">This item was removed.</p>'}</div></section>`;wireBack();return}
+ if(!i){app.innerHTML=`<section class="scr" style="background:var(--sky)">${bar('…','','')}<div class="panel gut">${loadNote()||`<p class="note">${t('removed')}</p>`}</div></section>`;wire();return}
  const C=catOf(i.cat)||CATS[1],imgs=i.files.filter(isImg),docs=i.files.filter(f=>!isImg(f));
- app.innerHTML=`<section class="scr" style="background:var(${C.c})">${bar(esc(i.title||'Untitled'),`grade-${i.grade}-s${i.sem}-${i.cat}`,`Grade ${esc(i.grade)} · Semester ${esc(i.sem)} · ${C.n}`)}<div class="panel gut scroll"><div class="doc">
- ${i.at?`<div class="meta">Added ${new Date(i.at).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'})}</div>`:''}
- ${hasGame(i.grade,i.sem,i.cat)&&/revision/i.test(i.title||'')?`<button class="pill p-main" id="pg" style="margin-bottom:14px">Practise this sheet online</button>`:''}
- ${docs.map(f=>`<a class="pdf" href="${furl(f)}" target="_blank" rel="noopener"><span class="ic">PDF</span><span>${esc(f.name||'Document')}</span><span class="pill p-main" style="min-height:40px">Open</span></a>`).join('')}
- ${i.notes?`<p class="notes"></p>`:''}
- ${imgs.length?`<div class="gal">${imgs.map((f,k)=>`<button data-z="${k}" aria-label="Enlarge photo ${k+1}"><img src="${furl(f)}" alt="${esc(f.name||'Photo')}" loading="lazy"></button>`).join('')}</div>`:''}
- ${!i.notes&&!i.files.length?'<p class="note">No content in this item yet.</p>':''}</div></div></section>`;
+ app.innerHTML=`<section class="scr" style="background:var(${C.c})">${bar('<span id="ttl1" dir="auto"></span>',`grade-${i.grade}-s${i.sem}-${i.cat}`,`${t('grade',{n:i.grade})} · ${t('semester',{n:i.sem})} · ${t(C.k)}`)}<div class="panel gut scroll"><div class="doc">
+ ${i.at?`<div class="meta">${t('added',{d:fmtDate(i.at)})}</div>`:''}
+ ${hasGame(i.grade,i.sem,i.cat)&&/revision/i.test(i.title||'')?`<button class="pill p-main" id="pg" style="margin-bottom:14px">${t('practise')}</button>`:''}
+ ${docs.map((f,k)=>`<a class="pdf" href="${esc(furl(f))}" target="_blank" rel="noopener"><span class="ic">PDF</span><span class="pn" data-k="${k}" dir="auto"></span><span class="pill p-main" style="min-height:40px">${t('open')}</span></a>`).join('')}
+ ${i.notes?`<p class="notes" dir="auto"></p>`:''}
+ ${imgs.length?`<div class="gal">${imgs.map((f,k)=>`<button data-z="${k}" aria-label="${esc(t('photoN',{a:k+1,b:imgs.length}))}"><img src="${esc(furl(f))}" alt="" loading="lazy"></button>`).join('')}</div>`:''}
+ ${!i.notes&&!i.files.length?`<p class="note">${t('noContent')}</p>`:''}</div></div></section>`;
+ $('#ttl1').textContent=i.title||'—';
+ app.querySelectorAll('.pn').forEach(e=>e.textContent=docs[+e.dataset.k].name||'Document');
  const n=app.querySelector('.notes');if(n)n.textContent=i.notes;
- wireBack();const pg=$('#pg');if(pg)pg.onclick=()=>go('revision-game');
- app.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>modal(`<div class="lbx"><img src="${furl(imgs[+b.dataset.z])}" alt=""><div class="row" style="justify-content:center"><button class="pill p-soft" data-x>Close</button></div></div>`,'box lbx'))}
+ wire();const pg=$('#pg');if(pg)pg.onclick=()=>go('revision-game');
+ app.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>lightbox(imgs,+b.dataset.z))}
+function lightbox(imgs,k){const m=modal(`<img id="lbi" src="" alt=""><div class="nav2"><button class="pill p-soft" id="lp">${t('prevP')}</button><span class="cnt3" id="lc"></span><button class="pill p-soft" id="ln">${t('nextP')}</button><button class="pill p-main" data-x>${t('close')}</button></div>`,'box lbx');
+ const show=()=>{$('#lbi').src=furl(imgs[k]);$('#lc').textContent=`${k+1} / ${imgs.length}`;$('#lp').disabled=k===0;$('#ln').disabled=k===imgs.length-1};show();
+ $('#lp').onclick=()=>{if(k>0){k--;show()}};$('#ln').onclick=()=>{if(k<imgs.length-1){k++;show()}};
+ let sx=null;m.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});m.addEventListener('touchend',e=>{if(sx==null)return;const d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)<50)return;const fwd=(d<0)!==(lang==='ar');if(fwd&&k<imgs.length-1)k++;else if(!fwd&&k>0)k--;show()})}
 
-/* ================= modal ================= */
+/* ================= modal / toast ================= */
 function modal(html,cls='box'){closeModal();const m=document.createElement('div');m.className='mod';m.id='mod';m.innerHTML=`<div class="${cls}" role="dialog">${html}</div>`;document.body.appendChild(m);
  m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-x]'))closeModal()});return m}
 function closeModal(){const m=$('#mod');if(m)m.remove()}
+function toast(s){const o=$('.toast');if(o)o.remove();const d=document.createElement('div');d.className='toast';d.textContent=s;document.body.appendChild(d);setTimeout(()=>d.remove(),3500)}
 
 /* ================= teacher ================= */
-function otp(){const m=modal(`<h2>Teacher panel</h2><p style="margin:0">Enter the 4-digit code.</p><form id="of"><div class="otp" id="ob">${[0,1,2,3].map(i=>`<input id="o${i}" inputmode="numeric" maxlength="1" aria-label="Digit ${i+1}" autocomplete="off">`).join('')}</div><p class="msg no" id="om"></p><div class="row"><button type="button" class="pill p-soft" data-x>Cancel</button><button class="pill p-main" style="flex:1">Enter</button></div></form>`);
+function otp(){const m=modal(`<h2>${t('tpanel')}</h2><p style="margin:0">${t('enterCode')}</p><form id="of"><div class="otp ltr" id="ob">${[0,1,2,3].map(i=>`<input id="o${i}" inputmode="numeric" maxlength="1" aria-label="${i+1}" autocomplete="off">`).join('')}</div><p class="msg no" id="om"></p><div class="row"><button type="button" class="pill p-soft" data-x>${t('cancel')}</button><button class="pill p-main" style="flex:1">${t('enter')}</button></div></form>`);
  const ins=[...m.querySelectorAll('.otp input')];ins[0].focus();
  ins.forEach((x,i)=>{x.addEventListener('input',()=>{x.value=x.value.replace(/\D/g,'').slice(-1);if(x.value&&i<3)ins[i+1].focus();if(ins.every(y=>y.value))check()});x.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!x.value&&i)ins[i-1].focus()})});
- const check=async()=>{const code=ins.map(x=>x.value).join('');let ok=false;try{const r=await fetch('/api/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code})});ok=r.ok}catch(e){$('#om').textContent='No internet connection. Try again online.';return}
- if(ok){tcode=code;try{sessionStorage.setItem('miw-tc',code)}catch(e){}teacherOK=true;closeModal();go('teacher')}else{const b=$('#ob');b.classList.remove('no');void b.offsetWidth;b.classList.add('no');$('#om').textContent='Wrong code. Try again.';ins.forEach(x=>x.value='');ins[0].focus()}};
+ const check=async()=>{const code=ins.map(x=>x.value).join('');let ok=false;try{const r=await fetch('/api/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code})});ok=r.ok}catch(e){$('#om').textContent=t('offline');return}
+  if(ok){tcode=code;try{sessionStorage.setItem('miw-tc',code)}catch(e){}teacherOK=true;closeModal();go('teacher')}else{const b=$('#ob');b.classList.remove('no');void b.offsetWidth;b.classList.add('no');$('#om').textContent=t('wrong');ins.forEach(x=>x.value='');ins[0].focus()}};
  $('#of').addEventListener('submit',e=>{e.preventDefault();check()})}
 
-let tf={grade:8,sem:1,cat:'revisions',title:'',notes:''},pend=[],tView='form',busy=false;
-const chipRow=(key,vals,lab)=>`<div class="chips" data-k="${key}">${vals.map(v=>`<button type="button" data-v="${v[0]}" aria-pressed="${tf[key]===v[0]}">${v[1]}</button>`).join('')}</div>`;
+let tf={grade:8,sem:1,cat:'revisions',title:'',notes:''},queue=[],tView='form',busy=false,qid=0;
+const chipRow=(key,vals)=>`<div class="chips" data-k="${key}">${vals.map(v=>`<button type="button" data-v="${v[0]}" aria-pressed="${tf[key]===v[0]}">${v[1]}</button>`).join('')}</div>`;
 function teacher(){
- app.innerHTML=`<section class="scr tch">${bar('Teacher panel','','Mr Ibrahim\'s Maths World',`<button class="chip" id="lo" style="min-height:40px">Lock</button>`)}
- <div class="tw gut"><div class="tabs"><button id="t1" aria-pressed="${tView==='form'}">Add new</button><button id="t2" aria-pressed="${tView==='list'}">Uploaded (<span id="uc">${items.length}</span>)</button></div>
+ app.innerHTML=`<section class="scr tch">${bar(t('tpanel'),'',t('appName'),`<button class="chip" id="lo" style="min-height:40px">${t('lock')}</button>`)}
+ <div class="tw gut"><div class="tabs"><button id="t1" aria-pressed="${tView==='form'}">${t('addNew')}</button><button id="t2" aria-pressed="${tView==='list'}">${t('uploadedTab')} (<span id="uc">${items.length}</span>)</button></div>
  <form id="tfm" class="scroll" data-pane="form" ${tView!=='form'?'hidden-m':''}>
-  <div class="fset"><span>Grade</span>${chipRow('grade',[[4,'Grade 4'],[5,'Grade 5'],[6,'Grade 6'],[8,'Grade 8']])}</div>
-  <div class="fset"><span>Semester</span>${chipRow('sem',[[1,'Semester 1'],[2,'Semester 2']])}</div>
-  <div class="fset"><span>Section</span>${chipRow('cat',CATS.map(c=>[c.k,c.n]))}</div>
-  <div class="fset"><label for="ttl">Title</label><input class="tx" id="ttl" maxlength="120" placeholder="e.g. Unit 3 quiz, Fractions lesson"></div>
-  <div class="fset"><label for="nts">Typed notes or exam questions</label><textarea class="tx" id="nts" placeholder="Type the lesson notes, instructions or exam questions here"></textarea></div>
-  <div class="fset"><span>Photos or PDFs</span><label class="drop" id="dz"><input type="file" id="fi" accept="image/*,application/pdf" multiple><svg viewBox="0 0 24 24" width="34" height="34"><path d="M12 16V4M7 9l5-5 5 5" stroke="var(--sky)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 16v4h16v-4" stroke="var(--sky)" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Tap to choose files<small class="note" style="display:block">or drop them here · up to 50 MB each</small></label><div class="pend" id="pd"></div></div>
-  <button class="go" id="sv" style="background:var(--mint);box-shadow:0 5px 0 #0a8f6c">Save and publish</button><p class="msg" id="tm"></p>
+  <div class="fset"><span>${t('gradeL')}</span>${chipRow('grade',[4,5,6,8].map(g=>[g,t('grade',{n:g})]))}</div>
+  <div class="fset"><span>${t('semL')}</span>${chipRow('sem',[1,2].map(s=>[s,t('semester',{n:s})]))}</div>
+  <div class="fset"><span>${t('sectionL')}</span>${chipRow('cat',CATS.map(c=>[c.k,t(c.k)]))}</div>
+  <div class="fset"><label for="ttl">${t('titleL')}</label><input class="tx" id="ttl" maxlength="120" dir="auto" placeholder="${esc(t('titlePh'))}"></div>
+  <div class="fset"><label for="nts">${t('notesL')}</label><textarea class="tx" id="nts" dir="auto" placeholder="${esc(t('notesPh'))}"></textarea></div>
+  <div class="fset"><span>${t('filesL')}</span><div class="drop" id="dz"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M12 16V4M7 9l5-5 5 5" stroke="var(--sky)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 16v4h16v-4" stroke="var(--sky)" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>${t('drop')}<small class="note" style="display:block">${t('dropSub')}</small>
+   <div class="upbtns"><label class="pill p-main"><input type="file" id="fi" accept="image/*,application/pdf" multiple>${t('choose')}</label><label class="pill p-sun"><input type="file" id="fc" accept="image/*" capture="environment">${t('camera')}</label></div></div>
+   <p class="note" id="qs" style="margin:8px 0 0"></p><div class="qgrid" id="qg"></div></div>
+  <div class="saverow"><button class="go" id="sv" style="background:var(--mint);box-shadow:0 5px 0 #0a8f6c">${t('save')}</button></div><p class="msg" id="tm"></p>
  </form>
- <div class="scroll" data-pane="list" ${tView!=='list'?'hidden-m':''}><h2 style="font-size:22px;margin-bottom:10px">Uploaded material</h2><div class="ul" id="ul"></div></div></div></section>`;
- wireBack();$('#lo').onclick=()=>{teacherOK=false;tcode='';try{sessionStorage.removeItem('miw-tc')}catch(e){}go('')};
+ <div class="scroll" data-pane="list" ${tView!=='list'?'hidden-m':''}><h2 style="font-size:22px;margin-bottom:10px">${t('uploadedMaterial')}</h2><div class="ul" id="ul"></div></div></div></section>`;
+ wire();$('#lo').onclick=()=>{teacherOK=false;tcode='';try{sessionStorage.removeItem('miw-tc')}catch(e){}go('')};
  $('#ttl').value=tf.title;$('#nts').value=tf.notes;
  $('#ttl').oninput=e=>tf.title=e.target.value;$('#nts').oninput=e=>tf.notes=e.target.value;
  app.querySelectorAll('.chips').forEach(r=>r.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=r.dataset.k;tf[k]=k==='cat'?b.dataset.v:+b.dataset.v;r.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
  const setTab=v=>{tView=v;$('#t1').setAttribute('aria-pressed',v==='form');$('#t2').setAttribute('aria-pressed',v==='list');app.querySelectorAll('[data-pane]').forEach(p=>p.toggleAttribute('hidden-m',p.dataset.pane!==v))};
  $('#t1').onclick=()=>setTab('form');$('#t2').onclick=()=>setTab('list');
- const fi=$('#fi'),dz=$('#dz');
- fi.onchange=()=>{addFiles(fi.files);fi.value=''};
+ for(const id of ['fi','fc']){const el=$('#'+id);el.onchange=()=>{addFiles(el.files);el.value=''}}
+ const dz=$('#dz');
  dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('on')});dz.addEventListener('dragleave',()=>dz.classList.remove('on'));
  dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('on');addFiles(e.dataTransfer.files)});
+ $('#tfm').addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])];if(f.length){e.preventDefault();addFiles(f)}});
  $('#tfm').addEventListener('submit',e=>{e.preventDefault();saveItem()});
- drawPend();tRefreshList();
- }
-function addFiles(fl){for(const f of fl){if(!/^image\//.test(f.type)&&f.type!=='application/pdf'){msg('Only photos and PDF files can be added.','no');continue}if(f.size>50*1024*1024){msg(f.name+' is larger than 50 MB.','no');continue}pend.push({f,url:/^image\//.test(f.type)?URL.createObjectURL(f):null})}drawPend()}
-function drawPend(){const p=$('#pd');if(!p)return;p.innerHTML=pend.map((x,i)=>`<div class="pf">${x.url?`<img src="${x.url}" alt="">`:`<span></span>`}<button type="button" data-rm="${i}" aria-label="Remove file">×</button></div>`).join('');
- pend.forEach((x,i)=>{if(!x.url)p.children[i].querySelector('span').textContent='PDF · '+x.f.name});
- p.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const x=pend.splice(+b.dataset.rm,1)[0];if(x.url)URL.revokeObjectURL(x.url);drawPend()})}
-function msg(t,c){const m=$('#tm');if(m){m.textContent=t;m.className='msg '+(c||'')}}
+ drawQueue();tRefreshList()}
+
+/* --- photo compression: longest side 1600 px, WebP (or JPEG) at 80 % --- */
+async function compress(file){
+ if(!/^image\/(jpeg|png|webp|heic|heif|bmp)$/i.test(file.type))return file;
+ try{let bmp;try{bmp=await createImageBitmap(file,{imageOrientation:'from-image'})}catch(e){bmp=await createImageBitmap(file)}
+  const M=1600,r=Math.min(1,M/Math.max(bmp.width,bmp.height)),w=Math.round(bmp.width*r),h=Math.round(bmp.height*r);
+  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(bmp,0,0,w,h);bmp.close&&bmp.close();
+  const toB=(type,q)=>new Promise(res=>c.toBlob(res,type,q));
+  let b=await toB('image/webp',.8);if(!b||b.type!=='image/webp')b=await toB('image/jpeg',.82);
+  if(!b||b.size>=file.size)return file;
+  const ext=b.type==='image/webp'?'.webp':'.jpg',base=file.name.replace(/\.[^.]+$/,'')||'photo';
+  return new File([b],base+ext,{type:b.type,lastModified:Date.now()})}catch(e){return file}}
+function addFiles(fl){for(const f of fl){
+  const pdf=f.type==='application/pdf',img=/^image\//.test(f.type);
+  if(!pdf&&!img){msg(t('onlyTypes'),'no');continue}
+  if(f.size>50*1024*1024){msg(t('tooBig',{f:f.name}),'no');continue}
+  const q={id:++qid,orig:f,file:pdf?f:null,st:pdf?'ready':'compressing',p:0,url:null,thumb:img?URL.createObjectURL(f):null};queue.push(q);
+  if(img)compress(f).then(out=>{q.file=out;if(q.st==='compressing')q.st='ready';drawQueue()})}
+ drawQueue()}
+function drawQueue(){const g=$('#qg');if(!g)return;
+ g.innerHTML=queue.map(q=>`<div class="qf ${q.st==='done'?'ok':q.st==='failed'?'bad':''}" data-q="${q.id}"><div class="th">${q.thumb?`<img src="${q.thumb}" alt="">`:'<span class="pdfi">PDF</span>'}</div><div class="nm"></div><div class="sz">${q.file&&q.file!==q.orig?`${kb(q.orig.size)} → ${kb(q.file.size)}`:kb(q.orig.size)}</div><div class="pb"><i style="width:${q.st==='done'?100:q.st==='uploading'?q.p:0}%"></i></div><span class="st">${t(q.st==='uploading'?'uploading':q.st==='done'?'doneUp':q.st,{p:q.p})}</span>${busy?'':`<button type="button" class="x" data-rm="${q.id}" aria-label="Remove">×</button>`}</div>`).join('');
+ g.querySelectorAll('.qf').forEach(e=>{const q=queue.find(x=>x.id===+e.dataset.q);e.querySelector('.nm').textContent=(q.file||q.orig).name});
+ g.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const i=queue.findIndex(x=>x.id===+b.dataset.rm);if(i<0)return;const q=queue.splice(i,1)[0];if(q.thumb)URL.revokeObjectURL(q.thumb);drawQueue()});
+ const qs=$('#qs');if(qs){if(!queue.length)qs.textContent='';else{const a=queue.reduce((s,q)=>s+q.orig.size,0),b=queue.reduce((s,q)=>s+(q.file||q.orig).size,0);qs.textContent=a-b>1024?t('savedBytes',{n:queue.length,a:kb(b),b:kb(a-b)}):t('filesCount',{n:queue.length})}}}
+function setQ(q,st,p){q.st=st;if(p!=null)q.p=p;const e=document.querySelector(`[data-q="${q.id}"]`);if(!e)return drawQueue();e.className='qf '+(st==='done'?'ok':st==='failed'?'bad':'');e.querySelector('.pb i').style.width=(st==='done'?100:st==='uploading'?q.p:0)+'%';e.querySelector('.st').textContent=t(st==='uploading'?'uploading':st==='done'?'doneUp':st,{p:q.p})}
+function msg(s,c){const m=$('#tm');if(m){m.textContent=s;m.className='msg '+(c||'')}}
 async function saveItem(){if(busy)return;const title=tf.title.trim();
- if(!title)return msg('Please add a title.','no');
- if(!tf.notes.trim()&&!pend.length)return msg('Add typed notes or at least one file.','no');
- if(pend.length&&!window.blobUpload)return msg('The uploader did not load. Refresh the page and try again.','no');
- busy=true;$('#sv').disabled=true;const files=[];
- try{for(let i=0;i<pend.length;i++){const f=pend[i].f,lab=`Uploading file ${i+1} of ${pend.length}`;msg(lab+'…');const r=await window.blobUpload(f,tcode,p=>msg(`${lab}… ${Math.round(p.percentage||0)}%`));files.push({url:r.url,name:f.name,type:f.type})}
-  msg('Saving…');const r=await fetch('/api/items',{method:'POST',headers:{'content-type':'application/json','x-teacher-code':tcode},body:JSON.stringify({grade:tf.grade,sem:tf.sem,cat:tf.cat,title,notes:tf.notes.trim(),files})});
-  if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(r.status===401?'the teacher code is no longer valid. Press Lock and enter it again.':(j.error||'server error'))}
-  pend.forEach(x=>x.url&&URL.revokeObjectURL(x.url));pend=[];tf.title='';tf.notes='';$('#ttl').value='';$('#nts').value='';drawPend();
-  msg(`Saved to Grade ${tf.grade} · Semester ${tf.sem} · ${catOf(tf.cat).n}.`,'ok');boom($('#sv'),0);loadItems()}
- catch(e){msg('Could not save: '+((e&&e.message)||'check your internet.'),'no')}
- busy=false;const sv=$('#sv');if(sv)sv.disabled=false}
+ if(!title)return msg(t('needTitle'),'no');
+ if(!tf.notes.trim()&&!queue.length)return msg(t('needContent'),'no');
+ if(queue.some(q=>q.st==='compressing'))return msg(t('wait'),'no');
+ const todo=queue.filter(q=>q.st!=='done');
+ if(todo.length&&!window.blobUpload)return msg(t('uploaderMissing'),'no');
+ busy=true;$('#sv').disabled=true;drawQueue();
+ let done=queue.length-todo.length;msg(t('uploadingN',{a:done,b:queue.length}));
+ const work=[...todo];
+ const worker=async()=>{while(work.length){const q=work.shift();setQ(q,'uploading',0);
+   try{const r=await window.blobUpload(q.file,tcode,p=>setQ(q,'uploading',Math.round(p.percentage||0)));q.url=r.url;setQ(q,'done');done++;msg(t('uploadingN',{a:done,b:queue.length}))}catch(e){setQ(q,'failed')}}};
+ await Promise.all([worker(),worker(),worker()]);
+ if(queue.some(q=>q.st!=='done')){busy=false;$('#sv').disabled=false;drawQueue();return msg(t('someFailed'),'no')}
+ try{msg(t('saving'));
+  const files=queue.map(q=>({url:q.url,name:q.file.name,type:q.file.type}));
+  const r=await fetch('/api/items',{method:'POST',headers:{'content-type':'application/json','x-teacher-code':tcode},body:JSON.stringify({grade:tf.grade,sem:tf.sem,cat:tf.cat,title,notes:tf.notes.trim(),files})});
+  if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(r.status===401?t('codeExpired'):(j.error||'server error'))}
+  queue.forEach(q=>q.thumb&&URL.revokeObjectURL(q.thumb));queue=[];tf.title='';tf.notes='';$('#ttl').value='';$('#nts').value='';
+  const where=t('saved',{g:t('grade',{n:tf.grade}),s:t('semester',{n:tf.sem}),c:t(tf.cat)});msg(where,'ok');toast(where);boom($('#sv'),0);loadItems()}
+ catch(e){msg(t('saveErr',{e:(e&&e.message)||t('offline')}),'no')}
+ busy=false;const sv=$('#sv');if(sv)sv.disabled=false;drawQueue()}
 function tRefreshList(){const u=$('#ul');if(!u)return;const uc=$('#uc');if(uc)uc.textContent=items.length;
  const all=[...items].sort((a,b)=>(b.at||0)-(a.at||0));
- u.innerHTML=all.length?all.map(i=>`<div class="ui"><div><b></b><small>Grade ${esc(i.grade)} · Semester ${esc(i.sem)} · ${esc((catOf(i.cat)||{}).n||i.cat)} · ${i.files.length} file${i.files.length===1?'':'s'}${i.notes?' · notes':''}</small></div><button class="pill p-soft" data-o="${esc(i.id)}" style="min-height:40px;padding:0 12px">View</button><button class="del" data-d="${esc(i.id)}">Delete</button></div>`).join(''):`<p class="note">${loadNote()||'Nothing uploaded yet. Add your first item!'}</p>`;
- u.querySelectorAll('.ui b').forEach((b,k)=>b.textContent=all[k].title||'Untitled');
+ u.innerHTML=all.length?all.map(i=>`<div class="ui"><div><b dir="auto"></b><small>${t('grade',{n:i.grade})} · ${t('semester',{n:i.sem})} · ${t(i.cat)} · ${count(i.files.length,'oneFile','nFiles')}${i.notes?' · '+t('notesTag'):''}</small></div><button class="pill p-soft" data-o="${esc(i.id)}" style="min-height:40px;padding:0 12px">${t('view')}</button><button class="del" data-d="${esc(i.id)}">${t('del')}</button></div>`).join(''):`<p class="note">${loadNote()||t('nothingUp')}</p>`;
+ u.querySelectorAll('.ui b').forEach((b,k)=>b.textContent=all[k].title||'—');
  u.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>go('item-'+b.dataset.o));
  u.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const i=items.find(x=>x.id===b.dataset.d);if(!i)return;
-  const m=modal(`<h2>Delete this item?</h2><p></p><p class="note">Students will no longer see it. This cannot be undone.</p><div class="row"><button class="pill p-soft" data-x>Keep it</button><button class="pill p-red" id="dy" style="flex:1">Delete</button></div>`);
+  const m=modal(`<h2>${t('delQ')}</h2><p dir="auto"></p><p class="note">${t('delNote')}</p><div class="row"><button class="pill p-soft" data-x>${t('keep')}</button><button class="pill p-red" id="dy" style="flex:1">${t('del')}</button></div>`);
   m.querySelector('p').textContent=i.title;
-  $('#dy').onclick=async()=>{$('#dy').disabled=true;try{const r=await fetch('/api/items?id='+encodeURIComponent(i.id),{method:'DELETE',headers:{'x-teacher-code':tcode}});if(!r.ok)throw 0;items=items.filter(x=>x.id!==i.id);tRefreshList();closeModal();loadItems()}catch(e){m.querySelector('.note').textContent='Could not delete. Check your internet or enter the teacher code again.';$('#dy').disabled=false}}})}
+  $('#dy').onclick=async()=>{$('#dy').disabled=true;try{const r=await fetch('/api/items?id='+encodeURIComponent(i.id),{method:'DELETE',headers:{'x-teacher-code':tcode}});if(!r.ok)throw 0;items=items.filter(x=>x.id!==i.id);tRefreshList();closeModal();loadItems()}catch(e){m.querySelector('.note').textContent=t('delErr');$('#dy').disabled=false}}})}
 
 /* ================= confetti ================= */
 const fx=$('#fx');
@@ -452,7 +623,6 @@ const KEY='ibrahim-g8-rev';
 let st={name:'',cls:'',res:{},seen:{}};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.res)st=s}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
-
 /* ---------- graphs ---------- */
 let gid=0;
 function G(sp){const S=20,O=120,X=x=>O+x*S,Y=y=>O-y*S,id='c'+(++gid);let g='',p='';
@@ -611,139 +781,143 @@ const SA=[
 ];
 
 
-
 const W=[
- {id:'mcq',name:'Multiple choice',sub:'Q1–65',c:'--coral',sh:'#d43c53',n:M.length,keys:()=>M.map(x=>'m'+x.n),ic:'<svg viewBox="0 0 56 56" class="wi"><circle cx="16" cy="16" r="11" fill="#fff"/><text x="16" y="21" font-family="Baloo 2" font-weight="800" font-size="14" text-anchor="middle" fill="#ff5d73">A</text><circle cx="40" cy="16" r="11" fill="#ffffff70"/><circle cx="16" cy="40" r="11" fill="#ffffff70"/><circle cx="40" cy="40" r="11" fill="#ffffff70"/></svg>'},
- {id:'match',name:'Matching',sub:'Q66–85',c:'--sky',sh:'#1677e0',n:20,keys:()=>MS.flatMap(s=>s.L.map(l=>'x'+l[0])),ic:'<svg viewBox="0 0 56 56" class="wi"><rect x="4" y="8" width="18" height="14" rx="4" fill="#fff"/><rect x="34" y="34" width="18" height="14" rx="4" fill="#fff"/><rect x="4" y="34" width="18" height="14" rx="4" fill="#ffffff70"/><rect x="34" y="8" width="18" height="14" rx="4" fill="#ffffff70"/><path d="M22 15 34 41" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>'},
- {id:'tf',name:'True or false',sub:'Q86–105',c:'--mint',sh:'#0a8f6c',n:20,keys:()=>TF.map(t=>'t'+t[0]),ic:'<svg viewBox="0 0 56 56" class="wi"><circle cx="17" cy="28" r="14" fill="#fff"/><path d="M10 28l5 5 9-10" stroke="#13bf93" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="41" cy="28" r="12" fill="#ffffff70"/><path d="M36 23l10 10M46 23 36 33" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>'},
- {id:'short',name:'Short answer',sub:'Q106–115',c:'--sun',sh:'#e08b00',n:10,keys:()=>SA.map(s=>'s'+s.n),ic:'<svg viewBox="0 0 56 56" class="wi"><rect x="8" y="6" width="34" height="44" rx="5" fill="#fff"/><path d="M15 18h20M15 27h20M15 36h12" stroke="#ffb31f" stroke-width="3" stroke-linecap="round"/><path d="M38 44 50 22l4 2-12 22-5 2z" fill="#1d1f3b"/></svg>'}];
+ {id:'mcq',sub:'Q1–65',c:'--coral',sh:'#d43c53',n:M.length,keys:()=>M.map(x=>'m'+x.n),ic:'<svg viewBox="0 0 56 56" class="wi"><circle cx="16" cy="16" r="11" fill="#fff"/><text x="16" y="21" font-family="Baloo 2" font-weight="800" font-size="14" text-anchor="middle" fill="#ff5d73">A</text><circle cx="40" cy="16" r="11" fill="#ffffff70"/><circle cx="16" cy="40" r="11" fill="#ffffff70"/><circle cx="40" cy="40" r="11" fill="#ffffff70"/></svg>'},
+ {id:'match',sub:'Q66–85',c:'--sky',sh:'#1677e0',n:20,keys:()=>MS.flatMap(s=>s.L.map(l=>'x'+l[0])),ic:'<svg viewBox="0 0 56 56" class="wi"><rect x="4" y="8" width="18" height="14" rx="4" fill="#fff"/><rect x="34" y="34" width="18" height="14" rx="4" fill="#fff"/><rect x="4" y="34" width="18" height="14" rx="4" fill="#ffffff70"/><rect x="34" y="8" width="18" height="14" rx="4" fill="#ffffff70"/><path d="M22 15 34 41" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>'},
+ {id:'tf',sub:'Q86–105',c:'--mint',sh:'#0a8f6c',n:20,keys:()=>TF.map(x=>'t'+x[0]),ic:'<svg viewBox="0 0 56 56" class="wi"><circle cx="17" cy="28" r="14" fill="#fff"/><path d="M10 28l5 5 9-10" stroke="#13bf93" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="41" cy="28" r="12" fill="#ffffff70"/><path d="M36 23l10 10M46 23 36 33" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>'},
+ {id:'short',sub:'Q106–115',c:'--sun',sh:'#e08b00',n:10,keys:()=>SA.map(s=>'s'+s.n),ic:'<svg viewBox="0 0 56 56" class="wi"><rect x="8" y="6" width="34" height="44" rx="5" fill="#fff"/><path d="M15 18h20M15 27h20M15 36h12" stroke="#ffb31f" stroke-width="3" stroke-linecap="round"/><path d="M38 44 50 22l4 2-12 22-5 2z" fill="#1d1f3b"/></svg>'}];
 const MAX=1150;
 const total=()=>Object.values(st.res).reduce((a,r)=>a+r.p,0);
 const wPts=w=>w.keys().reduce((a,k)=>a+(st.res[k]?st.res[k].p:0),0);
 const wDone=w=>w.keys().filter(k=>st.res[k]).length;
 const starStr=f=>'★'.repeat(f>=.85?3:f>=.6?2:f>0?1:0).padEnd(3,'☆');
-const praise=()=>{const a=['Brilliant!','Super!','Excellent!','Spot on!','Great thinking!','You got it!'];return Math.random()<.35&&st.name?`Well done, ${esc(st.name.split(' ')[0])}!`:a[Math.floor(Math.random()*a.length)]};
+const praise=()=>{const a=t('praise');return Math.random()<.35&&st.name?t('wellDone',{n:esc(st.name.split(' ')[0])}):a[Math.floor(Math.random()*a.length)]};
 
-let gv='',wi=0,cur=0,tmp={};
+let wi=0,cur=0,tmp={};
 function gameOpen(){welcome()}
 function gShell(title,crumb,extra,body,back){app.innerHTML=`<section class="scr game">${bar(title,'',crumb,extra)}<div class="gstage gut" id="gs">${body}</div></section>`;
- const b=app.querySelector('[data-back]');b.onclick=back}
-function welcome(){gv='welcome';
- gShell('Revision platform','Grade 8 · Semester 1','','',()=>go('grade-8-s1-revisions'));
- const w=document.createElement('div');w.className='wel';w.id='wel';
- w.innerHTML=`<button class="skip" id="skip">Skip</button><div class="m"><span class="w w1 disp">Welcome</span><span class="w w2 disp">Grade 8</span><span class="w w3 disp">to Mr Ibrahim's</span><span class="w w4 disp">Maths Revision Platform</span><div class="w5">Learn · Play · Revise</div></div><div class="timer"></div>`;
- ['x²','π','√','∑','y=mx+b','|x|','⌊x⌋','2ˣ','≤','÷','aₙ','%'].forEach((t,k)=>{const e=document.createElement('span');e.className='sym';e.textContent=t;e.style.left=(5+(k*37)%90)+'%';e.style.top=(6+(k*53)%85)+'%';e.style.fontSize=(26+(k*7)%40)+'px';e.style.animationDelay=(-k*.7)+'s';w.appendChild(e)});
+ wire();app.querySelector('[data-back]').onclick=back;app.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=lang==='ar'?'en':'ar';try{localStorage.setItem('miw-lang',lang)}catch(e){}applyLang();gRedraw()})}
+let gRedraw=()=>{};
+function welcome(){
+ gShell(t('revPlat'),t('g8s1'),'','',()=>go('grade-8-s1-revisions'));
+ const w=document.createElement('div');w.className='wel';
+ w.innerHTML=`<button class="skip">${t('skip')}</button><div class="m"><span class="w w1 disp">${t('w1')}</span><span class="w w2 disp">${t('w2')}</span><span class="w w3 disp">${t('w3')}</span><span class="w w4 disp">${t('w4')}</span><div class="w5">${t('w5')}</div></div><div class="timer"></div>`;
+ ['x²','π','√','∑','y=mx+b','|x|','⌊x⌋','2ˣ','≤','÷','aₙ','%'].forEach((s,k)=>{const e=document.createElement('span');e.className='sym';e.textContent=s;e.style.left=(5+(k*37)%90)+'%';e.style.top=(6+(k*53)%85)+'%';e.style.fontSize=(26+(k*7)%40)+'px';e.style.animationDelay=(-k*.7)+'s';w.appendChild(e)});
  document.body.appendChild(w);
  const end=()=>{clearTimeout(tm);if(!w.isConnected)return;w.remove();if(location.hash!=='#revision-game')return;st.name&&st.cls?gHub():gLogin()};
- const tm=setTimeout(end,7000);$('#skip').onclick=end;
+ const tm=setTimeout(end,7000);w.querySelector('.skip').onclick=end;
  window.addEventListener('hashchange',()=>{clearTimeout(tm);w.remove()},{once:true})}
-function gLogin(){gv='login';let cls=st.cls;
- gShell('Who is playing?','Grade 8 revision','',`<form class="lg" id="lf" autocomplete="off"><h2>Hello, mathematician!</h2><label style="font-weight:800" for="nm">Your name</label><input class="tx" id="nm" maxlength="40" placeholder="Type your full name" style="font-size:18px;min-height:52px"><span style="font-weight:800">Your class</span><div class="cls"><button type="button" data-c="8A" aria-pressed="${cls==='8A'}">8A</button><button type="button" data-c="8B" aria-pressed="${cls==='8B'}">8B</button></div><button class="go">Let's start!</button><p class="msg no" id="le"></p></form>`,()=>st.name?gHub():go('grade-8-s1-revisions'));
+function gLogin(){gRedraw=gLogin;let cls=st.cls;
+ gShell(t('whoPlaying'),t('g8rev'),'',`<form class="lg" id="lf" autocomplete="off"><h2>${t('hello')}</h2><label style="font-weight:800" for="nm">${t('yourName')}</label><input class="tx" id="nm" maxlength="40" dir="auto" placeholder="${esc(t('namePh'))}" style="font-size:18px;min-height:52px"><span style="font-weight:800">${t('yourClass')}</span><div class="cls ltr"><button type="button" data-c="8A" aria-pressed="${cls==='8A'}">8A</button><button type="button" data-c="8B" aria-pressed="${cls==='8B'}">8B</button></div><button class="go">${t('start')}</button><p class="msg no" id="le"></p></form>`,()=>st.name?gHub():go('grade-8-s1-revisions'));
  $('#nm').value=st.name||'';
  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cls=b.dataset.c;app.querySelectorAll('[data-c]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
- $('#lf').addEventListener('submit',e=>{e.preventDefault();const n=$('#nm').value.trim();if(!n)return $('#le').textContent='Please write your name first.';if(!cls)return $('#le').textContent='Please choose 8A or 8B.';st.name=n;st.cls=cls;save();gHub()})}
-function gHub(){gv='hub';const t=total();
- gShell(`Hi ${esc(st.name.split(' ')[0])}!`,`Grade 8 · Class ${esc(st.cls)}`,`<span class="pts">${t} pts</span>`,`<div class="ghub"><div class="score"><span class="n">${t}</span><div>points out of ${MAX}<br><span class="note">${t===0?'Pick an activity to begin.':t>=MAX*.85?'Outstanding! You are exam ready.':t>=MAX*.5?'Great progress. Keep going!':'Nice start. Keep practising!'}</span></div></div>
- <div class="wg">${W.map((w,i)=>{const d=wDone(w),f=wPts(w)/(w.n*10);return `<button class="wc" data-w="${i}" style="background:var(${w.c});--sh:${w.sh};animation-delay:${i*.08}s">${w.ic}<h3>${w.name}</h3><small>${w.sub} · ${d}/${w.n}</small><span class="st">${starStr(f)}</span><span class="bar2"><i style="width:${d/w.n*100}%"></i></span></button>`}).join('')}</div>
- <div class="row" style="margin:0"><button class="pill p-soft" id="rp" style="flex:1">My report card</button><button class="pill p-soft" id="cp">Change player</button></div></div>`,()=>go('grade-8-s1-revisions'));
+ $('#lf').addEventListener('submit',e=>{e.preventDefault();const n=$('#nm').value.trim();if(!n)return $('#le').textContent=t('needName');if(!cls)return $('#le').textContent=t('needClass');st.name=n;st.cls=cls;save();gHub()})}
+function gHub(){gRedraw=gHub;const tt=total();
+ gShell(t('hi',{n:esc(st.name.split(' ')[0])}),t('classL',{c:esc(st.cls)}),`<span class="pts">${t('pts',{n:tt})}</span>`,`<div class="ghub"><div class="score"><span class="n">${tt}</span><div>${t('ptsOf',{m:MAX})}<br><span class="note">${tt===0?t('m0'):tt>=MAX*.85?t('m3'):tt>=MAX*.5?t('m2'):t('m1')}${t('enNote')?' '+t('enNote'):''}</span></div></div>
+ <div class="wg">${W.map((w,i)=>{const d=wDone(w),f=wPts(w)/(w.n*10);return `<button class="wc" data-w="${i}" style="background:var(${w.c});--sh:${w.sh};animation-delay:${i*.08}s">${w.ic}<h3>${t(w.id)}</h3><small><span class="ltr" style="display:inline-block">${w.sub}</span> · ${d}/${w.n}</small><span class="st">${starStr(f)}</span><span class="bar2"><i style="width:${d/w.n*100}%"></i></span></button>`}).join('')}</div>
+ <div class="row" style="margin:0"><button class="pill p-soft" id="rp" style="flex:1">${t('report')}</button><button class="pill p-soft" id="cp">${t('change')}</button></div></div>`,()=>go('grade-8-s1-revisions'));
  app.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>openW(+b.dataset.w));
  $('#cp').onclick=gLogin;
- $('#rp').onclick=()=>{modal(`<h2>${esc(st.name)} · ${esc(st.cls)}</h2>${W.map(w=>{const p=wPts(w);return `<div class="rrow"><span>${w.name}</span><span class="b3"><i style="width:${p/(w.n*10)*100}%;background:var(${w.c})"></i></span><span style="text-align:right">${p}/${w.n*10}</span></div>`}).join('')}<p style="font-weight:800">Total: ${t} / ${MAX}</p><div class="row"><button class="pill p-soft" id="rs">Reset my progress</button><button class="pill p-main" data-x style="flex:1">Close</button></div>`)
- ;const rs=$('#rs');if(rs)rs.onclick=()=>{modal(`<h2>Start again?</h2><p>This clears all your points on this device.</p><div class="row"><button class="pill p-soft" data-x>Keep them</button><button class="pill p-red" id="ry" style="flex:1">Yes, reset</button></div>`);$('#ry').onclick=()=>{st.res={};st.seen={};save();closeModal();gHub()}}}}
+ $('#rp').onclick=()=>{modal(`<h2 dir="auto">${esc(st.name)} · ${esc(st.cls)}</h2>${W.map(w=>{const p=wPts(w);return `<div class="rrow"><span>${t(w.id)}</span><span class="b3"><i style="width:${p/(w.n*10)*100}%;background:var(${w.c})"></i></span><span style="text-align:end">${p}/${w.n*10}</span></div>`}).join('')}<p style="font-weight:800">${t('total')}: ${tt} / ${MAX}</p><div class="row"><button class="pill p-soft" id="rs">${t('reset')}</button><button class="pill p-main" data-x style="flex:1">${t('close')}</button></div>`);
+  $('#rs').onclick=()=>{modal(`<h2>${t('startAgain')}</h2><p>${t('clears')}</p><div class="row"><button class="pill p-soft" data-x>${t('keepThem')}</button><button class="pill p-red" id="ry" style="flex:1">${t('yesReset')}</button></div>`);$('#ry').onclick=()=>{st.res={};st.seen={};save();closeModal();gHub()}}}}
 
 function openW(i){wi=i;const w=W[i];
  if(w.id==='match'){cur=MS.findIndex(s=>s.L.some(l=>!st.res['x'+l[0]]));if(cur<0)cur=0}
  else{cur=w.keys().findIndex(k=>!st.res[k]);if(cur<0)cur=0}
  gPlay()}
 const len=()=>({mcq:M.length,match:4,tf:TF.length,short:SA.length})[W[wi].id];
-function gPlay(){gv='play';tmp={tries:0,hint:false};const w=W[wi];
- gShell(w.name,`Grade 8 revision · ${total()} pts`,`<div style="width:90px"><span class="pts" id="ppts" style="display:block;text-align:center">${wPts(w)} / ${w.n*10}</span><div class="prog"><i id="pp" style="width:${wDone(w)/w.n*100}%"></i></div></div>`,'',gHub);
+function gPlay(){gRedraw=gPlay;tmp={tries:0,hint:false};const w=W[wi];
+ gShell(t(w.id),`${t('g8rev')} · ${t('pts',{n:total()})}`,`<div style="width:90px"><span class="pts ltr" id="ppts" style="display:block;text-align:center">${wPts(w)} / ${w.n*10}</span><div class="prog"><i id="pp" style="width:${wDone(w)/w.n*100}%"></i></div></div>`,'',gHub);
  const gs=$('#gs');
  if(w.id!=='mcq'&&!st.seen[w.id])return howTo(gs,w.id);
  ({mcq:rM,match:rX,tf:rT,short:rS})[w.id](gs)}
-function upd(){const w=W[wi],p=$('#ppts');if(p)p.textContent=wPts(w)+' / '+w.n*10;const b=$('#pp');if(b)b.style.width=wDone(w)/w.n*100+'%';const c=app.querySelector('.crumb');if(c)c.textContent='Grade 8 revision · '+total()+' pts'}
-function foot(hint=true){const n=len();return `<div class="foot">${hint?`<button class="fb hint" id="hb">${bulb}Hint</button>`:''}<button class="fb" id="prev" aria-label="Previous" ${cur===0?'disabled style="opacity:.4"':''}>←</button><button class="fb cnt2" id="jp">${cur+1} / ${n}</button><button class="fb next" id="next">${cur===n-1?'Finish':'Next →'}</button></div>`}
+function upd(){const w=W[wi],p=$('#ppts');if(p)p.textContent=wPts(w)+' / '+w.n*10;const b=$('#pp');if(b)b.style.width=wDone(w)/w.n*100+'%';const c=app.querySelector('.crumb');if(c)c.textContent=`${t('g8rev')} · ${t('pts',{n:total()})}`}
+function foot(){const n=len();return `<div class="foot"><button class="fb hint" id="hb">${bulb}${t('hint')}</button><button class="fb" id="prev" aria-label="${t('prevP')}" ${cur===0?'disabled style="opacity:.4"':''}>${t('prevA')}</button><button class="fb cnt2 ltr" id="jp">${cur+1} / ${n}</button><button class="fb next" id="next">${cur===n-1?t('finish'):t('next')}</button></div>`}
 function wireFoot(onHint){const n=len();$('#prev').onclick=()=>{if(cur>0){cur--;gPlay()}};$('#next').onclick=()=>{if(cur<n-1){cur++;gPlay()}else finish()};
- $('#jp').onclick=()=>{const w=W[wi];let labs,keys;if(w.id==='match'){labs=MS.map((s,i)=>'Set '+(i+1));keys=null}else{keys=w.keys();labs=w.id==='mcq'?M.map(x=>x.n):w.id==='tf'?TF.map(t=>t[0]):SA.map(s=>s.n)}
-  const m=modal(`<h2>Jump to a question</h2><div class="jump">${labs.map((l,i)=>{const r=keys&&st.res[keys[i]];return `<button data-j="${i}" class="${i===cur?'cur':''} ${r?(r.p>0?'d1':'d0'):''}" ${w.id==='match'?'style="grid-column:span 2"':''}>${l}</button>`}).join('')}</div><div class="row"><button class="pill p-soft" data-x style="flex:1">Close</button></div>`);
+ $('#jp').onclick=()=>{const w=W[wi];let labs,keys=null;if(w.id==='match')labs=MS.map((s,i)=>t('set',{n:i+1}));else{keys=w.keys();labs=w.id==='mcq'?M.map(x=>x.n):w.id==='tf'?TF.map(x=>x[0]):SA.map(s=>s.n)}
+  const m=modal(`<h2>${t('jump')}</h2><div class="jump ltr">${labs.map((l,i)=>{const r=keys&&st.res[keys[i]];return `<button data-j="${i}" class="${i===cur?'cur':''} ${r?(r.p>0?'d1':'d0'):''}" ${w.id==='match'?'style="grid-column:span 2"':''}>${l}</button>`}).join('')}</div><div class="row"><button class="pill p-soft" data-x style="flex:1">${t('close')}</button></div>`);
   m.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{cur=+b.dataset.j;closeModal();gPlay()})};
- const hb=$('#hb');if(hb)hb.onclick=()=>{tmp.hint=true;hb.disabled=true;hb.style.opacity=.5;onHint()}}
-const slot=(cls,h,p)=>{const s=$('#slot');if(s)s.innerHTML=`<div class="${cls}">${h?`<h3>${h}</h3>`:''}${p?`<p>${p}</p>`:''}</div>`};
-function howTo(gs,w){const info={match:['Matching','Tap an item on the left, then tap its partner on the right. Correct pairs light up. Stuck? Press Hint and the partner wiggles.'],tf:['True or false','Read each statement and tap True or False. Every answer comes with an explanation.'],short:['Short answer','Work it out on paper, fill in each box and press Check. Then open the worked solution to compare.']}[w];
- gs.innerHTML=`<div class="learn"><div class="lh" style="background:var(${W[wi].c})"><small>How to play</small><h2>${info[0]}</h2></div><p style="font-size:18px;font-weight:700">${info[1]}</p><p class="note">Points: 10 on the first try, 7 with a hint, fewer for extra tries.</p><div class="sp"></div><button class="go" id="gl">Let's play!</button></div>`;
+ const hb=$('#hb');hb.onclick=()=>{tmp.hint=true;hb.disabled=true;hb.style.opacity=.5;onHint()}}
+const slot=(cls,h,p)=>{const s=$('#slot');if(s)s.innerHTML=`<div class="${cls}">${h?`<h3 dir="auto">${h}</h3>`:''}${p?`<p>${p}</p>`:''}</div>`};
+const hbOff=()=>{const h=$('#hb');if(h){h.disabled=true;h.style.opacity=.5}};
+function howTo(gs,w){const info={match:'howMatch',tf:'howTf',short:'howShort'}[w];
+ gs.innerHTML=`<div class="learn"><div class="lh" style="background:var(${W[wi].c})"><small>${t('howTo')}</small><h2>${t(w)}</h2></div><p style="font-size:18px;font-weight:700">${t(info)}</p><p class="note">${t('pointsRule')}</p><div class="sp"></div><button class="go" id="gl">${t('letsPlay')}</button></div>`;
  $('#gl').onclick=()=>{st.seen[w]=1;save();gPlay()}}
-function learn(gs,t,again){const L=T[t];
- gs.innerHTML=`<div class="learn"><div class="lh" style="background:var(${L.c})"><small>Learn first · mini lesson</small><h2>${L.name}</h2></div><div class="scroll" style="flex:1;min-height:0">${L.L.map((r,i)=>`<div class="kr" style="animation-delay:${.1+i*.12}s"><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')}<div class="ex"><span>Worked example</span>${L.ex[0]} → ${L.ex[1]}</div></div><button class="go" id="gl">${again?'Back to the question':'Got it, let me practise!'}</button></div>`;
- $('#gl').onclick=()=>{st.seen[t]=1;save();gPlay()}}
+function learn(gs,tp,again){const L=T[tp];
+ gs.innerHTML=`<div class="learn"><div class="lh" style="background:var(${L.c})"><small>${t('learnFirst')}</small><h2 dir="ltr" style="text-align:start">${L.name}</h2></div><div class="scroll" dir="ltr" lang="en" style="flex:1;min-height:0">${L.L.map((r,i)=>`<div class="kr" style="animation-delay:${.1+i*.12}s"><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')}<div class="ex"><span>${t('workedEx')}</span>${L.ex[0]} → ${L.ex[1]}</div></div><button class="go" id="gl">${again?t('backQ'):t('gotPractise')}</button></div>`;
+ $('#gl').onclick=()=>{st.seen[tp]=1;save();gPlay()}}
 function finish(){const w=W[wi],p=wPts(w),d=wDone(w),f=p/(w.n*10);
- $('#gs').innerHTML=`<div class="win"><h2>${d===w.n?'Activity complete!':'Nice work!'}</h2><p style="font-size:18px;margin:0">${esc(st.name)}, you scored</p><div class="bn">${p}</div><p style="font-weight:800;margin:0">out of ${w.n*10} · ${d} of ${w.n} answered</p><div style="font-size:44px;color:var(--sun);letter-spacing:4px">${starStr(f)}</div><div class="row" style="justify-content:center"><button class="pill p-soft" id="ag">Review again</button><button class="pill p-main" id="tm2">Back to activities</button></div></div>`;
+ $('#gs').innerHTML=`<div class="win"><h2>${d===w.n?t('complete'):t('niceWork')}</h2><p style="font-size:18px;margin:0" dir="auto">${t('youScored',{n:esc(st.name)})}</p><div class="bn">${p}</div><p style="font-weight:800;margin:0">${t('outOf',{m:w.n*10,d,n:w.n})}</p><div style="font-size:44px;color:var(--sun);letter-spacing:4px">${starStr(f)}</div><div class="row" style="justify-content:center"><button class="pill p-soft" id="ag">${t('reviewAgain')}</button><button class="pill p-main" id="tm2">${t('backAct')}</button></div></div>`;
  boom($('.bn'),0);$('#tm2').onclick=gHub;$('#ag').onclick=()=>{cur=0;gPlay()}}
+const QC=(inner)=>`<div class="qc" dir="ltr" lang="en">${inner}</div>`;
 
 /* MCQ */
 function rM(gs){const x=M[cur],k='m'+x.n,r=st.res[k];if(!st.seen[x.t])return learn(gs,x.t);const tc=T[x.t];
- gs.innerHTML=`<div class="qc"><div class="qtop"><span class="qn" style="background:var(${tc.c})">Q${x.n}</span><span class="tp">${tc.name}</span><button class="lb" id="rl">Lesson</button></div><h2 class="qt">${x.q}</h2>${x.g?`<div class="gw">${G(GR[x.g])}</div>`:'<div class="sp"></div>'}
- <div class="opts">${x.o.map((o,i)=>`<button class="op" data-i="${i}"><b>${'ABCD'[i]}</b><span>${o}</span></button>`).join('')}</div><div class="slot" id="slot"></div></div>${foot()}`;
+ gs.innerHTML=QC(`<div class="qtop"><span class="qn" style="background:var(${tc.c})">Q${x.n}</span><span class="tp">${tc.name}</span><button class="lb" id="rl">${t('lesson')}</button></div><h2 class="qt">${x.q}</h2>${x.g?`<div class="gw">${G(GR[x.g])}</div>`:'<div class="sp"></div>'}
+ <div class="opts">${x.o.map((o,i)=>`<button class="op" data-i="${i}"><b>${'ABCD'[i]}</b><span>${o}</span></button>`).join('')}</div><div class="slot" id="slot"></div>`)+foot();
  wireFoot(()=>slot('s-h','',x.h));$('#rl').onclick=()=>learn(gs,x.t,1);
- const ops=[...gs.querySelectorAll('.op')];const lock=()=>{ops.forEach(o=>o.disabled=true);const h=$('#hb');h.disabled=true;h.style.opacity=.5};
- if(r){lock();ops[x.a].classList.add('ok');if(r.p===0&&r.w!=null)ops[r.w].classList.add('no');slot(r.p?'s-g':'s-b',r.p?'Correct · +'+r.p:'Review this one',x.e);return}
+ const ops=[...gs.querySelectorAll('.op')];const lock=()=>{ops.forEach(o=>o.disabled=true);hbOff()};
+ if(r){lock();ops[x.a].classList.add('ok');if(r.p===0&&r.w!=null)ops[r.w].classList.add('no');slot(r.p?'s-g':'s-b',r.p?t('correctP',{p:r.p}):t('reviewOne'),x.e);return}
  ops.forEach(o=>o.onclick=()=>{const i=+o.dataset.i;
   if(i===x.a){const p=tmp.tries?3:tmp.hint?7:10;st.res[k]={p};save();lock();o.classList.add('ok');slot('s-g',praise()+' +'+p,x.e);boom(o,p);upd()}
   else{tmp.tries++;o.classList.add('no');o.disabled=true;
-   if(tmp.tries>=2){st.res[k]={p:0,w:i};save();lock();ops[x.a].classList.add('ok');slot('s-b','The answer is '+'ABCD'[x.a],x.e);upd()}
-   else{tmp.hint=true;const h=$('#hb');h.disabled=true;h.style.opacity=.5;slot('s-b','Not quite. Try once more!','Hint: '+x.h)}}})}
+   if(tmp.tries>=2){st.res[k]={p:0,w:i};save();lock();ops[x.a].classList.add('ok');slot('s-b',t('answerIs',{x:'ABCD'[x.a]}),x.e);upd()}
+   else{tmp.hint=true;hbOff();slot('s-b',t('tryAgain'),t('hintP')+x.h)}}})}
 
 /* matching */
 function rX(gs){const S=MS[cur];let sel=null;
- gs.innerHTML=`<div class="qc"><div class="qtop"><span class="qn" style="background:var(--sky)">Q${S.L[0][0]}–${S.L[4][0]}</span><span class="tp">Set ${cur+1} of 4 · tap a pair</span></div>
- <div class="mg"><div class="mc">${S.L.map((l,i)=>`<button class="mi" data-l="${i}"><span class="tag">${l[0]}</span><span>${l[1]}</span></button>`).join('')}</div><div class="mc">${S.R.map((r,i)=>`<button class="mi" data-r="${i}"><span class="tag">${'ABCDE'[i]}</span><span>${r}</span></button>`).join('')}</div></div><div class="slot" id="slot"></div></div>${foot()}`;
+ gs.innerHTML=QC(`<div class="qtop"><span class="qn" style="background:var(--sky)">Q${S.L[0][0]}–${S.L[4][0]}</span><span class="tp" dir="auto">${t('setTap',{n:cur+1})}</span></div>
+ <div class="mg"><div class="mc">${S.L.map((l,i)=>`<button class="mi" data-l="${i}"><span class="tag">${l[0]}</span><span>${l[1]}</span></button>`).join('')}</div><div class="mc">${S.R.map((r,i)=>`<button class="mi" data-r="${i}"><span class="tag">${'ABCDE'[i]}</span><span>${r}</span></button>`).join('')}</div></div><div class="slot" id="slot"></div>`)+foot();
  const Ls=[...gs.querySelectorAll('[data-l]')],Rs=[...gs.querySelectorAll('[data-r]')],miss={},hinted={};
- wireFoot(()=>{let i=sel;if(i==null||st.res['x'+S.L[i][0]])i=S.L.findIndex(l=>!st.res['x'+l[0]]);if(i<0)return;hinted[i]=1;Ls.forEach(x=>x.classList.remove('sel'));sel=i;Ls[i].classList.add('sel');slot('s-h','',`Q${S.L[i][0]}: ${S.L[i][2]}`);const t=Rs[S.A[i]];t.classList.remove('wig');void t.offsetWidth;t.classList.add('wig');const h=$('#hb');h.disabled=false;h.style.opacity=1});
+ wireFoot(()=>{let i=sel;if(i==null||st.res['x'+S.L[i][0]])i=S.L.findIndex(l=>!st.res['x'+l[0]]);if(i<0)return;hinted[i]=1;Ls.forEach(x=>x.classList.remove('sel'));sel=i;Ls[i].classList.add('sel');slot('s-h','',`Q${S.L[i][0]}: ${S.L[i][2]}`);const tg=Rs[S.A[i]];tg.classList.remove('wig');void tg.offsetWidth;tg.classList.add('wig');const h=$('#hb');h.disabled=false;h.style.opacity=1});
  const MCc=['--coral','--plum','--mint','--sky','--sun'];
  const paint=i=>{[Ls[i],Rs[S.A[i]]].forEach(b=>{b.classList.add('done');b.style.background=`var(${MCc[i]})`;b.disabled=true});Ls[i].querySelector('.tag').textContent=S.L[i][0]+'·'+'ABCDE'[S.A[i]]};
  S.L.forEach((l,i)=>{if(st.res['x'+l[0]])paint(i)});
- const check=()=>{if(S.L.every(l=>st.res['x'+l[0]])){slot('s-g','Set complete! '+praise(),'');const h=$('#hb');h.disabled=true;h.style.opacity=.5}};check();
+ const check=()=>{if(S.L.every(l=>st.res['x'+l[0]])){slot('s-g',t('setDone')+praise(),'');hbOff()}};check();
  Ls.forEach((b,i)=>b.onclick=()=>{Ls.forEach(x=>x.classList.remove('sel'));sel=i;b.classList.add('sel')});
- Rs.forEach((b,j)=>b.onclick=()=>{if(sel==null){slot('s-b','Pick from the left column first','');return}
+ Rs.forEach((b,j)=>b.onclick=()=>{if(sel==null){slot('s-b',t('pickLeft'),'');return}
   const i=sel;if(S.A[i]===j){const p=miss[i]?3:hinted[i]?7:10;st.res['x'+S.L[i][0]]={p};save();Ls[i].classList.remove('sel');paint(i);boom(b,p);sel=null;slot('s-g',praise(),'');upd();check()}
-  else{miss[i]=1;[b,Ls[i]].forEach(e=>{e.classList.remove('no');void e.offsetWidth;e.classList.add('no')});slot('s-b','Not a pair. Try another!','')}})}
+  else{miss[i]=1;[b,Ls[i]].forEach(e=>{e.classList.remove('no');void e.offsetWidth;e.classList.add('no')});slot('s-b',t('notPair'),'')}})}
 
 /* true / false */
 function rT(gs){const [n,s,a,h,e]=TF[cur],k='t'+n,r=st.res[k];
- gs.innerHTML=`<div class="qc"><div class="qtop"><span class="qn" style="background:var(--mint)">Q${n}</span><span class="tp">True or false?</span></div><div class="tfs">${s}</div><div class="tfb"><button class="t" data-v="1">True</button><button class="f" data-v="0">False</button></div><div class="slot" id="slot"></div></div>${foot()}`;
+ gs.innerHTML=QC(`<div class="qtop"><span class="qn" style="background:var(--mint)">Q${n}</span><span class="tp" dir="auto">${t('tfQ')}</span></div><div class="tfs">${s}</div><div class="tfb"><button class="t" data-v="1">${t('T')}</button><button class="f" data-v="0">${t('F')}</button></div><div class="slot" id="slot"></div>`)+foot();
  wireFoot(()=>slot('s-h','',h));const bs=[...gs.querySelectorAll('.tfb button')];
- const show=(v,p)=>{bs.forEach(b=>{b.disabled=true;if(+b.dataset.v===v)b.classList.add('pick')});const hb=$('#hb');hb.disabled=true;hb.style.opacity=.5;slot(p?'s-g':'s-b',p?praise()+' +'+p:'Oops, it is '+(a?'True':'False'),e)};
+ const show=(v,p)=>{bs.forEach(b=>{b.disabled=true;if(+b.dataset.v===v)b.classList.add('pick')});hbOff();slot(p?'s-g':'s-b',p?praise()+' +'+p:t('oops',{x:a?t('T'):t('F')}),e)};
  if(r)return show(r.v,r.p);
  bs.forEach(b=>b.onclick=()=>{const v=+b.dataset.v,p=v===a?(tmp.hint?7:10):0;st.res[k]={p,v};save();show(v,p);if(p)boom(b,p);upd()})}
 
 /* short answer */
-const norm=v=>v.trim().replace(/[−–]/g,'-').replace(/\s+/g,'').replace(',','.');
+const norm=v=>v.trim().replace(/[−–]/g,'-').replace(/\s+/g,'').replace(',','.').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
 function rS(gs){const x=SA[cur],k='s'+x.n,r=st.res[k];let fi=0;const pick={};
  const row=rw=>`<div class="srow">${rw.map(p=>{const id='f'+(fi++);return p.ch?`<div class="fld"><span>${p.pre}</span><div class="chs" data-f="${id}">${p.ch.map((c,i)=>`<button class="ch" data-c="${i}" aria-pressed="false">${c}</button>`).join('')}</div></div>`:`<label class="fld"><span>${p.pre}</span><input class="ans" id="${id}" inputmode="decimal" autocomplete="off">${p.post?`<span>${p.post}</span>`:''}</label>`}).join('')}</div>`;
- gs.innerHTML=`<div class="qc"><div class="qtop"><span class="qn" style="background:var(--sun);color:#3a2600">Q${x.n}</span><span class="tp">Short answer</span><button class="lb" id="ck" style="background:var(--sky);color:#fff">Check</button></div><h2 class="qt">${x.q}</h2>${x.g?`<div class="gw" id="gbox">${G(GR.g107a)}</div><div style="text-align:center"><button class="lb" id="drw">Draw the lines</button></div>`:'<div class="sp" style="flex:.3 1 0"></div>'}${x.rows.map(row).join('')}<div class="sp"></div><div class="slot" id="slot"></div></div>${foot()}`;
+ gs.innerHTML=QC(`<div class="qtop"><span class="qn" style="background:var(--sun);color:#3a2600">Q${x.n}</span><span class="tp" dir="auto">${t('short')}</span><button class="lb" id="ck" style="background:var(--sky);color:#fff">${t('check')}</button></div><h2 class="qt">${x.q}</h2>${x.g?`<div class="gw" id="gbox">${G(GR.g107a)}</div><div style="text-align:center"><button class="lb" id="drw">${t('draw')}</button></div>`:'<div class="sp" style="flex:.3 1 0"></div>'}${x.rows.map(row).join('')}<div class="sp"></div><div class="slot" id="slot"></div>`)+foot();
  wireFoot(()=>slot('s-h','',x.h));const parts=x.rows.flat();
- if(x.g)$('#drw').onclick=()=>{$('#gbox').innerHTML=G(GR.g107b);$('#drw').disabled=true;$('#drw').textContent='Lines drawn'};
+ if(x.g)$('#drw').onclick=()=>{$('#gbox').innerHTML=G(GR.g107b);$('#drw').disabled=true;$('#drw').textContent=t('drawn')};
  gs.querySelectorAll('.chs').forEach(g=>g.querySelectorAll('.ch').forEach(b=>b.onclick=()=>{g.querySelectorAll('.ch').forEach(c=>{c.setAttribute('aria-pressed','false');c.classList.remove('no')});b.setAttribute('aria-pressed','true');pick[g.dataset.f]=+b.dataset.c}));
- const solBtn=(cls,h,p)=>{slot(cls,h,p);$('#slot').firstChild.insertAdjacentHTML('beforeend','<button class="pill p-soft" id="sb" style="margin-top:6px;min-height:40px">See worked solution</button>');$('#sb').onclick=()=>modal(`<h2>Q${x.n} worked solution</h2><ol style="padding-left:1.2em;font-weight:700">${x.sol.map(s=>`<li style="margin:6px 0">${s}</li>`).join('')}</ol><div class="row"><button class="pill p-main" data-x style="flex:1">Got it</button></div>`)};
- const fill=()=>{parts.forEach((p,i)=>{const id='f'+i;if(p.ch){gs.querySelector(`[data-f="${id}"]`).querySelectorAll('.ch').forEach((c,j)=>{c.disabled=true;if(j===p.a)c.classList.add('ok')})}else{const e=$('#'+id);e.value=p.a;e.classList.add('ok');e.disabled=true}});$('#ck').disabled=true;$('#ck').style.opacity=.5;const h=$('#hb');h.disabled=true;h.style.opacity=.5;if(x.g){$('#gbox').innerHTML=G(GR.g107b);$('#drw').disabled=true}};
- if(r){fill();solBtn(r.p?'s-g':'s-b',r.p?'Solved · +'+r.p:'Solution shown','');return}
+ const solBtn=(cls,h,p)=>{slot(cls,h,p);$('#slot').firstChild.insertAdjacentHTML('beforeend',`<button class="pill p-soft" id="sb" style="margin-top:6px;min-height:40px">${t('seeSol')}</button>`);$('#sb').onclick=()=>modal(`<h2>${t('solTitle',{n:x.n})}</h2><ol dir="ltr" lang="en" style="padding-left:1.2em;font-weight:700;text-align:left">${x.sol.map(s=>`<li style="margin:6px 0">${s}</li>`).join('')}</ol><div class="row"><button class="pill p-main" data-x style="flex:1">${t('gotIt')}</button></div>`)};
+ const fill=()=>{parts.forEach((p,i)=>{const id='f'+i;if(p.ch){gs.querySelector(`[data-f="${id}"]`).querySelectorAll('.ch').forEach((c,j)=>{c.disabled=true;if(j===p.a)c.classList.add('ok')})}else{const e=$('#'+id);e.value=p.a;e.classList.add('ok');e.disabled=true}});$('#ck').disabled=true;$('#ck').style.opacity=.5;hbOff();if(x.g){$('#gbox').innerHTML=G(GR.g107b);$('#drw').disabled=true}};
+ if(r){fill();solBtn(r.p?'s-g':'s-b',r.p?t('solved',{p:r.p}):t('solShown'),'');return}
  $('#ck').onclick=()=>{let ok=true;
   parts.forEach((p,i)=>{const id='f'+i;if(p.ch){const g=gs.querySelector(`[data-f="${id}"]`),v=pick[id],b=g.querySelectorAll('.ch');if(v===p.a)b[v].classList.add('ok');else{ok=false;if(v!=null){b[v].classList.remove('no');void b[v].offsetWidth;b[v].classList.add('no')}}}
    else{const e=$('#'+id),v=norm(e.value),good=v!==''&&Number(v)===p.a;e.classList.remove('ok','no');void e.offsetWidth;e.classList.add(good?'ok':'no');if(!good)ok=false}});
-  if(ok){const p=Math.max(3,(tmp.hint?7:10)-3*tmp.tries);st.res[k]={p};save();boom($('#ck'),p);fill();solBtn('s-g',praise()+' +'+p,'Compare with your working:');upd()}
-  else{tmp.tries++;if(tmp.tries===1){tmp.hint=true;const h=$('#hb');h.disabled=true;h.style.opacity=.5}
-   slot('s-b','Some boxes need another look',(tmp.tries===1?'Hint: '+x.h:'Green is right, red needs fixing.')+(tmp.tries>=2?' <button class="pill p-soft" id="gv" style="min-height:38px;margin-left:6px">Show solution</button>':''));
-   const gvb=$('#gv');if(gvb)gvb.onclick=()=>{st.res[k]={p:0};save();fill();solBtn('s-b','Solution shown','Study each step, then try the next one!');upd()}}}}
-
+  if(ok){const p=Math.max(3,(tmp.hint?7:10)-3*tmp.tries);st.res[k]={p};save();boom($('#ck'),p);fill();solBtn('s-g',praise()+' +'+p,t('compare'));upd()}
+  else{tmp.tries++;if(tmp.tries===1){tmp.hint=true;hbOff()}
+   slot('s-b',t('needLook'),(tmp.tries===1?t('hintP')+x.h:t('greenRed'))+(tmp.tries>=2?` <button class="pill p-soft" id="gv" style="min-height:38px;margin-inline-start:6px">${t('showSol')}</button>`:''));
+   const gvb=$('#gv');if(gvb)gvb.onclick=()=>{st.res[k]={p:0};save();fill();solBtn('s-b',t('solShown'),t('study'));upd()}}}}
 
 /* ================= PWA ================= */
 let deferred=null;const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;const b=$('#ib');if(b)b.hidden=false});
 window.addEventListener('appinstalled',()=>{deferred=null;const b=$('#ib');if(b)b.hidden=true});
 function installBtn(){const b=$('#ib');if(!b)return;const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);b.hidden=standalone()||!(deferred||ios);
- b.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;b.hidden=true}else modal('<h2>Install on iPhone or iPad</h2><ol style="font-weight:700;padding-left:1.2em"><li>Tap the Share button in Safari.</li><li>Choose <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. The app appears on your home screen.</li></ol><div class="row"><button class="pill p-main" data-x style="flex:1">Got it</button></div>')}}
+ b.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;b.hidden=true}else modal(`<h2>${t('iosTitle')}</h2><ol style="font-weight:700;padding-inline-start:1.2em"><li>${t('ios1')}</li><li>${t('ios2')}</li><li>${t('ios3')}</li></ol><div class="row"><button class="pill p-main" data-x style="flex:1">${t('gotIt')}</button></div>`)}}
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+
+splash();
 route();
 }
+
 </script>
 </body>
 </html>
