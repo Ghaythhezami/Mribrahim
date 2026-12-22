@@ -574,6 +574,12 @@ body{background:
 .glass,.card2,.tile,.today,.ib,.back,.semc,.catc,.rrow2,.srch,.fchips button,.it,.ui,.pdf,.gdoc,.share,.stats div,details.stu,.notes,.score,.op,.mi,.tfs,.feedbox,.qf,.box,.about,.mlist,.okmsg,.chips button,.acard,.qcard,.op2,.mi2,.lg .tx,.drop{
  background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border:1px solid var(--glassB);box-shadow:0 10px 30px var(--sh2),inset 0 1px 0 light-dark(rgba(255,255,255,.9),rgba(255,255,255,.06))}
 .box{background:var(--glass2)}
+/* the game card keeps its purple background (the glass rule above would hide its white text in light mode) */
+.feat2{background:linear-gradient(135deg,#7a5cff,#5b3fe6);border-color:transparent;box-shadow:0 10px 24px #5b4ff555,inset 0 1px 0 #ffffff44}.feat2 small{color:#fffffff0}.feat2 .ric{background:#ffffff33}
+/* small labels: darker text in light mode */
+.yr,.tag2{color:light-dark(#0b6b50,#13a77f)}.tag2.kkPhoto{color:light-dark(#1c4fd0,#7fa6ff)}.tag2.kkNotes{color:light-dark(#5b3fe6,#b3a2ff)}
+/* iPhone app: keep the header below the blur iOS draws under the status bar */
+.bar,.top2{padding-top:calc(10px + env(safe-area-inset-top,0px)*1.25)}
 .ib,.back{border-radius:50%;color:var(--ink)}.back{color:var(--brand)}
 .ib .dot{position:absolute;top:6px;inset-inline-end:6px;width:9px;height:9px;border-radius:50%;background:#22c55e;border:2px solid var(--bg)}
 .lg2{font-weight:900;font-size:15px}
@@ -909,7 +915,7 @@ function listView(opts){const {title,back,crumb,act,all,g,s,c}=opts;
  const base=all?[...items]:itemsFor(g,s,c),gm=!all&&hasGame(g,s,c);
  app.innerHTML=`<section class="scr v2">${bar(title,back,crumb,'',!!opts.top)}<div class="fill scroll gut"><label class="srch">${IC.search}<input id="sq" type="search" placeholder="${esc(t('searchPh'))}" autocomplete="off" dir="auto"></label>
  ${all?`<div class="fchips" id="fch">${[0,...GRADES.map(x=>x.g)].map(x=>`<button data-fg="${x}" aria-pressed="${(opts.fg||0)===x}">${x?t('grade',{n:x}):t('allGrades')}</button>`).join('')}</div>`:''}
- ${gm?`<a class="rrow2 card2 feat2" href="#revision-game"><span class="rmain"><span class="ric" style="background:var(--puA)">${IC.play}</span><span class="tt"><b>${t('gameTitle')}</b><small>${t('gameSub')}</small></span>${IC.chev}</span></a>`:''}
+ ${gm?`<a class="rrow2 card2 feat2" href="#revision-game"><span class="rmain"><span class="ric">${IC.play}</span><span class="tt"><b>${t('gameTitle')}</b><small>${t('gameSub')}</small></span>${IC.chev}</span></a>`:''}
  <div id="rl" class="rlist"></div>${loadNote()}</div>${tabs(act)}</section>`;
  const draw=()=>{const q=searchQ.trim().toLowerCase(),fg=opts.fg||0;const r=base.filter(i=>(!fg||i.grade===fg)&&(!q||(i.title||'').toLowerCase().includes(q)||(i.notes||'').toLowerCase().includes(q))).sort((a,b)=>(b.at||0)-(a.at||0));
   const el=$('#rl');el.innerHTML=r.length?r.map((i,k)=>resRow(i,k,all)).join(''):(q?`<p class="note" style="text-align:center">${t('noMatch')}</p>`:gm?'':emptyBook(t('keepLearning'),t('moreSoon')));
