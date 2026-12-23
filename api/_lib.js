@@ -132,6 +132,7 @@ export async function sendPush(payload) {
         await webpush.sendNotification(r.sub, JSON.stringify(payload), { TTL: 3600 });
         sent++;
       } catch (e) {
+        console.error('push failed', String(r.endpoint).slice(0, 40), e && e.statusCode, e && e.body);
         if (e && (e.statusCode === 404 || e.statusCode === 410)) await sql`DELETE FROM push_subs WHERE endpoint = ${r.endpoint}`;
       }
     })

@@ -14,6 +14,13 @@ export async function POST(req) {
   try {
     await ensure();
     const now = Date.now();
+    if (b.action === 'gamejoin') {
+      // Grade 8 interactive revision opened from its shared link
+      const name = str(b.name, 60).trim(), cls = str(b.cls, 20).trim();
+      if (!name) return json({ error: 'Invalid join' }, 400);
+      await notify('join', { id: 'g8game', title: 'Grade 8 interactive revision' }, name + (cls ? ` (${cls})` : ''), 'started the interactive revision');
+      return json({ ok: true });
+    }
     if (b.action === 'join') {
       const name = str(b.name, 60).trim(), cls = str(b.cls, 20).trim(), device = str(b.device, 64);
       if (!name || !ok(b.item, /^[A-Za-z0-9-]{1,60}$/) || !ok(device, /^[A-Za-z0-9-]{8,64}$/)) return json({ error: 'Invalid join' }, 400);
