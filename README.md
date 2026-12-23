@@ -4,7 +4,7 @@ A kids' maths platform for grades 4, 5, 6 and 8 that installs as an app (PWA).
 
 - Students choose a grade, then Semester 1 or 2, then **Exams**, **Revisions** or **Lessons**.
 - Grade 8 · Semester 1 · Revisions includes the revision sheet PDF and the interactive revision game (115 questions, mini lessons, hints).
-- The **Teacher** button opens a panel (code `2026` by default) to add typed notes, photos and PDFs to any grade, semester and section.
+- The **Teacher** button opens a panel (code `2010` by default; the whole app asks for it after the welcome animation, and students only get in through a lesson's join link) to add typed notes, photos and PDFs to any grade, semester and section.
 
 ## Lessons with mini activities
 
@@ -29,7 +29,7 @@ A kids' maths platform for grades 4, 5, 6 and 8 that installs as an app (PWA).
 3. In the project, open **Storage**:
    - **Create Database → Neon** (Postgres) and connect it to the project. This adds `DATABASE_URL`.
    - **Create → Blob**, with **public** access, and connect it. This adds `BLOB_READ_WRITE_TOKEN`.
-4. Optional: in **Settings → Environment Variables**, add `TEACHER_CODE` to change the teacher code from `2026`.
+4. Optional: in **Settings → Environment Variables**, add `TEACHER_CODE` to change the teacher code from `2010`.
 5. Open **Deployments** and **Redeploy** the latest deployment so the new variables are used.
 
 The first visit creates the `items` table and adds the Grade 8 revision sheet.

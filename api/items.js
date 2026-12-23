@@ -18,10 +18,17 @@ const shape = (r) => ({
 export async function GET(req) {
   try {
     await ensure();
+    const teacher = req && isTeacher(req);
+    if (!teacher) {
+      // Students only reach one lesson, through the join link the teacher shares.
+      const id = new URL(req.url).searchParams.get('id') || '';
+      if (!id) return json({ error: 'Access code required' }, 401);
+      const one = await sql`SELECT * FROM items WHERE id = ${id}`;
+      return json({ items: one.map(shape) });
+    }
     const rows = await sql`SELECT * FROM items ORDER BY created_at DESC`;
     const grades = (await sql`SELECT g FROM grades ORDER BY g`).map((r) => r.g);
-    const teacher = req && isTeacher(req);
-    return json({ grades, items: rows.map((r) => (teacher ? { ...shape(r), source_text: r.source_text, docs: r.docs || {} } : shape(r))) });
+    return json({ grades, items: rows.map((r) => ({ ...shape(r), source_text: r.source_text, docs: r.docs || {} })) });
   } catch (e) {
     return json({ error: e.message }, 500);
   }

@@ -16,7 +16,7 @@ export const json = (data, status = 200) =>
     headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
   });
 
-const teacherCode = () => String(process.env.TEACHER_CODE || '2026');
+const teacherCode = () => String(process.env.TEACHER_CODE || '2010');
 
 export function codeMatches(code) {
   const a = Buffer.from(String(code || ''));
