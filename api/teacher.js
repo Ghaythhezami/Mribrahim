@@ -1,5 +1,5 @@
 import { createRealtime, rawSql } from '@neon/realtime/server';
-import { sql, ensure, json, isTeacher, sendPush, vapidPublicKey, str } from './_lib.js';
+import { sql, ensure, json, isTeacher, sendPush, vapidPublicKey, str, isGrade } from './_lib.js';
 
 // Teacher tools: who joined each lesson, practice from mistakes, notifications and the live event feed.
 const RT_URL = process.env.NEON_REALTIME_URL, RT_SECRET = process.env.NEON_REALTIME_SECRET;
@@ -55,6 +55,18 @@ export async function POST(req) {
     if (b.action === 'unsubscribe') {
       await sql`DELETE FROM push_subs WHERE endpoint = ${str(b.endpoint, 1000)}`;
       return json({ ok: true });
+    }
+    if (b.action === 'addGrade' || b.action === 'removeGrade') {
+      const g = Number(b.g);
+      if (!isGrade(g)) return json({ error: 'Grade must be a number from 1 to 12' }, 400);
+      if (b.action === 'addGrade') await sql`INSERT INTO grades (g, created_at) VALUES (${g}, ${Date.now()}) ON CONFLICT (g) DO NOTHING`;
+      else {
+        const used = await sql`SELECT count(*)::int AS n FROM items WHERE grade = ${g}`;
+        if (used[0].n > 0) return json({ error: 'This grade still has material', used: used[0].n }, 409);
+        await sql`DELETE FROM grades WHERE g = ${g}`;
+      }
+      const grades = (await sql`SELECT g FROM grades ORDER BY g`).map((r) => r.g);
+      return json({ grades });
     }
     if (b.action === 'testpush') {
       const n = await sendPush({ title: 'Mr Ibrahim Ali', body: b.body ? str(b.body, 120) : 'Notifications are working ✔', tag: 'test', url: '/#teacher' });

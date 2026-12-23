@@ -5,7 +5,8 @@ import { timingSafeEqual } from 'node:crypto';
 const url = process.env.DATABASE_URL || process.env.POSTGRES_URL;
 export const sql = url ? neon(url) : null;
 
-export const GRADES = [4, 5, 6, 8];
+// Grades live in the grades table (the teacher can add more); any grade from 1 to 12 is valid.
+export const isGrade = (g) => Number.isInteger(g) && g >= 1 && g <= 12;
 export const SEMS = [1, 2];
 export const CATS = ['exams', 'revisions', 'lessons'];
 
@@ -71,6 +72,8 @@ export function ensure() {
       detail TEXT NOT NULL DEFAULT '',
       at BIGINT NOT NULL
     )`;
+    await sql`CREATE TABLE IF NOT EXISTS grades (g INT PRIMARY KEY, created_at BIGINT NOT NULL)`;
+    await sql`INSERT INTO grades (g, created_at) SELECT x, 0 FROM unnest(ARRAY[4,5,6,8]) AS x WHERE NOT EXISTS (SELECT 1 FROM grades)`;
     await sql`CREATE TABLE IF NOT EXISTS push_subs (
       endpoint TEXT PRIMARY KEY,
       sub JSONB NOT NULL,

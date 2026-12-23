@@ -1,5 +1,5 @@
 import { del } from '@vercel/blob';
-import { sql, ensure, json, isTeacher, cleanFiles, GRADES, SEMS, CATS } from './_lib.js';
+import { sql, ensure, json, isTeacher, cleanFiles, isGrade, SEMS, CATS } from './_lib.js';
 
 const shape = (r) => ({
   id: r.id,
@@ -19,8 +19,9 @@ export async function GET(req) {
   try {
     await ensure();
     const rows = await sql`SELECT * FROM items ORDER BY created_at DESC`;
+    const grades = (await sql`SELECT g FROM grades ORDER BY g`).map((r) => r.g);
     const teacher = req && isTeacher(req);
-    return json({ items: rows.map((r) => (teacher ? { ...shape(r), source_text: r.source_text, docs: r.docs || {} } : shape(r))) });
+    return json({ grades, items: rows.map((r) => (teacher ? { ...shape(r), source_text: r.source_text, docs: r.docs || {} } : shape(r))) });
   } catch (e) {
     return json({ error: e.message }, 500);
   }
@@ -32,7 +33,7 @@ function readItem(b) {
   const title = String(b.title || '').trim().slice(0, 120);
   const notes = String(b.notes || '').slice(0, 20000);
   const files = cleanFiles(b.files || []);
-  if (!GRADES.includes(grade) || !SEMS.includes(sem) || !CATS.includes(cat)) return { error: 'Choose a grade, semester and section' };
+  if (!isGrade(grade) || !SEMS.includes(sem) || !CATS.includes(cat)) return { error: 'Choose a grade, semester and section' };
   if (!title) return { error: 'Please add a title' };
   if (!files) return { error: 'One of the files is not allowed' };
   if (!notes.trim() && !files.length) return { error: 'Add notes or at least one file' };
@@ -61,6 +62,7 @@ export async function POST(req) {
   if (v.error) return json({ error: v.error }, 400);
   try {
     await ensure();
+    await sql`INSERT INTO grades (g, created_at) VALUES (${v.grade}, ${Date.now()}) ON CONFLICT (g) DO NOTHING`;
     const id = 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
     const rows = await sql`INSERT INTO items (id, grade, sem, cat, title, notes, files, activities, source_text, lang, docs, created_at)
       VALUES (${id}, ${v.grade}, ${v.sem}, ${v.cat}, ${v.title}, ${v.notes}, ${JSON.stringify(v.files)}::jsonb,

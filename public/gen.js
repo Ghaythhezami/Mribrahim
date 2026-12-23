@@ -226,7 +226,7 @@
     const o = shuffle([...set]); return { options: o, answer: o.indexOf(ans) };
   }
   const DEFAULTS = { 4: ['addition', 'multiplication', 'placevalue', 'fractions'], 5: ['fractions', 'decimals', 'multiplication', 'geometry'], 6: ['percent', 'ratio', 'factors', 'integers'], 8: ['equations', 'sequences', 'exponents', 'integers'] };
-  const levelOf = (g) => ({ 4: 1, 5: 2, 6: 3, 8: 4 }[g] || 3);
+  const levelOf = (g) => (g <= 4 ? 1 : g === 5 ? 2 : g <= 7 ? 3 : 4);
 
   /* ---------- text analysis ---------- */
   const VOCAB_EN = ['numerator', 'denominator', 'fraction', 'decimal', 'percent', 'ratio', 'factor', 'multiple', 'prime', 'product', 'sum', 'difference', 'quotient', 'remainder', 'area', 'perimeter', 'angle', 'triangle', 'rectangle', 'square', 'equation', 'variable', 'sequence', 'term', 'exponent', 'power', 'integer', 'digit', 'place value', 'average', 'mean', 'median', 'radius', 'diameter', 'parallel', 'perpendicular', 'vertex', 'symmetry'];
@@ -307,7 +307,7 @@
       out.push(finalize({ kind: 'mcq', topic: 'vocabulary', src: 'text', q: s.replace(re, '_____'), ...txtOptions(w, shuffle(vocab.filter((v) => v !== w)).slice(0, 3)), hint: L(lang, 'Which maths word fits the sentence?', 'أي مصطلح رياضي يناسب الجملة؟'), explain: s }, lang)); });
     // fill up with generated practice for the detected topics (most mentioned first)
     let topics = Object.entries(an.topics).sort((a, b) => b[1] - a[1]).map((x) => x[0]);
-    if (!topics.length) topics = DEFAULTS[opts.grade] || DEFAULTS[6];
+    if (!topics.length) topics = (DEFAULTS[opts.grade] || DEFAULTS[[4, 5, 6, 8][levelOf(opts.grade) - 1]]) || DEFAULTS[6];
     let i = 0, guard = 0;
     while (out.length < want && guard++ < 60) { const k = topics[i++ % topics.length]; const g = TOPICS[k].gen(lvl, lang); out.push(finalize({ ...g, topic: k, src: 'topic' }, lang)); }
     return shuffleKeepVariety(out.slice(0, Math.max(want, out.length > want + 4 ? want + 4 : out.length)));
