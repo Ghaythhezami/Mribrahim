@@ -1,5 +1,5 @@
 // Mr Ibrahim's Maths World service worker: works offline with the last material seen.
-const VERSION = 'miw-v7';
+const VERSION = 'miw-v8';
 const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/upload.js', '/icons/icon-192.png', '/icons/icon-512.png', '/img/ibrahim.jpg', '/files/Grade8-Final-Revision-S1.pdf'];
 
 self.addEventListener('install', (e) => {
