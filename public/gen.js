@@ -656,6 +656,7 @@
       if (w.seed && OPS[w.seed.op]) { for (let k = 0; k < 2; k++) out.push(finalize({ ...fromEquation(similarEquation(w.seed), lang, k ? 'mcq' : 'input'), src: 'practice', hint: L(lang, 'Like the one you missed: go slowly and check your answer.', 'مثل السؤال الذي أخطأت فيه: تمهّل وتحقّق من إجابتك.') }, lang)); continue; }
       if (w.topic && TOPICS[w.topic]) { for (let k = 0; k < 2; k++) out.push(finalize({ ...TOPICS[w.topic].gen(lvl, lang), topic: w.topic, src: 'practice' }, lang)); continue; }
       if (w.kind === 'match' && w.pairs) { out.push(finalize({ ...w, id: undefined, pairs: shuffle(w.pairs), src: 'practice' }, lang)); continue; }
+      if (w.src === 'pdf' && (w.kind === 'tf' || w.kind === 'input')) { out.push(finalize({ ...w, id: undefined, src: 'practice' }, lang)); continue; }
       if (w.kind === 'order' && w.items) { out.push(finalize({ ...w, id: undefined, src: 'practice' }, lang)); continue; }
       if ((w.kind === 'mcq' || w.kind === 'drag') && w.options) { const o = shuffle(w.options); out.push(finalize({ ...w, id: undefined, options: o, answer: o.indexOf(w.options[w.answer]), src: 'practice' }, lang)); }
     }
