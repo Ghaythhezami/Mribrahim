@@ -264,13 +264,13 @@
     for (const line of text.split(/\n|(?<=[.!؟?])\s+/)) {
       const l = line.trim(); if (l.length < 10 || l.length > 200) continue;
       const d = l.match(/^([A-Za-z][A-Za-z \-]{1,38}?)\s*(?:\bis\b|\bare\b|\bmeans\b|:|-)\s+(.{6,160})$/i) || l.match(/^([\u0600-\u06FF][\u0600-\u06FF ]{1,38}?)\s*(?:هو|هي|يعني|تعني|:|-)\s+(.{6,160})$/);
-      if (d && !/\d/.test(d[1]) && !STOP.test(d[1].trim()) && (d[2].match(/\d/g) || []).length < d[2].length * 0.25 && d[1].split(' ').length <= 4) defs.push({ term: d[1].trim().replace(/^(the|a|an)\s+/i, ''), def: d[2].trim().replace(/[.。]+$/, '') });
+      if (d && !/\d/.test(d[1]) && !STOP.test(d[1].trim()) && !/^(there|this|that|these|those|it|they|we|you|he|she|here|which|what|when|where|how|why|each|every|some|all|one|first|then|next|so)\b/i.test(d[1].trim()) && (d[2].match(/\d/g) || []).length < d[2].length * 0.25 && d[1].split(' ').length <= 4) defs.push({ term: d[1].trim().replace(/^(the|a|an)\s+/i, ''), def: d[2].trim().replace(/[.。]+$/, '') });
     }
     const vocab = lang === 'ar' ? VOCAB_AR : VOCAB_EN;
     const sentences = text.split(/(?<=[.!?؟])\s+|\n/).map((s) => s.trim()).filter((s) => s.length > 25 && s.length < 180);
     const cloze = [];
     for (const s of sentences) { const w = vocab.find((v) => new RegExp(lang === 'ar' ? v : `\\b${v}s?\\b`, 'i').test(s)); if (w) cloze.push({ s, w }); if (cloze.length >= 6) break; }
-    return { lang, topics, facts: facts.slice(0, 12), blanks: blanks.slice(0, 12), fractions, defs: dedupe(defs, (d) => d.term.toLowerCase()).slice(0, 8), cloze, chars: text.length };
+    return { lang, topics, facts: facts.slice(0, 20), blanks: blanks.slice(0, 20), fractions, defs: dedupe(defs, (d) => d.term.toLowerCase()).slice(0, 12), cloze, chars: text.length, text: text.slice(0, 60000) };
   }
   const dedupe = (a, k) => { const s = new Set(); return a.filter((x) => (s.has(k(x)) ? false : s.add(k(x)))); };
 
@@ -314,6 +314,146 @@
   }
   function shuffleKeepVariety(a) { const s = shuffle(a); for (let i = 1; i < s.length; i++) if (s[i].kind === s[i - 1].kind) { const j = s.findIndex((x, k) => k > i && x.kind !== s[i - 1].kind); if (j > 0) [s[i], s[j]] = [s[j], s[i]]; } return s; }
 
+
+  /* ======================================================================
+   * Document-only activities: every question is built from the text of the
+   * uploaded PDF / photos / notes (no invented numbers, no AI).
+   * types: mcq (quiz), tf (true or false), input (type the answer),
+   *        match (matching pairs), drag (drag the word into the gap),
+   *        order (drag the cards into the right order)
+   * ==================================================================== */
+  const TYPES = ['mcq', 'tf', 'input', 'match', 'drag', 'order'];
+  const STOP_EN = new Set('about above after again against also among another answer because been before being below between both cannot could does doing down during each every example examples exercise first from have having here into itself just lesson more most much must only other ours over same should some such than that their them then there these they this those through under until very were what when where which while will with would your yours page question questions write find work show using use used make makes made number numbers given following below above'.split(' '));
+  const STOP_AR = new Set('التي الذي الذين هذه هذا ذلك تلك على إلى عن في من مع كان كانت يكون تكون لكن أو ثم حتى إذا عند بعد قبل كل بين أي هو هي هم نحن أنت أنا ليس لقد قد التمرين السؤال الدرس اكتب أوجد احسب'.split(' '));
+  const pretty = (x) => String(x).replace(/(\d)\s*\*\s*(\d)/g, '$1 × $2').replace(/(\d)\s*\/\s*(?=\d)/g, '$1/').replace(/\s+/g, ' ').trim();
+  const uniqBy = (a, k) => { const seen = new Set(); return a.filter((x) => { const v = k(x); if (seen.has(v)) return false; seen.add(v); return true; }); };
+  const escRe = (w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const wordRe = (w, lang) => new RegExp(lang === 'ar' ? escRe(w) : `\\b${escRe(w)}\\b`, 'i');
+
+  function pools(an) {
+    const lang = an.lang, text = String(an.text || '');
+    const lines = text.split(/\n+/).map((l) => l.trim()).filter(Boolean);
+    const sents = uniqBy(text.split(/(?<=[.!?؟])\s+|\n+/).map((x) => x.trim().replace(/^[-•*▪●◦·]+\s*/, '').replace(/^\(?\d{1,2}[.)]\s+/, ''))
+      .filter((x) => x.length >= 18 && x.length <= 200 && (x.match(/[A-Za-z\u0600-\u06FF]/g) || []).length > x.length * 0.45), (x) => x.toLowerCase());
+    // key words: maths words the document uses, the terms it defines, then its most frequent long words
+    const vocab = (lang === 'ar' ? VOCAB_AR : VOCAB_EN).filter((v) => wordRe(v, lang).test(text));
+    const freq = {};
+    for (const w of text.match(/[A-Za-z\u0600-\u06FF]{4,}/g) || []) { const k = lang === 'ar' ? w : w.toLowerCase(); if ((lang === 'ar' ? STOP_AR : STOP_EN).has(k) || k.length < (lang === 'ar' ? 4 : 5)) continue; freq[k] = (freq[k] || 0) + 1; }
+    const frequent = Object.entries(freq).filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1]).map((x) => x[0]).slice(0, 30);
+    const keywords = uniqBy([...vocab, ...an.defs.map((d) => d.term), ...frequent], (x) => x.toLowerCase()).slice(0, 40);
+    // numbers that appear in sentences (for gaps and true/false)
+    const numSents = sents.filter((x) => /(?<![\d.\/])\d+(?:\.\d+)?(?![\d.\/])/.test(x) && !/[=+*]/.test(x));
+    const kwSents = sents.filter((x) => keywords.some((k) => wordRe(k, lang).test(x)));
+    // ordered steps: three or more consecutive numbered lines (1. … 2. … 3. …) or "Step 1 …"
+    const steps = [];
+    let run = [];
+    for (const l of lines) {
+      const m = l.match(/^(?:step\s*|الخطوة\s*)?(\d{1,2})\s*[.):-]\s+(.{4,120})$/i);
+      if (m && (!run.length || +m[1] === run[run.length - 1].n + 1)) run.push({ n: +m[1], t: m[2].trim() });
+      else { if (run.length >= 3) steps.push(run.map((r) => r.t)); run = m && +m[1] === 1 ? [{ n: 1, t: m[2].trim() }] : []; }
+    }
+    if (run.length >= 3) steps.push(run.map((r) => r.t));
+    const eqs = uniqBy([...an.facts, ...an.blanks], (f) => f.a + f.op + f.b);
+    const nums = uniqBy((text.match(/(?<![\d.\/])-?\d+(?:\.\d+)?(?![\d.\/])/g) || []).map(Number).filter((n) => Number.isFinite(n) && Math.abs(n) < 1e7), (n) => n);
+    return { lang, sents, keywords, numSents, kwSents, steps, eqs, nums };
+  }
+  const eqText = (f) => `${fmt(f.a)} ${SHOW[f.op]} ${fmt(f.b)}`;
+  const fromDocHint = (lang) => L(lang, 'Look back at this part of your lesson.', 'ارجع إلى هذا الجزء من درسك.');
+  // pick a gap in a sentence: a key word, or a number
+  function gapIn(s, P, lang, want) {
+    if (want !== 'num') { const k = P.keywords.find((k) => wordRe(k, lang).test(s)); if (k) { const m = s.match(wordRe(k, lang)); return { q: s.replace(wordRe(k, lang), '_____'), ans: m ? m[0] : k, type: 'word' }; } }
+    if (want !== 'word') { const m = s.match(/(?<![\d.\/])\d+(?:\.\d+)?(?![\d.\/])/); if (m) return { q: s.slice(0, m.index) + '_____' + s.slice(m.index + m[0].length), ans: m[0], type: 'num' }; }
+    return null;
+  }
+  const stem = (w) => String(w).toLowerCase().replace(/^ال/, '').replace(/(ies|es|s|ات|ين|ون)$/, '');
+  const wordChoices = (ans, P, n = 3, sent = '') => { const st = stem(ans), out = []; for (const k of shuffle(P.keywords)) { const ks = stem(k); if ((sent && wordRe(k, P.lang).test(sent)) || ks === st || ks.startsWith(st) || st.startsWith(ks) || out.some((o) => stem(o) === ks)) continue; out.push(k); if (out.length >= n) break; } return out; };
+  const numChoices = (ans) => { const a = +ans, o = numOptions(a, [a + (a >= 10 ? 10 : 1), a * 2, Math.max(0, a - (a >= 10 ? 10 : 1))]); return o.options.filter((x) => x !== fmt(a)).slice(0, 3); };
+
+  const BUILD = {
+    mcq(P, an, lang) {
+      const out = [];
+      P.eqs.forEach((f) => out.push({ ...fromEquation(f, lang, 'mcq'), hint: fromDocHint(lang) }));
+      an.defs.forEach((d) => { const wrong = wordChoices(d.term, P); if (wrong.length >= 2) out.push({ kind: 'mcq', topic: 'vocabulary', q: L(lang, `Which word means: “${d.def}”?`, `أي كلمة تعني: «${d.def}»؟`), ...txtOptions(d.term, wrong), hint: fromDocHint(lang), explain: `${d.term}: ${d.def}` }); });
+      P.kwSents.forEach((x) => { const g = gapIn(x, P, lang, 'word'); if (!g) return; const wrong = wordChoices(g.ans, P, 3, x); if (wrong.length >= 2) out.push({ kind: 'mcq', topic: 'vocabulary', q: pretty(g.q), ...txtOptions(g.ans, wrong), hint: L(lang, 'Which word from the lesson completes the sentence?', 'أي كلمة من الدرس تكمل الجملة؟'), explain: pretty(x) }); });
+      P.numSents.forEach((x) => { const g = gapIn(x, P, lang, 'num'); if (g) out.push({ kind: 'mcq', topic: 'numbers', q: pretty(g.q), options: null, ...numOptions(+g.ans, [+g.ans * 10, +g.ans + 1]), hint: fromDocHint(lang), explain: pretty(x) }); });
+      an.fractions.forEach(([n, d]) => { const g = gcd(n, d); if (g > 1) out.push({ kind: 'mcq', topic: 'fractions', q: L(lang, `Simplify ${n}/${d}`, `بسّط الكسر ${n}/${d}`), ...txtOptions(`${n / g}/${d / g}`, [`${n}/${d / g}`, `${n / g + 1}/${d / g}`, `${n - 1}/${d}`]), hint: L(lang, `Divide both by ${g}.`, `اقسم البسط والمقام على ${g}.`), explain: `${n}/${d} = ${n / g}/${d / g}` }); });
+      return out;
+    },
+    tf(P, an, lang) {
+      const out = [];
+      P.eqs.forEach((f) => out.push({ ...fromEquation(f, lang, 'tf'), hint: fromDocHint(lang) }));
+      const pool = uniqBy([...P.numSents, ...P.kwSents], (x) => x);
+      pool.forEach((x, i) => {
+        const want = i % 2 === 0;
+        if (want) return out.push({ kind: 'tf', topic: 'lesson', q: pretty(x), answer: true, hint: fromDocHint(lang), explain: L(lang, 'This sentence is exactly as in your lesson.', 'هذه الجملة كما وردت في درسك.') });
+        const m = x.match(/(?<![\d.\/])\d+(?:\.\d+)?(?![\d.\/])/);
+        if (m) { const n = +m[0], alt = fmt(n >= 10 ? n + pick([10, -10, n]) : n + pick([1, 2, 3])); return out.push({ kind: 'tf', topic: 'lesson', q: pretty(x.slice(0, m.index) + alt + x.slice(m.index + m[0].length)), answer: false, hint: fromDocHint(lang), explain: pretty(x) }); }
+        const k = P.keywords.find((k) => wordRe(k, lang).test(x)), o = k && wordChoices(k, P, 1)[0];
+        if (k && o && !wordRe(o, lang).test(x)) out.push({ kind: 'tf', topic: 'lesson', q: pretty(x.replace(wordRe(k, lang), o)), answer: false, hint: fromDocHint(lang), explain: pretty(x) });
+      });
+      an.defs.forEach((d, i) => { const other = an.defs[(i + 1) % an.defs.length]; const tr = i % 2 === 0 || an.defs.length < 2;
+        out.push({ kind: 'tf', topic: 'vocabulary', q: `${d.term}: ${tr ? d.def : other.def}`, answer: tr, hint: fromDocHint(lang), explain: `${d.term}: ${d.def}` }); });
+      return out;
+    },
+    input(P, an, lang) {
+      const out = [];
+      P.eqs.forEach((f) => out.push({ ...fromEquation(f, lang, 'input'), hint: fromDocHint(lang) }));
+      P.numSents.forEach((x) => { const g = gapIn(x, P, lang, 'num'); if (g) out.push({ kind: 'input', topic: 'numbers', q: pretty(g.q), answer: +g.ans, hint: L(lang, 'Type the missing number from your lesson.', 'اكتب العدد الناقص من درسك.'), explain: pretty(x) }); });
+      an.fractions.forEach(([n, d]) => { const g = gcd(n, d); if (g > 1 && d / g <= 12) out.push({ kind: 'input', topic: 'fractions', q: L(lang, `${n}/${d} = ?/${d / g}`, `${n}/${d} = ؟/${d / g}`), answer: n / g, hint: L(lang, `Divide the top and bottom by ${g}.`, `اقسم البسط والمقام على ${g}.`), explain: `${n}/${d} = ${n / g}/${d / g}` }); });
+      return out;
+    },
+    match(P, an, lang) {
+      const out = [], chunks = (a, n) => { const r = []; for (let i = 0; i + 2 < a.length; i += n) r.push(a.slice(i, i + n)); return r; };
+      chunks(an.defs, 4).forEach((ds) => out.push({ kind: 'match', topic: 'vocabulary', q: L(lang, 'Match each word with its meaning', 'صِل كل كلمة بمعناها'), pairs: ds.map((d) => [d.term, d.def.length > 70 ? d.def.slice(0, 68) + '…' : d.def]), hint: L(lang, 'Start with the words you are sure about.', 'ابدأ بالكلمات التي تعرفها جيداً.'), explain: ds.map((d) => `${d.term}: ${d.def}`).join(' · ') }));
+      chunks(uniqBy(P.eqs, (f) => fmt(f.res)), 4).forEach((fs) => out.push({ kind: 'match', topic: 'numbers', q: L(lang, 'Match each calculation with its answer', 'صِل كل عملية بناتجها'), pairs: fs.map((f) => [eqText(f), fmt(f.res)]), hint: L(lang, 'Work out each one, then find its answer.', 'احسب كل عملية ثم ابحث عن ناتجها.'), explain: fs.map((f) => `${eqText(f)} = ${fmt(f.res)}`).join(' · ') }));
+      const fr = uniqBy(an.fractions.filter(([n, d]) => gcd(n, d) > 1), ([n, d]) => n / d);
+      chunks(fr, 4).forEach((fs) => out.push({ kind: 'match', topic: 'fractions', q: L(lang, 'Match each fraction with its simplest form', 'صِل كل كسر بأبسط صورة له'), pairs: fs.map(([n, d]) => [`${n}/${d}`, `${n / gcd(n, d)}/${d / gcd(n, d)}`]), hint: L(lang, 'Divide the top and bottom by the same number.', 'اقسم البسط والمقام على العدد نفسه.'), explain: fs.map(([n, d]) => `${n}/${d} = ${n / gcd(n, d)}/${d / gcd(n, d)}`).join(' · ') }));
+      return out;
+    },
+    drag(P, an, lang) {
+      const out = [];
+      uniqBy([...P.kwSents, ...P.numSents], (x) => x).forEach((x) => { const g = gapIn(x, P, lang); if (!g) return;
+        const wrong = g.type === 'num' ? numChoices(g.ans) : wordChoices(g.ans, P, 3, x); if (wrong.length < 2) return;
+        out.push({ kind: 'drag', topic: g.type === 'num' ? 'numbers' : 'vocabulary', q: pretty(g.q), ...txtOptions(g.type === 'num' ? fmt(+g.ans) : g.ans, wrong), hint: L(lang, 'Drag the card that completes the sentence from your lesson.', 'اسحب البطاقة التي تكمل جملة الدرس.'), explain: pretty(x) }); });
+      P.eqs.forEach((f) => out.push({ kind: 'drag', topic: 'numbers', q: `${eqText(f)} = _____`, ...txtOptions(fmt(f.res), numChoices(f.res)), hint: fromDocHint(lang), explain: `${eqText(f)} = ${fmt(f.res)}` }));
+      return out;
+    },
+    order(P, an, lang) {
+      const out = [];
+      P.steps.forEach((st) => out.push({ kind: 'order', topic: 'lesson', q: L(lang, 'Put the steps in the right order', 'رتّب الخطوات بالترتيب الصحيح'), items: st.slice(0, 6).map(pretty), hint: L(lang, 'What do you do first in the lesson?', 'ماذا تفعل أولاً في الدرس؟'), explain: st.slice(0, 6).map((x, i) => `${i + 1}. ${pretty(x)}`).join('  ') }));
+      const byRes = uniqBy(P.eqs, (f) => f.res);
+      for (let i = 0; i + 3 <= byRes.length && out.length < 8; i += 4) { const fs = byRes.slice(i, i + 4).sort((a, b) => a.res - b.res);
+        out.push({ kind: 'order', topic: 'numbers', q: L(lang, 'Order the calculations from the smallest answer to the largest', 'رتّب العمليات من أصغر ناتج إلى أكبر ناتج'), items: fs.map(eqText), hint: L(lang, 'Work out each answer first.', 'احسب ناتج كل عملية أولاً.'), explain: fs.map((f) => `${eqText(f)} = ${fmt(f.res)}`).join(' < ') }); }
+      const fr = uniqBy(an.fractions, ([n, d]) => n / d);
+      if (fr.length >= 3) { const fs = fr.slice(0, 5).sort((a, b) => a[0] / a[1] - b[0] / b[1]); out.push({ kind: 'order', topic: 'fractions', q: L(lang, 'Order the fractions from smallest to largest', 'رتّب الكسور من الأصغر إلى الأكبر'), items: fs.map(([n, d]) => `${n}/${d}`), hint: L(lang, 'Change them to decimals or use a common denominator.', 'حوّلها إلى أعداد عشرية أو وحّد المقامات.'), explain: fs.map(([n, d]) => `${n}/${d}`).join(' < ') }); }
+      const ns = P.nums.filter((n) => n !== 0);
+      for (let i = 0; i + 4 <= ns.length && out.length < 10; i += 5) { const g = ns.slice(i, i + 5).sort((a, b) => a - b); out.push({ kind: 'order', topic: 'numbers', q: L(lang, 'Order the numbers from your lesson from smallest to largest', 'رتّب أعداد الدرس من الأصغر إلى الأكبر'), items: g.map(fmt), hint: L(lang, 'Compare the place values from the left.', 'قارن المنازل من اليسار.'), explain: g.map(fmt).join(' < ') }); }
+      return out;
+    },
+  };
+  // topic practice is only added when the teacher asks for it (document too short)
+  function topicFill(kind, an, opts, lang, need) {
+    if (!['mcq', 'tf', 'input'].includes(kind)) return [];
+    let topics = Object.entries(an.topics).sort((a, b) => b[1] - a[1]).map((x) => x[0]);
+    if (!topics.length) topics = DEFAULTS[opts.grade] || DEFAULTS[[4, 5, 6, 8][levelOf(opts.grade) - 1]] || DEFAULTS[6];
+    const out = []; let g = 0;
+    while (out.length < need && g++ < 80) { const k = topics[g % topics.length]; const x = TOPICS[k].gen(levelOf(opts.grade), lang); if (x.kind === kind) out.push({ ...x, topic: k, src: 'topic' }); }
+    return out;
+  }
+  function generateFromDoc(an, opts = {}) {
+    const lang = opts.lang || an.lang || 'en', types = (opts.types && opts.types.length ? opts.types : TYPES).filter((t) => BUILD[t]), per = Math.max(1, Math.min(15, opts.perType || 5));
+    const P = pools(an), acts = [], counts = {}, found = {};
+    for (const t of types) {
+      const cands = uniqBy(BUILD[t](P, an, lang).filter((a) => a && a.q && (a.kind !== 'mcq' && a.kind !== 'drag' || (a.options && a.options.length >= 2 && a.answer >= 0))), (a) => a.q + '|' + (a.items || a.pairs || '').toString());
+      found[t] = cands.length;
+      let chosen = shuffle(cands).slice(0, per).map((a) => ({ ...a, src: a.src || 'doc' }));
+      if (chosen.length < per && opts.extra) chosen = chosen.concat(topicFill(t, an, opts, lang, per - chosen.length));
+      counts[t] = chosen.length;
+      chosen.forEach((a) => acts.push(finalize(a, lang)));
+    }
+    return { acts, counts, found, missing: types.filter((t) => !counts[t]) };
+  }
+
   /* ---------- practice built from a student's mistakes ---------- */
   function practiceFrom(wrong, opts = {}) {
     const lang = opts.lang || 'en', lvl = levelOf(opts.grade), out = [];
@@ -321,7 +461,8 @@
       if (w.seed && OPS[w.seed.op]) { for (let k = 0; k < 2; k++) out.push(finalize({ ...fromEquation(similarEquation(w.seed), lang, k ? 'mcq' : 'input'), src: 'practice', hint: L(lang, 'Like the one you missed: go slowly and check your answer.', 'مثل السؤال الذي أخطأت فيه: تمهّل وتحقّق من إجابتك.') }, lang)); continue; }
       if (w.topic && TOPICS[w.topic]) { for (let k = 0; k < 2; k++) out.push(finalize({ ...TOPICS[w.topic].gen(lvl, lang), topic: w.topic, src: 'practice' }, lang)); continue; }
       if (w.kind === 'match' && w.pairs) { out.push(finalize({ ...w, id: undefined, pairs: shuffle(w.pairs), src: 'practice' }, lang)); continue; }
-      if (w.kind === 'mcq' && w.options) { const o = shuffle(w.options); out.push(finalize({ ...w, id: undefined, options: o, answer: o.indexOf(w.options[w.answer]), src: 'practice' }, lang)); }
+      if (w.kind === 'order' && w.items) { out.push(finalize({ ...w, id: undefined, src: 'practice' }, lang)); continue; }
+      if ((w.kind === 'mcq' || w.kind === 'drag') && w.options) { const o = shuffle(w.options); out.push(finalize({ ...w, id: undefined, options: o, answer: o.indexOf(w.options[w.answer]), src: 'practice' }, lang)); }
     }
     return out.slice(0, opts.max || 10);
   }
@@ -337,5 +478,5 @@
     };
   }
 
-  window.MathGen = { analyse, generate, practiceFrom, keyPoints, TOPICS, normalise };
+  window.MathGen = { analyse, generate, generateFromDoc, TYPES, practiceFrom, keyPoints, TOPICS, normalise };
 })();

@@ -22,7 +22,7 @@ export async function POST(req) {
       return json({ ok: true });
     }
     if (b.action === 'join') {
-      const name = str(b.name, 60).trim(), cls = str(b.cls, 20).trim(), device = str(b.device, 64);
+      const name = str(b.name, 60).trim(), cls = str(b.cls, 20).trim(), device = str(b.device, 64), part = str(b.part, 30).replace(/[^A-Za-z ]/g, '');
       if (!name || !ok(b.item, /^[A-Za-z0-9-]{1,60}$/) || !ok(device, /^[A-Za-z0-9-]{8,64}$/)) return json({ error: 'Invalid join' }, 400);
       const items = await sql`SELECT id, title FROM items WHERE id = ${b.item}`;
       if (!items.length) return json({ error: 'Lesson not found' }, 404);
@@ -30,12 +30,12 @@ export async function POST(req) {
       if (old.length) {
         const away = now - Number(old[0].last_seen) > 10 * 60 * 1000;
         const rows = await sql`UPDATE sessions SET last_seen = ${now}, cls = ${cls || old[0].cls} WHERE id = ${old[0].id} RETURNING *`;
-        if (away) await notify('join', items[0], name + (cls ? ` (${cls})` : ''), 'came back to the lesson');
+        if (away || part) await notify('join', items[0], name + (cls ? ` (${cls})` : ''), part ? `opened ${part}` : 'came back to the lesson');
         return json({ session: view(rows[0]) });
       }
       const rows = await sql`INSERT INTO sessions (id, item_id, name, cls, device, started_at, last_seen)
         VALUES (${sid()}, ${b.item}, ${name}, ${cls}, ${device}, ${now}, ${now}) RETURNING *`;
-      await notify('join', items[0], name + (cls ? ` (${cls})` : ''), 'joined the lesson');
+      await notify('join', items[0], name + (cls ? ` (${cls})` : ''), part ? `joined · ${part}` : 'joined the lesson');
       return json({ session: view(rows[0]) }, 201);
     }
     if (!ok(b.sid, /^s[a-z0-9]{6,40}$/)) return json({ error: 'Invalid session' }, 400);
