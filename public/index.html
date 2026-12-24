@@ -1255,20 +1255,7 @@ function photoBox(list,k){const m=modal(`<div class="pbx"><div class="pbt"><span
  let sx=null;m.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});m.addEventListener('touchend',e=>{if(sx==null)return;const d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)<50)return;const fwd=(d<0)!==(lang==='ar');if(fwd&&k<list.length-1)k++;else if(!fwd&&k>0)k--;show()})}
 
 /* ================= teacher: generate activities for an existing item ================= */
-async function regenerate(i,btn){if(btn){btn.disabled=true}const say=s=>{if(btn)btn.textContent=s};
- try{say(t('reading'));await ensureGen();await loadScript('/extract.js');const texts={},prev=(i.docs&&i.docs.texts)||{};
-  for(let k=0;k<i.files.length;k++){const f=i.files[k];if(prev[f.url]){texts[f.url]=prev[f.url];continue}
-   try{const r=await fetch(furl(f));if(!r.ok)throw 0;const b=await r.blob();const file=new File([b],f.name||'file',{type:f.type||b.type});
-    texts[f.url]=String(await Extract.fromFile(file,p=>say(t('readingFile',{a:k+1,b:i.files.length,p:p.stage==='pdf'?`${p.page}/${p.pages}`:Math.round((p.p||0)*100)+'%'})))||'').slice(0,20000)}catch(e){}}
-  try{Extract.done()}catch(e){}
-  say(t('generating'));const src=Object.values(texts).join('\n'),an=MathGen.analyse([i.title,i.notes,src].join('\n'));
-  const acts=MathGen.generate(an,{grade:i.grade,count:10});
-  const r=await fetch('/api/items?id='+encodeURIComponent(i.id),{method:'PUT',headers:{'content-type':'application/json','x-teacher-code':tcode},body:JSON.stringify({grade:i.grade,sem:i.sem,cat:i.cat,title:i.title,notes:i.notes||'',files:i.files,activities:acts,source_text:src.slice(0,100000),lang:an.lang,docs:{keypoints:MathGen.keyPoints(an),texts}})});
-  if(!r.ok)throw new Error(r.status===401?t('codeExpired'):'server');
-  const j=await r.json();const k=items.findIndex(x=>x.id===i.id);if(k>=0)items[k]={...items[k],...j.item,docs:{...(j.item.docs||{}),texts}};
-  toast(t('genDone',{n:acts.length}));if(location.hash==='#item-'+i.id)item(i.id)}
- catch(e){toast(t('saveErr',{e:e.message||t('offline')}));if(btn){btn.disabled=false;btn.textContent=t('regen')}}}
-
+/* (the old generator that mixed photos, notes and topic practice was removed: activities come only from the PDF) */
 /* ================= teacher: choose types, generate from the document, review ================= */
 const TY={mcq:{k:'tyMcq',d:'tyMcqD',en:'Quiz',c:'#7a5cff'},tf:{k:'tyTf',d:'tyTfD',en:'True or false',c:'#13bf93'},input:{k:'tyInput',d:'tyInputD',en:'Type the answer',c:'#2fa8ff'},match:{k:'tyMatch',d:'tyMatchD',en:'Matching',c:'#ff8a3d'},drag:{k:'tyDrag',d:'tyDragD',en:'Drag and drop',c:'#ff5d8f'},order:{k:'tyOrder',d:'tyOrderD',en:'Put in order',c:'#f5b301'}};
 const TYI={mcq:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="6" cy="7" r="2.2"/><circle cx="6" cy="17" r="2.2" fill="currentColor"/><path d="M11 7h9M11 17h9"/></svg>',
@@ -1525,7 +1512,7 @@ async function saveItem(){if(busy)return;const title=tf.title.trim();
     const an=MathGen.analyse(pdfQ.length?src:[tf.notes,src].join('\n'));
     // a PDF test: keep its own questions (those the app could answer); the teacher sets the rest in Generate activities
     let acts=pdfQ.length?MathGen.fromPdf(src).map(pdfToAct).filter(hasAns).map(finalAct):[];
-    if(!acts.length){let r=MathGen.generateFromDoc(an,{perType:2,grade:tf.grade});if(r.acts.length<3)r=MathGen.generateFromDoc(an,{perType:2,grade:tf.grade,extra:true});acts=r.acts}
+    if(!acts.length){let r=MathGen.generateFromDoc(an,{perType:2,grade:tf.grade});if(r.acts.length<3&&!pdfQ.length)r=MathGen.generateFromDoc(an,{perType:2,grade:tf.grade,extra:true});acts=r.acts}
     gen={activities:acts,source_text:src.slice(0,100000),lang:an.lang,docs:{keypoints:MathGen.keyPoints(an),texts}}}
    if(failed)toast(t('extractFail'))}
   else if(old)gen={activities:old.activities||[],source_text:old.source_text||'',lang:old.lang||'en',docs:old.docs||{}};
