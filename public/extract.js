@@ -55,7 +55,7 @@
           text = await ocr(c, onProgress);
         } catch (e) { ocrPages = 99; } // OCR unavailable: keep the text layer of the other pages
       }
-      out += text + '\n';
+      out += text + '\n\f';
     }
     return out;
   }

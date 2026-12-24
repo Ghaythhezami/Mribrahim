@@ -44,8 +44,8 @@ function readItem(b) {
   if (!title) return { error: 'Please add a title' };
   if (!files) return { error: 'One of the files is not allowed' };
   if (!notes.trim() && !files.length) return { error: 'Add notes or at least one file' };
-  const activities = Array.isArray(b.activities) ? b.activities.slice(0, 60) : [];
-  if (JSON.stringify(activities).length > 300000) return { error: 'Too many activities' };
+  const activities = Array.isArray(b.activities) ? b.activities.slice(0, 250) : [];
+  if (JSON.stringify(activities).length > 900000) return { error: 'Too many activities' };
   const source_text = String(b.source_text || '').slice(0, 100000);
   const lang = b.lang === 'ar' ? 'ar' : 'en';
   const docs = b.docs && typeof b.docs === 'object' ? b.docs : {};

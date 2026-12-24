@@ -454,6 +454,201 @@
     return { acts, counts, found, missing: types.filter((t) => !counts[t]) };
   }
 
+
+  /* ======================================================================
+   * Questions exactly as written in the PDF.
+   * Reads multiple choice (A–D), true/false, matching (Column A / Column B)
+   * and short-answer questions, keeps their wording and order, and works out
+   * the correct answer when it is a calculation the code can check.
+   * Anything it cannot check is returned with answer = null for the teacher.
+   * ==================================================================== */
+  const SUP = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-' };
+  const clean1 = (x) => String(x).replace(/[\u200e\u200f\u202a-\u202e]/g, '').replace(/[𝑎-𝑧]/gu, (c) => String.fromCharCode(c.codePointAt(0) - 0x1d44e + 97)).replace(/\s+/g, ' ').trim();
+  // numeric value of an answer such as "−3/4", "√18", "x = 7", "13 cm", "SAR 204", "(3, 4)"
+  function val(x) {
+    let t = clean1(x).replace(/[−–]/g, '-').replace(/^(?:[a-z]\s*=\s*)/i, '').replace(/\b(?:SAR|cm|mm|km|m|kg|g|units?|degrees?|°|%)\b|°|%/gi, '').trim();
+    const pt = t.match(/^\(\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)\s*\)$/); if (pt) return { pt: [+pt[1], +pt[2]] };
+    let m;
+    if ((m = t.match(/^(-?)\s*√\s*(\d+(?:\.\d+)?)$/))) return { v: (m[1] ? -1 : 1) * Math.sqrt(+m[2]), root: +m[2] };
+    if (/^-?π$/.test(t)) return { v: t[0] === '-' ? -Math.PI : Math.PI, pi: true };
+    if ((m = t.match(/^(-?\d+)\s*\/\s*(\d+)$/))) return { v: +m[1] / +m[2] };
+    if ((m = t.match(/^-?\d+(?:\.\d+)?$/))) return { v: +t };
+    return null;
+  }
+  // safe calculator for + − × ÷ ^ powers, √, |x|, ⌊x⌋, ⌈x⌉, brackets, fractions; returns NaN when it is not plain arithmetic
+  function calc(expr, vars = {}) {
+    let s0 = clean1(expr).replace(/[−–]/g, '-').replace(/[×·]/g, '*').replace(/÷/g, '/').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, (m) => '^(' + [...m].map((c) => SUP[c]).join('') + ')');
+    if (/\d\s+\d/.test(s0)) return NaN; // "25 1/2" lost its superscript in the PDF: don't guess
+    s0 = s0.replace(/\s+/g, '');
+    let i = 0;
+    const peek = () => s0[i], eat = (c) => (s0[i] === c ? (i++, true) : false);
+    function num() { const m = s0.slice(i).match(/^\d+(?:\.\d+)?/); if (!m) return NaN; i += m[0].length; return +m[0]; }
+    function atom() {
+      if (eat('(')) { const v = add(); if (!eat(')')) throw 0; return v; }
+      if (eat('|')) { const v = add(); if (!eat('|')) throw 0; return Math.abs(v); }
+      if (eat('⌊')) { const v = add(); if (!eat('⌋')) throw 0; return Math.floor(v); }
+      if (eat('⌈')) { const v = add(); if (!eat('⌉')) throw 0; return Math.ceil(v); }
+      if (eat('√')) return Math.sqrt(pow());
+      if (eat('π')) return Math.PI;
+      const c = peek();
+      if (c && /[a-z]/i.test(c) && Object.prototype.hasOwnProperty.call(vars, c.toLowerCase())) { i++; return vars[c.toLowerCase()]; }
+      const n = num(); if (Number.isNaN(n)) throw 0; return n;
+    }
+    function pow() { let b = atom(); if (eat('^')) { const e = unary(); b = Math.pow(b, e); } return b; }
+    function unary() { if (eat('-')) return -unary(); if (eat('+')) return unary(); return pow(); }
+    function mul() { let v = unary(); for (;;) { if (eat('*')) v *= unary(); else if (eat('/')) v /= unary(); else if (peek() && /[(\d√a-zπ]/i.test(peek()) && i > 0) v *= unary(); else return v; } }
+    function add() { let v = mul(); for (;;) { if (eat('+')) v += mul(); else if (eat('-')) v -= mul(); else return v; } }
+    try { const v = add(); return i === s0.length ? v : NaN; } catch (e) { return NaN; }
+  }
+  const close = (a, b) => Number.isFinite(a) && Number.isFinite(b) && Math.abs(a - b) <= 1e-6 * Math.max(1, Math.abs(b));
+  const listNums = (x) => (clean1(x).replace(/[−–]/g, '-').match(/-?\d+(?:\.\d+)?/g) || []).map(Number);
+  const one = (arr) => { const k = arr.map((x, i) => (x ? i : -1)).filter((i) => i >= 0); return k.length === 1 ? k[0] : null; };
+  const isSq = (n) => Number.isInteger(Math.sqrt(n));
+  function seqInfo(nums) { if (nums.length < 3) return null; const d = nums[1] - nums[0], r = nums[0] ? nums[1] / nums[0] : NaN;
+    if (nums.every((x, i) => !i || close(x - nums[i - 1], d))) return { d, next: (k) => nums[0] + (k - 1) * d, ar: true };
+    if (Number.isFinite(r) && nums.every((x, i) => !i || close(x / nums[i - 1], r))) return { r, next: (k) => nums[0] * r ** (k - 1), ar: false };
+    return null; }
+  function tableOf(ctx) { const L = ctx.map(clean1).filter(Boolean), rows = []; for (let i = 0; i + 1 < L.length; i++) { if (/^[A-Za-z][A-Za-z .'-]*$/.test(L[i]) && /^-?\d+(?:\.\d+)?$/.test(L[i + 1])) { rows.push([L[i], +L[i + 1]]); i++; } } return rows; }
+
+  // returns the index of the right option, or null
+  function solveMcq(stem, opts, ctx = []) {
+    const q = clean1(stem), lq = q.toLowerCase(), V = opts.map(val), num = V.map((v) => (v && 'v' in v ? v.v : NaN)), allNum = num.every(Number.isFinite);
+    const pick = (target) => one(num.map((x) => close(x, target)));
+    const pickPt = (a, b) => one(V.map((v) => v && v.pt && close(v.pt[0], a) && close(v.pt[1], b)));
+    let m;
+    // greatest / least of the options, or of a table
+    const most = /\b(greatest|largest|highest|most|maximum)\b/.test(lq), least = /\b(least|smallest|lowest|fewest|minimum)\b/.test(lq);
+    const tb0 = tableOf(ctx);
+    if (/difference between the (?:greatest|largest|highest|most) and (?:the )?(?:least|smallest|lowest|fewest)/.test(lq) && tb0.length >= 2) { const vs = tb0.map((r) => r[1]); return pick(Math.max(...vs) - Math.min(...vs)); }
+    if ((most || least) && /\b(which|who|what)\b/.test(lq) && !/\b(difference|sum|total|how many|value of|together|altogether|combined)\b/.test(lq)) {
+      if (allNum && !/[=+×÷]/.test(q.replace(/^.*?[:?]/, ''))) { const t = most ? Math.max(...num) : Math.min(...num); return pick(t); }
+      const tb = tableOf(ctx); if (tb.length >= 2) { const t = (most ? Math.max : Math.min)(...tb.map((r) => r[1])); const w = tb.filter((r) => r[1] === t); if (w.length === 1) return one(opts.map((o) => clean1(o).toLowerCase() === w[0][0].toLowerCase())); }
+    }
+    if (/\birrational\b/.test(lq)) return one(V.map((v) => v && (v.pi || (v.root !== undefined && !isSq(v.root)))));
+    if (/\brational\b/.test(lq)) return one(V.map((v) => v && !(v.pi || (v.root !== undefined && !isSq(v.root)))));
+    // statistics on a list written in the question
+    const L = (lq.replace(/[−–]/g, '-').match(/(?:of|are|data set:?|set:|numbers?|values?|data:?)\s*((?:-?\d+(?:\.\d+)?\s*,\s*)+-?\d+(?:\.\d+)?(?:\s*,?\s*and\s+-?\d+(?:\.\d+)?)?)(?!\d|\.\d|\s*,\s*\d)/) || [])[1];
+    if (L) { const xs = listNums(L), sorted = xs.slice().sort((a, b) => a - b), n = xs.length;
+      if (/\bmean\b|\baverage\b/.test(lq)) return pick(xs.reduce((a, b) => a + b, 0) / n);
+      if (/\bmedian\b/.test(lq)) return pick(n % 2 ? sorted[(n - 1) / 2] : (sorted[n / 2 - 1] + sorted[n / 2]) / 2);
+      if (/\brange\b/.test(lq)) return pick(sorted[n - 1] - sorted[0]);
+      const sq = seqInfo(xs);
+      if (sq && /common difference/.test(lq) && sq.ar) return pick(sq.d);
+      if (sq && /common ratio/.test(lq) && !sq.ar) return pick(sq.r);
+    }
+    // sequences: "next term: 12, 9, 6", "fifth term of 2, 6, 10"
+    if ((m = lq.match(/(next|first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|\d+(?:st|nd|rd|th)) term(?: of)?:?\s*((?:-?\d+(?:\.\d+)?\s*,\s*){2,}-?\d+(?:\.\d+)?)/))) {
+      const xs = listNums(m[2]), sq = seqInfo(xs); const W = { first: 1, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7, eighth: 8, ninth: 9, tenth: 10 };
+      const k = m[1] === 'next' ? xs.length + 1 : W[m[1]] || parseInt(m[1]); if (sq) return pick(sq.next(k)); }
+    if ((m = lq.match(/common (difference|ratio)(?: of)?:?\s*((?:-?\d+(?:\.\d+)?\s*,\s*){2,}-?\d+(?:\.\d+)?)/))) { const sq = seqInfo(listNums(m[2])); if (sq) return pick(m[1] === 'difference' ? sq.d : sq.r); }
+    // between which consecutive integers is √n
+    if ((m = q.match(/between which (?:two )?consecutive (?:integers|whole numbers) is √\s*(\d+)/i))) { const r = Math.floor(Math.sqrt(+m[1])); return one(opts.map((o) => { const n2 = listNums(o); return n2.length === 2 && n2[0] === r && n2[1] === r + 1; })); }
+    // slope through two points
+    const pts = [...q.replace(/[−–]/g, '-').matchAll(/\(\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*\)/g)].map((x) => [+x[1], +x[2]]);
+    if (/\bslope\b/.test(lq) && pts.length === 2) return pick((pts[1][1] - pts[0][1]) / (pts[1][0] - pts[0][0]));
+    if (/reflect/.test(lq) && pts.length === 1) { const [a, b] = pts[0]; if (/y-axis/.test(lq)) return pickPt(-a, b); if (/x-axis/.test(lq)) return pickPt(a, -b); if (/origin/.test(lq)) return pickPt(-a, -b); }
+    if (/translat|moved?|shift/.test(lq) && pts.length === 1 && (m = lq.match(/(\d+) units? (left|right|up|down)(?:\s+and\s+(\d+) units? (left|right|up|down))?/))) { let [a, b] = pts[0]; const mv = (n, d) => { n = +n; if (d === 'left') a -= n; if (d === 'right') a += n; if (d === 'up') b += n; if (d === 'down') b -= n; }; mv(m[1], m[2]); if (m[3]) mv(m[3], m[4]); return pickPt(a, b); }
+    // Pythagoras
+    if ((m = lq.match(/legs? (?:of |measuring )?(\d+(?:\.\d+)?)\s*\w*\s*and\s*(\d+(?:\.\d+)?)/)) || ((/diagonal|hypotenuse/.test(lq)) && (m = lq.match(/(\d+(?:\.\d+)?)\s*\w*\s*(?:wide|long|by)\D+(\d+(?:\.\d+)?)/)))) return pick(Math.hypot(+m[1], +m[2]));
+    // percentages
+    if ((m = lq.match(/(\d+(?:\.\d+)?)\D{0,40}?(reduced|decreased|discount(?:ed)?|increased|raised|marked up)\s*(?:by)?\s*(\d+(?:\.\d+)?)\s*%/)) || (m = lq.match(/(\d+(?:\.\d+)?)\D{0,40}?(\d+(?:\.\d+)?)\s*%\s*(off|discount|increase|decrease)/))) {
+      let base, p, up; if (m[3] && /off|discount|increase|decrease/.test(m[3])) { base = +m[1]; p = +m[2]; up = m[3] === 'increase'; } else { base = +m[1]; p = +m[3]; up = /increase|raise|mark/.test(m[2]); }
+      if (/sale price|new price|final|after|now|cost now|price/.test(lq)) return pick(base * (1 + (up ? 1 : -1) * p / 100)); }
+    if ((m = lq.match(/(\d+(?:\.\d+)?)\s*%\s*of\s*(\d+(?:\.\d+)?)/))) return pick(+m[1] * +m[2] / 100);
+    // probability with coloured counters
+    const parts = [...lq.matchAll(/(\d+)\s+(red|blue|green|yellow|white|black|orange|purple|pink)/g)];
+    if (/probability/.test(lq) && parts.length >= 2) { const tot = parts.reduce((a, x) => a + +x[1], 0); const not = /\bnot\b/.test(lq);
+      const want = parts.find((x) => new RegExp(`(?:choosing|picking|selecting|draw(?:ing)?|getting|is|a|an)\\s+(?:not\\s+)?${x[2]}\\b`).test(lq.split('probability')[1] || ''));
+      if (want) { const pr = not ? (tot - +want[1]) / tot : +want[1] / tot; return pick(pr); } }
+    // counting outcomes
+    if (/how many (?:different )?(?:outfits|combinations|ways|outcomes|choices|meals|pairs)/.test(lq) && (m = lq.match(/(\d+) different[^.]*?\band\s+(\d+) different/))) return pick(+m[1] * +m[2]);
+    // solve an equation in x: test each option
+    const eqs = (q.replace(/[−–]/g, '-').match(/[-\dxy(][\dxy\s+\-×÷*/().^²³⁴⁵]*=\s*[-\dxy(][\dxy\s+\-×÷*/().^²³⁴⁵]*/gi) || []).map((e) => e.trim().replace(/[\s.]+$/, '')).filter((e) => /[xy]/i.test(e) && e.split('=').every((x) => x.trim()));
+    if (/\bsolve\b|satisf|solution/.test(lq) && eqs.length) {
+      const holds = (vars) => eqs.every((e) => { const [l, r] = e.split('='); return close(calc(l, vars), calc(r, vars)); });
+      if (V.every((v) => v && v.pt)) return one(V.map((v) => holds({ x: v.pt[0], y: v.pt[1] })));
+      if (allNum && eqs.every((e) => !/y/i.test(e))) return one(num.map((x) => holds({ x })));
+    }
+    // plain arithmetic: "Evaluate: −2/3 + 5/6", "Simplify (2³ × 2⁵) ÷ 2⁴"
+    if ((m = q.match(/(?:evaluate|simplify|calculate|compute|work out|find the value of|what is)\s*:?\s*([^?]+?)[.?]?$/i)) && allNum) { const v = calc(m[1]); if (Number.isFinite(v)) return pick(v); }
+    return null;
+  }
+  // true / false statements that are pure arithmetic or sequence facts
+  function solveTf(stmt) {
+    const q = clean1(stmt).replace(/[.]$/, ''), lq = q.toLowerCase(); let m;
+    if ((m = lq.match(/common (difference|ratio) of ((?:-?\d+(?:\.\d+)?\s*,\s*)+-?\d+(?:\.\d+)?)(?:,?\s*\.\.\.)? is (-?\d+(?:\.\d+)?)/))) { const sq = seqInfo(listNums(m[2].replace(/[−–]/g, '-'))); if (sq) return close(m[1] === 'difference' ? sq.d : sq.r, +m[3]); }
+    if (/^[\d\s+\-−–×÷*/().,^|⌊⌋⌈⌉√π⁰¹²³⁴⁵⁶⁷⁸⁹=]+$/.test(q) && (q.match(/=/g) || []).length === 1) { const [l, r] = q.split('='); const a = calc(l), b = calc(r); if (Number.isFinite(a) && Number.isFinite(b)) return close(a, b); }
+    return null;
+  }
+
+  const SECTION = /^\s*(?:[A-H][.)]\s+|section\s+\w+\s*[:.-]?\s*|part\s+\w+\s*[:.-]?\s*)?(multiple[- ]choice|matching|true\s*(?:or|\/)\s*false|short[- ]answer|fill[- ]in(?: the blanks?)?|complete|word problems?|open[- ]ended)\b/i;
+  const sectionKind = (x) => { const l = x.toLowerCase(); return /matching/.test(l) ? 'match' : /true/.test(l) ? 'tf' : /short|fill|complete|word|open/.test(l) ? 'short' : 'mcq'; };
+  const NOISE = /^(?:_{3,}|\.{4,}|-{4,}|page \d+.*|name\s*:.*|date\s*:.*|score\s*:.*|class\s*:.*|grade\s*\/\s*class.*|teacher use.*|student copy.*)$/i;
+
+  function parsePdf(text) {
+    const pages = String(text).split('\f');
+    const raw = []; pages.forEach((pg, pi) => pg.split('\n').forEach((l) => raw.push({ t: clean1(l), page: pi + 1, rawl: l })));
+    const out = []; let sec = 'mcq', cur = null, topic = '';
+    const H1 = /^(\d{1,3})\s*[.)]\s+(.+)$/, H2 = /^(\d{2})\s{1,}([A-Za-z][A-Za-z ,&/:'()-]{2,60}?)(?:\s+[\d-]{5,})?$/, H3 = /^([A-Z][A-Za-z ,&/:'()-]{2,60}?)\s+(\d{2})$/;
+    const flush = () => { if (cur) out.push(cur); cur = null; };
+    for (let k = 0; k < raw.length; k++) {
+      const { t: line, page } = raw[k]; if (!line) continue;
+      if (SECTION.test(line) && line.length < 70) { flush(); sec = sectionKind(line); continue; }
+      let m;
+      if (sec === 'match') { if (!cur || cur.sec !== 'match' || /^questions?\s+\d+\s*[–-]\s*\d+/i.test(line) || /column a/i.test(line) && cur.lines.some((x) => /____/.test(x))) { flush(); cur = { sec: 'match', lines: [], page, topic }; } if (!/column a\s+column b/i.test(line) && !/^questions?\s+\d/i.test(line) && !/^match each/i.test(line)) cur.lines.push(line); continue; }
+      if ((m = line.match(H1)) && !/^[A-D][.)]/.test(line)) { flush(); cur = { sec, n: +m[1], lines: [m[2]], page, topic }; continue; }
+      if ((m = line.match(H2)) || (m = line.match(H3))) { const isH3 = !/^\d/.test(line); const n = +(isH3 ? m[2] : m[1]), tp = (isH3 ? m[1] : m[2]).trim();
+        if (n >= 1 && n <= 60 && !/^(name|date|score|class|grade|worksheet)/i.test(tp)) { flush(); topic = tp; cur = { sec, n, lines: [], page, topic: tp }; continue; } }
+      if (cur) cur.lines.push(line);
+    }
+    flush();
+    const acts = [];
+    for (const b of out) {
+      if (b.sec === 'match') { const a = parseMatch(b.lines); if (a) acts.push({ ...a, page: b.page }); continue; }
+      const body = b.lines.join('\n');
+      const om = body.match(/(?:^|\s)A[.)]\s+([\s\S]*?)\s+B[.)]\s+([\s\S]*?)\s+C[.)]\s+([\s\S]*?)\s+D[.)]\s+([^\n]*)/);
+      const pre = (om ? body.slice(0, om.index) : body).split('\n').map((x) => x.trim()).filter((x) => x && !NOISE.test(x) || /^-?\d+(?:\.\d+)?$/.test(x));
+      if (!pre.length) continue;
+      // the stem runs until a line that ends a sentence; the other lines are a table or a formula
+      let si = pre.findIndex((x) => /[?.:)]\s*$|\(_+\)\s*$/.test(x)); if (si < 0) si = Math.min(pre.length - 1, 1);
+      const qi = pre.findIndex((x, k) => k > si && /\?\s*$/.test(x) && /[a-z]{3}/i.test(x)); if (qi > si && pre.slice(si + 1, qi + 1).every((x) => /[a-z]{3}/i.test(x))) si = qi;
+      let stem = pre.slice(0, si + 1).join(' ').replace(/\s+/g, ' ').trim(); const ctx = pre.slice(si + 1).filter((x) => !/^_+$/.test(x));
+      if (om) {
+        const options = [om[1], om[2], om[3], om[4]].map((x) => clean1(x.replace(/\s{2,}.*$/, '').replace(/\n[\s\S]*$/, '')));
+        if (options.some((o) => !o)) continue;
+        const pic = /\b(shown|graph|diagram|figure|picture|chart|plot|drawn|below)\b/i.test(stem) || (ctx.length > 0 && ctx.every((x) => /^[\d\s.,-]*$|^[A-D](\s+[A-D])*$/.test(x)));
+        const table = pic ? [] : tableOf(ctx), cx = pic ? [] : ctx.slice(0, 12);
+        const ans = solveMcq(stem, options, pic ? [] : ctx);
+        acts.push({ kind: 'mcq', topic: b.topic || 'pdf', num: b.n, q: stem, ctx: table.length ? [] : cx, table, options, answer: ans, auto: ans !== null, pic, page: b.page });
+        continue;
+      }
+      const tfm = stem.match(/^(.*?)\s*\(\s*_{2,}\s*\)\s*$/);
+      if (b.sec === 'tf' || tfm) { const st = (tfm ? tfm[1] : stem).trim(); const ans = solveTf(st); acts.push({ kind: 'tf', topic: b.topic || 'pdf', num: b.n, q: st, answer: ans, auto: ans !== null, page: b.page }); continue; }
+      if (b.sec === 'short' || b.sec === 'mcq') { const full = [stem, ...ctx.filter((x) => !/^\d{1,3}$/.test(x))].join(' ').replace(/\s+\d{1,3}$/, '').replace(/\s+/g, ' ').trim(); if (full.length >= 6) acts.push({ kind: 'input', topic: b.topic || 'pdf', num: b.n, q: full, answer: null, auto: false, page: b.page, short: true }); }
+    }
+    return acts.map((a) => ({ ...a, src: 'pdf' }));
+  }
+  // "66. ____ Common difference of 2, 6, 10  A. 4" rows, with the right column letters mixed in
+  function parseMatch(lines) {
+    const txt = ' ' + lines.join(' ').replace(/\s+/g, ' ') + ' ';
+    const rights = [], re = /\s([A-H])\.\s+(.+?)(?=\s+\d{1,3}\.\s*_{2,}|\s+[A-H]\.\s|\s*$)/g; let m;
+    const marks = []; while ((m = re.exec(txt))) { rights.push([m[1], m[2].trim()]); marks.push([m.index, m.index + m[0].length]); }
+    let left = txt; for (const [a, b] of marks.slice().reverse()) left = left.slice(0, a) + ' ' + left.slice(b);
+    const L = [...left.matchAll(/(\d{1,3})\.\s*_{2,}\s*(.+?)(?=\s+\d{1,3}\.\s*_{2,}|\s*$)/g)].map((x) => ({ n: +x[1], t: x[2].trim() }));
+    if (L.length < 2 || rights.length < 2) return null;
+    return { kind: 'match', topic: 'pdf', num: L[0].n, q: 'Match each item in Column A with Column B', lefts: L.map((x) => x.t), lnums: L.map((x) => x.n), rights: rights.map((r) => r[1].replace(/([A-Za-z)])\s+\d{1,3}$/, '$1')), letters: rights.map((r) => r[0]), key: L.map(() => null), answer: null, auto: false, src: 'pdf' };
+  }
+  // look for an answer key printed in the PDF: "1. B  2. D" or "1-B"
+  function answerKey(text) { const m = String(text).match(/answer\s*key|answers\s*[:\n]/i); if (!m) return {}; const key = {}; for (const x of String(text).slice(m.index, m.index + 3000).matchAll(/\b(\d{1,3})\s*[.):-]\s*([A-E]|true|false|T|F)\b/gi)) key[+x[1]] = x[2].toUpperCase(); return key; }
+  function fromPdf(text) {
+    const acts = parsePdf(text), key = answerKey(text);
+    for (const a of acts) { const k = key[a.num]; if (!k) continue;
+      if (a.kind === 'mcq' && /^[A-D]$/.test(k)) { a.answer = 'ABCD'.indexOf(k); a.auto = 'key'; }
+      if (a.kind === 'tf' && /^(T|F|TRUE|FALSE)$/.test(k)) { a.answer = k[0] === 'T'; a.auto = 'key'; } }
+    // the same question printed twice (two copies of a worksheet) is kept once
+    return uniqBy(acts, (a) => a.kind + '|' + a.q + '|' + (a.options || a.lefts || []).join('|')).map((a) => ({ ...a, id: uid(), pts: 10 }));
+  }
+
   /* ---------- practice built from a student's mistakes ---------- */
   function practiceFrom(wrong, opts = {}) {
     const lang = opts.lang || 'en', lvl = levelOf(opts.grade), out = [];
@@ -478,5 +673,5 @@
     };
   }
 
-  window.MathGen = { analyse, generate, generateFromDoc, TYPES, practiceFrom, keyPoints, TOPICS, normalise };
+  window.MathGen = { analyse, generate, generateFromDoc, fromPdf, solveMcq, solveTf, calc, TYPES, practiceFrom, keyPoints, TOPICS, normalise };
 })();
